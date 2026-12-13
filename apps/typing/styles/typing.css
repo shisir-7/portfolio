@@ -514,7 +514,7 @@ body.is-fullscreen #typing-stage { max-height: 100vh; }
   0% { background: rgba(46, 125, 79, .11); }
   100% { background: transparent; }
 }
-.tt-char.tt-newline { display: inline-block; width: 0; padding: 0; margin: 0; }
+.tt-char.tt-newline { display: block; width: 0; height: 0; padding: 0; margin: 0; line-height: 0; }
 
 .tt-char.is-current {
   outline: none;

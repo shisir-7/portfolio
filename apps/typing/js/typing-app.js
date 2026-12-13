@@ -816,16 +816,24 @@ window.TypingApp = (function () {
     const wrap = $('typing-text');
     if (!wrap || currentView !== 'test') { caret.style.display = 'none'; return; }
 
-    const activeChar = wrap.querySelector('.tt-char.is-current') || wrap.querySelector('.tt-char');
+    let activeChar = wrap.querySelector('.tt-char.is-current');
     if (!activeChar) {
       caret.style.display = 'none';
       return;
     }
 
+    const isNewlinePosition = activeChar.classList.contains('tt-newline');
+    if (isNewlinePosition) {
+      const previousChar = charSpans[engine.getTyped().length - 1];
+      if (previousChar && previousChar.classList.contains('tt-char')) activeChar = previousChar;
+    }
+
     caret.style.display = 'block';
-    const x = activeChar.offsetLeft;
-    const y = activeChar.offsetTop;
-    const h = activeChar.offsetHeight || 28;
+    const wrapRect = wrap.getBoundingClientRect();
+    const charRect = activeChar.getBoundingClientRect();
+    const x = (isNewlinePosition ? charRect.right : charRect.left) - wrapRect.left;
+    const y = charRect.top - wrapRect.top;
+    const h = charRect.height || parseFloat(getComputedStyle(activeChar).lineHeight) || 28;
 
     caret.style.height = Math.max(14, h - 4) + 'px';
     
