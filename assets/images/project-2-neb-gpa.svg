@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <linearGradient id="back" x2="1" y2="1"><stop stop-color="#f7f8fc"/><stop offset="1" stop-color="#eef0f8"/></linearGradient>
+    <linearGradient id="blue" x2="1" y2="1"><stop stop-color="#5b5ce2"/><stop offset="1" stop-color="#4849c3"/></linearGradient>
+    <filter id="shadow" x="-.2" y="-.2" width="1.4" height="1.5"><feDropShadow dx="0" dy="14" stdDeviation="20" flood-color="#555b70" flood-opacity=".16"/></filter>
+  </defs>
+  <rect width="1200" height="750" rx="24" fill="url(#back)"/>
+  <circle cx="1020" cy="660" r="200" fill="#eff0ff" fill-opacity=".22"/>
+  <g font-family="Arial,sans-serif" filter="url(#shadow)">
+    <rect x="58" y="48" width="1084" height="654" rx="20" fill="#fff"/>
+    <rect x="58" y="48" width="1084" height="82" rx="20" fill="#fff"/>
+    <rect x="91" y="70" width="42" height="42" rx="12" fill="url(#blue)"/>
+    <path d="M104 91h16m-8-8v16" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <text x="148" y="88" fill="#171a28" font-size="18" font-weight="700">NEB GPA Calculator</text>
+    <text x="148" y="109" fill="#858ba0" font-size="11">SEE + NEB Grade Estimate</text>
+    <rect x="838" y="73" width="115" height="36" rx="8" fill="#eff0ff"/><text x="895" y="96" fill="#5b5ce2" font-size="12" font-weight="700" text-anchor="middle">नेपाली</text>
+    <circle cx="1017" cy="91" r="18" fill="#eef0f8"/><path d="M1010 91h14m-7-7v14" stroke="#555b70" stroke-width="2" stroke-linecap="round"/>
+    <rect x="91" y="158" width="1018" height="76" rx="12" fill="#ffffff"/>
+    <text x="116" y="188" fill="#171a28" font-size="15" font-weight="700">Choose your grading system</text>
+    <text x="116" y="210" fill="#858ba0" font-size="11">Select the level you want to estimate</text>
+    <rect x="710" y="176" width="166" height="39" rx="8" fill="url(#blue)"/><text x="793" y="201" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">SEE · Class 10</text>
+    <rect x="886" y="176" width="196" height="39" rx="8" fill="#fff" stroke="#e5e8f2"/><text x="984" y="201" fill="#555b70" font-size="12" font-weight="600" text-anchor="middle">NEB · Class 11–12</text>
+    <text x="91" y="273" fill="#555b70" font-size="15" font-weight="700">Your subjects</text>
+    <text x="91" y="295" fill="#858ba0" font-size="11">Add your marks to see the estimated grade</text>
+    <rect x="91" y="315" width="1018" height="36" rx="6" fill="#eef0f8"/>
+    <text x="111" y="338" fill="#858ba0" font-size="10" font-weight="700" letter-spacing=".8">SUBJECT</text>
+    <text x="526" y="338" fill="#858ba0" font-size="10" font-weight="700" text-anchor="middle" letter-spacing=".8">THEORY</text>
+    <text x="690" y="338" fill="#858ba0" font-size="10" font-weight="700" text-anchor="middle" letter-spacing=".8">PRACTICAL</text>
+    <text x="856" y="338" fill="#858ba0" font-size="10" font-weight="700" text-anchor="middle" letter-spacing=".8">TOTAL</text>
+    <text x="1032" y="338" fill="#858ba0" font-size="10" font-weight="700" text-anchor="middle" letter-spacing=".8">GRADE</text>
+    <g font-size="13" fill="#555b70">
+      <text x="111" y="385">English</text><text x="111" y="434">Mathematics</text><text x="111" y="483">Science</text><text x="111" y="532">Social Studies</text>
+    </g>
+    <g fill="#fff" stroke="#e4e7f0">
+      <rect x="475" y="360" width="102" height="34" rx="6"/><rect x="639" y="360" width="102" height="34" rx="6"/><rect x="475" y="409" width="102" height="34" rx="6"/><rect x="639" y="409" width="102" height="34" rx="6"/><rect x="475" y="458" width="102" height="34" rx="6"/><rect x="639" y="458" width="102" height="34" rx="6"/><rect x="475" y="507" width="102" height="34" rx="6"/><rect x="639" y="507" width="102" height="34" rx="6"/>
+    </g>
+    <g font-size="12" fill="#555b70" text-anchor="middle"><text x="526" y="382">78</text><text x="690" y="382">18</text><text x="526" y="431">84</text><text x="690" y="431">15</text><text x="526" y="480">72</text><text x="690" y="480">20</text><text x="526" y="529">76</text><text x="690" y="529">18</text></g>
+    <g fill="#eff0ff"><rect x="994" y="364" width="76" height="26" rx="13"/><rect x="994" y="413" width="76" height="26" rx="13"/><rect x="994" y="462" width="76" height="26" rx="13"/><rect x="994" y="511" width="76" height="26" rx="13"/></g>
+    <g fill="#5b5ce2" font-size="11" font-weight="700" text-anchor="middle"><text x="1032" y="382">A</text><text x="1032" y="431">A+</text><text x="1032" y="480">A</text><text x="1032" y="529">A</text></g>
+    <path d="M91 558h1018" stroke="#e5e8f2"/>
+    <text x="91" y="593" fill="#555b70" font-size="11">INDICATIVE ESTIMATE</text>
+    <text x="91" y="639" fill="#171a28" font-size="37" font-weight="700">3.68</text>
+    <text x="183" y="637" fill="#858ba0" font-size="12">Estimated GPA</text>
+    <rect x="818" y="578" width="291" height="54" rx="9" fill="url(#blue)"/><text x="963" y="611" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">Calculate GPA</text>
+    <text x="91" y="676" fill="#858ba0" font-size="10">For guidance only · Confirm results with your school</text>
+  </g>
+</svg>

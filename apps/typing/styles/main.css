@@ -344,3 +344,6 @@ ul, ol {
     display: none !important;
   }
 }
+
+.project-quote { max-width: var(--container-max); margin: 0 auto; padding: 1.75rem var(--container-padding) 2.5rem; }
+.project-quote blockquote { border-top: 1px solid var(--border-subtle); padding-top: 1rem; color: var(--text-muted); font-size: clamp(.95rem, 1.8vw, 1.15rem); font-style: italic; line-height: 1.6; text-align: center; }

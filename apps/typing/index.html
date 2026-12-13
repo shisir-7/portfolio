@@ -8,7 +8,7 @@
   <title>Free Online Typing Test — WPM &amp; Accuracy | Shisir Acharya</title>
   <meta name="description" content="Take a free online English typing test with timed or word-count practice. See WPM, typing accuracy and errors; your results stay in this browser." />
   <meta name="author" content="Shisir Acharya" />
-  <meta name="theme-color" content="#F7F5F0" />
+  <meta name="theme-color" content="#f7f8fc" />
   <link rel="canonical" href="https://shisiracharya7.com.np/typing/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Free Online Typing Test — WPM &amp; Accuracy" />
@@ -19,7 +19,7 @@
   <meta name="twitter:title" content="Free Online Typing Test — WPM &amp; Accuracy" />
   <meta name="twitter:description" content="Practice English typing and review your speed, accuracy and errors." />
   <meta name="twitter:image" content="https://shisiracharya7.com.np/assets/images/og-cover.png" />
-  <link rel="icon" type="image/svg+xml" href="/typing/assets/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=2" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -48,15 +48,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,600;1,6..72,300;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/typing/styles/typography.css" />
-  <link rel="stylesheet" href="/typing/styles/main.css" />
-  <link rel="stylesheet" href="/typing/styles/components.css" />
-  <link rel="stylesheet" href="/typing/styles/typing.css" />
+  <link rel="stylesheet" href="./styles/typography.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/components.css" />
+  <link rel="stylesheet" href="./styles/typing.css" />
+  <link rel="stylesheet" href="../../styles/unified-theme.css" />
 
 <script>
     (function () {
       try {
-        var t = localStorage.getItem('typing-theme');
+        var t = localStorage.getItem('sa-theme') || localStorage.getItem('typing-theme');
         if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
         document.documentElement.setAttribute('data-theme', t || 'light');
       } catch (e) {  }
@@ -70,12 +71,7 @@
 <header class="site-header focus-dim" role="banner">
     <div class="container site-header__inner">
       <div class="site-brand">
-        <svg class="site-brand__logo" width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect width="32" height="32" fill="#121211" rx="2"/>
-          <path d="M 8 8 L 18 8 L 24 16 L 14 16 Z" fill="#F7F5F0"/>
-          <path d="M 14 16 L 24 16 L 18 24 L 8 24 Z" fill="#DCD6C9" opacity="0.85"/>
-          <circle cx="22" cy="10" r="2.2" fill="#BD3A1B"/>
-        </svg>
+        <img class="site-brand__logo" src="../../assets/images/brand-logo.svg" alt="" />
         <div class="site-brand__text">
           <span class="site-brand__name">Shisir Acharya</span>
           <span class="site-brand__desc">Typing Speed Test</span>
@@ -278,8 +274,12 @@
           <div><dt>Raw WPM</dt><dd>All inserted characters—including incorrect and extra characters—divided by five and by active minutes.</dd></div>
           <div><dt>Accuracy</dt><dd>Correct character insertions divided by all character insertions. Backspaces are not counted as keystrokes.</dd></div>
         </dl>
-        <p>After a test, review errors and your saved progress history. Test history and preferences stay in this browser and are not uploaded. For another study tool, try the <a href="/gpa-calculator/">NEB GPA calculator for SEE and +2</a> or the <a href="/speed-test/">internet speed test</a>, or return to the <a href="/">portfolio homepage</a>.</p>
+        <p>After a test, review errors and your saved progress history. Test history and preferences stay in this browser and are not uploaded. For another study tool, try the <a href="../gpa-calculator/">NEB GPA calculator for SEE and +2</a> or the <a href="../speed-test/">internet speed test</a>, or return to the <a href="../../">portfolio homepage</a>.</p>
       </section>
+
+      <aside class="project-quote" aria-label="A note on practice">
+        <blockquote>Small, steady practice turns effort into fluency.</blockquote>
+      </aside>
 
     </div>
   </main>
@@ -521,10 +521,12 @@
     </div>
   </footer>
 
-  <script src="/typing/js/typing-data.js"></script>
-  <script src="/typing/js/typing-engine.js"></script>
-  <script src="/typing/js/typing-charts.js"></script>
-  <script src="/typing/js/typing-history.js"></script>
-  <script src="/typing/js/typing-app.js"></script>
+  <script src="./js/typing-data.js"></script>
+  <script src="./js/typing-engine.js"></script>
+  <script src="./js/typing-charts.js"></script>
+  <script src="./js/typing-history.js"></script>
+  <script src="./js/typing-app.js"></script>
 </body>
 </html>
+
+

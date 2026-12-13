@@ -28,27 +28,28 @@ shisir-acharya-portfolio/
 ├── js/
 │   ├── projects-data.js       # Structured project dataset with case studies, demoUrl & repoUrl
 │   └── app.js                 # Theme switcher, live clock, modal engine, clipboard, inquiry composer
-├── gpa-calculator/            # Standalone, bilingual NEB GPA calculator
-│   ├── index.html
-│   ├── css/styles.css
-│   ├── js/                    # Source-aware catalogue, estimates, and accessible interactions
-│   ├── images/thumbnail.svg
-│   ├── tests/                 # Grade-band, component, catalogue, and weighted-GPA tests
-│   └── AUDIT.md               # Source list, catalogue counts, and known limitations
-├── typing/                    # Standalone typing speed test (can be deployed independently)
-│   ├── index.html
-│   ├── styles/                # Typing styles plus bundled base styles
-│   ├── js/                    # Typing app modules
-│   └── assets/                # Typing app favicon
-├── speed-test/                # Standalone internet speed test (SpeedPulse)
-│   ├── index.html
-│   ├── styles.css
-│   ├── app.js                 # Gauge, live graph, results, history, sharing
-│   ├── engine.js              # Pure measurement logic (no DOM)
-│   ├── speedtest.worker.js    # Runs ping + download off the main thread
-│   ├── share.js               # Lazy-loaded 1200x630 result image renderer
-│   ├── fonts/                 # Subset self-hosted WOFF2 fonts
-│   └── tools/                 # Font subsetting scripts
+├── apps/                      # Standalone interactive web applications
+│   ├── gpa-calculator/        # Standalone, bilingual NEB GPA calculator
+│   │   ├── index.html
+│   │   ├── styles/            # Consolidated typography, base & calculator styles
+│   │   ├── js/                # Source-aware catalogue, estimates, and accessible interactions
+│   │   ├── images/thumbnail.svg
+│   │   ├── tests/             # Grade-band, component, catalogue, and weighted-GPA tests
+│   │   └── AUDIT.md           # Source list, catalogue counts, and known limitations
+│   ├── typing/                # Standalone typing speed test (can be deployed independently)
+│   │   ├── index.html
+│   │   ├── styles/            # Typing styles plus bundled base styles
+│   │   ├── js/                # Typing app modules & engine tests
+│   │   └── assets/            # Typing app favicon
+│   └── speed-test/            # Standalone internet speed test (SpeedPulse)
+│       ├── index.html
+│       ├── styles.css
+│       ├── app.js             # Gauge, live graph, results, history, sharing
+│       ├── engine.js          # Pure measurement logic (no DOM)
+│       ├── speedtest.worker.js # Runs ping + download off the main thread
+│       ├── share.js           # Lazy-loaded 1200x630 result image renderer
+│       ├── fonts/             # Subset self-hosted WOFF2 fonts
+│       └── tools/             # Font subsetting scripts
 └── assets/
     ├── favicon.svg            # Distinctive architectural brand logo
     └── images/
@@ -56,6 +57,7 @@ shisir-acharya-portfolio/
         ├── og-cover.png            # High-resolution (1200x630) social preview image
         ├── hero-composition.svg    # Editorial hero architectural artwork
         ├── avatar-shisir.svg       # Geometric monogram & biography emblem
+        ├── project-2-neb-gpa.svg   # NEB GPA calculator preview thumbnail
         ├── project-4-lumina.svg    # Lumina FinTech web app preview
         ├── project-5-chronicle.svg # Chronicle motion reel preview
         ├── project-6-forma.svg     # Forma architectural monograph preview

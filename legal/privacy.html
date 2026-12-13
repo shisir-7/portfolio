@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Shisir Acharya</title>
   <meta name="description" content="Privacy Policy and personal data protection standards for Shisir Acharya's creative studio and portfolio." />
-  <meta name="theme-color" content="#F7F5F0" />
+  <meta name="theme-color" content="#f7f8fc" />
+  <script src="../js/page-theme.js"></script>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
 
   
@@ -16,6 +17,7 @@
   <link rel="stylesheet" href="../styles/typography.css" />
   <link rel="stylesheet" href="../styles/main.css" />
   <link rel="stylesheet" href="../styles/components.css" />
+  <link rel="stylesheet" href="../styles/unified-theme.css" />
   <style>
     .legal-page {
       padding: clamp(3rem, 8vw, 6rem) 0;
@@ -94,12 +96,7 @@
   <header class="site-header" role="banner">
     <div class="container site-header__inner">
       <a href="../index.html" class="site-brand" aria-label="Shisir Acharya homepage">
-        <svg class="site-brand__logo" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect width="32" height="32" fill="#121211" rx="2"/>
-          <path d="M 8 8 L 18 8 L 24 16 L 14 16 Z" fill="#F7F5F0"/>
-          <path d="M 14 16 L 24 16 L 18 24 L 8 24 Z" fill="#DCD6C9" opacity="0.85"/>
-          <circle cx="22" cy="10" r="2.2" fill="#BD3A1B"/>
-        </svg>
+        <img class="site-brand__logo" src="../assets/images/brand-logo.svg" alt="" />
         <div class="site-brand__text">
           <span class="site-brand__name">Shisir Acharya</span>
           <span class="site-brand__desc">Independent Creative</span>
@@ -111,6 +108,7 @@
           <a href="../index.html#about" class="site-nav__link">About</a>
           <a href="../index.html#contact" class="site-nav__link">Contact</a>
         </div>
+        <button class="theme-toggle-btn" id="theme-toggle" type="button" aria-label="Toggle visual theme"></button>
       </nav>
     </div>
   </header>

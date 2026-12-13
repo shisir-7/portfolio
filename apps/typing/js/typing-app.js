@@ -105,7 +105,7 @@ window.TypingApp = (function () {
   function initTheme() {
     const btn = $('theme-toggle');
     const meta = document.querySelector('meta[name="theme-color"]');
-    const saved = localStorage.getItem('typing-theme');
+    const saved = localStorage.getItem('sa-theme') || localStorage.getItem('typing-theme');
     const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     setTheme(saved || (prefersDark ? 'dark' : 'light'));
 
@@ -114,7 +114,7 @@ window.TypingApp = (function () {
         const cur = document.documentElement.getAttribute('data-theme') || 'light';
         const next = cur === 'light' ? 'dark' : 'light';
         setTheme(next);
-        try { localStorage.setItem('typing-theme', next); } catch (e) {  }
+        try { localStorage.setItem('sa-theme', next); localStorage.setItem('typing-theme', next); } catch (e) {  }
         
         if (currentView === 'results' && result) renderResultCharts();
         if (currentView === 'history') renderHistory();
@@ -123,7 +123,7 @@ window.TypingApp = (function () {
 
     function setTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
-      if (meta) meta.setAttribute('content', theme === 'dark' ? '#10100F' : '#F7F5F0');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#11131e' : '#f7f8fc');
       if (btn) {
         btn.innerHTML = theme === 'dark'
           ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'

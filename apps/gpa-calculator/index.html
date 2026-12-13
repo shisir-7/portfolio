@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#F7F5F0" />
+  <meta name="theme-color" content="#f7f8fc" />
   <meta name="description" content="Estimate your Nepal NEB GPA for SEE or Grades 11–12. Enter subject marks or letter grades, review theory and practical components, and see how the estimate is calculated." />
   <title>NEB GPA Calculator for SEE &amp; +2 | Nepal GPA Estimate</title>
   <link rel="canonical" href="https://shisiracharya7.com.np/gpa-calculator/" />
@@ -39,7 +39,7 @@
       "browserRequirements": "Requires JavaScript"
     }
   </script>
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,600;1,6..72,300;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -51,7 +51,7 @@
         if (!t) t = "light";
         document.documentElement.setAttribute("data-theme", t);
         var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute("content", t === "dark" ? "#10100F" : "#F7F5F0");
+        if (m) m.setAttribute("content", t === "dark" ? "#11131e" : "#f7f8fc");
       } catch (e) {}
     })();
   </script>
@@ -1121,7 +1121,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   
   <link rel="stylesheet" href="./styles/typography.css" />
   <link rel="stylesheet" href="./styles/main.css" />
-  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./styles/styles.css" />
+  <link rel="stylesheet" href="../../styles/unified-theme.css" />
   <script type="module" src="./js/ui.js"></script>
   <script nomodule defer src="./js/app.bundle.js"></script>
   <script>
@@ -1275,8 +1276,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 
       <h2>Subject marks and important limitations</h2>
       <p>Marks distributions depend on the subject and level. The official <a href="https://neb.gov.np/neb-notice-file/Notices-202610011508438468.pdf" target="_blank" rel="noopener noreferrer">NEB SEE assessment framework (April 2025)</a> specifies 75 external and 25 internal marks for English, Mathematics, Science and Technology, and Social Studies. Some other subject and credit-hour details in the catalogue are historical or incomplete; their current applicability is not confirmed here. The calculator may use a four-credit default when a +2 subject has no component credit-hour values. Current subject combinations and all component pass thresholds are not fully verified or enforced.</p>
-      <p>This is an unofficial estimate, not an official NEB result. Check your current NEB or school guidance before relying on the result. For timed practice, try the <a href="/typing/">free online typing speed test</a>, or check your <a href="/speed-test/">internet connection speed</a>, or return to the <a href="/">portfolio homepage</a>.</p>
+      <p>This is an unofficial estimate, not an official NEB result. Check your current NEB or school guidance before relying on the result. For timed practice, try the <a href="../typing/">free online typing speed test</a>, or check your <a href="../speed-test/">internet connection speed</a>, or return to the <a href="../../">portfolio homepage</a>.</p>
     </article>
+
+    <aside class="project-quote" aria-label="A note on learning">
+      <blockquote>Every result starts with the patience to learn one step at a time.</blockquote>
+    </aside>
 
     <dialog class="subject-dialog" id="subject-dialog" aria-labelledby="dialog-title">
       <form class="dialog-header" method="dialog">
@@ -1300,3 +1305,5 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   </main>
 </body>
 </html>
+
+

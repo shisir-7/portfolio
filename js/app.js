@@ -6,7 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initCaseStudyModal();
   initInquiryForm();
   initClipboard();
-  initCustomCursor();
   initScrollSpy();
   initCookieConsent();
 });
@@ -33,8 +32,14 @@ function initTheme() {
 
   function setTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
+    document.querySelectorAll('[data-light-src][data-dark-src]').forEach((image) => {
+      image.src = theme === 'dark' ? image.dataset.darkSrc : image.dataset.lightSrc;
+    });
+    document.querySelectorAll('[data-light-srcset][data-dark-srcset]').forEach((source) => {
+      source.srcset = theme === 'dark' ? source.dataset.darkSrcset : source.dataset.lightSrcset;
+    });
     if (themeMeta) {
-      themeMeta.setAttribute('content', theme === 'dark' ? '#10100F' : '#F7F5F0');
+      themeMeta.setAttribute('content', theme === 'dark' ? '#11131e' : '#f7f8fc');
     }
     if (themeToggleBtn) {
       themeToggleBtn.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
@@ -137,6 +142,17 @@ function initProjects() {
 
   let activeCategory = 'all';
   let searchQuery = '';
+
+  function projectPicture(project, pictureClass, imageClass = '') {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const mobileImage = project.imageMobile || project.image;
+    const darkImage = project.imageDark || project.image;
+    const darkMobileImage = project.imageMobileDark || darkImage;
+    const mobileSource = project.imageMobile
+      ? `<source media="(max-width: 767px)" srcset="${isDark ? darkMobileImage : mobileImage}" data-light-srcset="${mobileImage}" data-dark-srcset="${darkMobileImage}" />`
+      : '';
+    return `<picture class="${pictureClass}">${mobileSource}<img class="${imageClass}" src="${isDark ? darkImage : project.image}" data-light-src="${project.image}" data-dark-src="${darkImage}" alt="${project.imageAlt || project.title + ' preview'}" loading="lazy" /></picture>`;
+  }
 
   function normalizeSearchText(value) {
     return value.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -242,7 +258,7 @@ function initProjects() {
         aria-label="${project.title}: ${project.searchDescription || project.summary}"
         ${project.projectUrl ? '' : `data-project-id="${project.id}"`}
       >
-        <img src="${project.image}" alt="${project.imageAlt || project.title + ' preview thumbnail'}" loading="lazy" />
+        ${projectPicture(project, 'project-search__suggestion-picture')}
         <span class="project-search__suggestion-copy">
           <span class="project-search__suggestion-title">${project.title}</span>
           <span class="project-search__suggestion-description">${project.searchDescription || project.summary}</span>
@@ -268,7 +284,7 @@ function initProjects() {
       return `
       <article class="project-card" ${cardAttributes}>
         <div class="project-card__media">
-          <img class="project-card__image" src="${project.image}" alt="${project.imageAlt}" loading="lazy" />
+          ${projectPicture(project, 'project-card__picture', 'project-card__image')}
           <span class="project-card__badge">${project.discipline}</span>
         </div>
         <div class="project-card__body">
@@ -295,7 +311,7 @@ function initProjects() {
     }
 
     if (counterEl) {
-      counterEl.textContent = `SHOWING ${filtered.length} OF ${window.PORTFOLIO_PROJECTS.length} WORKS`;
+      counterEl.textContent = `SHOWING ${filtered.length} OF ${window.PORTFOLIO_PROJECTS.length} PROJECTS`;
     }
 
     
@@ -445,8 +461,17 @@ function initCaseStudyModal() {
     document.getElementById('modal-meta-badge').textContent = project.badge;
 
     const modalImg = document.getElementById('modal-img');
-    modalImg.src = project.image;
+    const modalImgMobile = document.getElementById('modal-img-mobile');
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    modalImg.dataset.lightSrc = project.image;
+    modalImg.dataset.darkSrc = project.imageDark || project.image;
+    modalImg.src = isDark ? modalImg.dataset.darkSrc : modalImg.dataset.lightSrc;
     modalImg.alt = project.imageAlt;
+    if (modalImgMobile) {
+      modalImgMobile.dataset.lightSrcset = project.imageMobile || project.image;
+      modalImgMobile.dataset.darkSrcset = project.imageMobileDark || project.imageDark || project.image;
+      modalImgMobile.srcset = isDark ? modalImgMobile.dataset.darkSrcset : modalImgMobile.dataset.lightSrcset;
+    }
 
     
     const linksContainer = document.getElementById('modal-project-links');
@@ -661,10 +686,14 @@ function initCustomCursor() {
   requestAnimationFrame(animateFollower);
 
   
-  const hoverElements = document.querySelectorAll('a, button, .project-card, input, select, textarea');
-  hoverElements.forEach(el => {
-    el.addEventListener('mouseenter', () => follower.classList.add('cursor-hover'));
-    el.addEventListener('mouseleave', () => follower.classList.remove('cursor-hover'));
+  document.addEventListener('mouseover', (e) => {
+    const target = e.target.closest('a, button, .project-card, input, select, textarea');
+    if (target) follower.classList.add('cursor-hover');
+  });
+
+  document.addEventListener('mouseout', (e) => {
+    const target = e.target.closest('a, button, .project-card, input, select, textarea');
+    if (target) follower.classList.remove('cursor-hover');
   });
 }
 
@@ -731,4 +760,96 @@ function initCookieConsent() {
   if (declineBtn) {
     declineBtn.addEventListener('click', () => hideBanner('declined_non_essential'));
   }
+}
+
+function initMouseGlow() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const glow = document.createElement('div');
+  glow.className = 'mouse-glow';
+  document.body.appendChild(glow);
+
+  let x = window.innerWidth / 2;
+  let y = window.innerHeight / 2;
+  let gx = x;
+  let gy = y;
+
+  window.addEventListener('mousemove', (e) => {
+    x = e.clientX;
+    y = e.clientY;
+  });
+
+  function animate() {
+    gx += (x - gx) * 0.12;
+    gy += (y - gy) * 0.12;
+    glow.style.transform = `translate(${gx - 300}px, ${gy - 300}px)`;
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+}
+
+function initCardTilt() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const grid = document.getElementById('projects-grid');
+  if (!grid) return;
+
+  const handleMove = (e) => {
+    const cards = grid.querySelectorAll('.project-card');
+    const { clientX: mx, clientY: my } = e;
+
+    cards.forEach((card) => {
+      const rect = card.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = (mx - cx) / 12;
+      const dy = (my - cy) / 12;
+      card.style.transform = `rotateY(${dx}deg) rotateX(${-dy}deg)`;
+    });
+  };
+
+  const handleLeave = () => {
+    grid.querySelectorAll('.project-card').forEach((card) => {
+      card.style.transform = '';
+    });
+  };
+
+  grid.addEventListener('mousemove', handleMove);
+  grid.addEventListener('mouseleave', handleLeave);
+}
+
+function initMagneticButtons() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  document.querySelectorAll('.btn--primary, .magnetic').forEach((btn) => {
+    btn.addEventListener('mousemove', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = (e.clientX - cx) * 0.6;
+      const dy = (e.clientY - cy) * 0.6;
+      btn.style.transform = `translate(${dx}px, ${dy}px)`;
+    });
+
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+    });
+  });
+}
+
+function initMouseGradient() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  document.body.style.setProperty('--mouse-x', '50%');
+  document.body.style.setProperty('--mouse-y', '50%');
+
+  let mx = window.innerWidth / 2;
+  let my = window.innerHeight / 2;
+
+  window.addEventListener('mousemove', (e) => {
+    mx = e.clientX;
+    my = e.clientY;
+    document.body.style.setProperty('--mouse-x', `${mx}px`);
+    document.body.style.setProperty('--mouse-y', `${my}px`);
+  });
 }

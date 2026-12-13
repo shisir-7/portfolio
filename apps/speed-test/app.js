@@ -184,11 +184,11 @@ function applyTheme(theme) {
   
   const meta = document.querySelector('meta[name="theme-color"]:not([media])')
     || document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', isLight ? '#f5f7fc' : '#070b16');
+  if (meta) meta.setAttribute('content', isLight ? '#f7f8fc' : '#11131e');
 }
 
 function initTheme() {
-  const stored = readStorage(STORAGE.theme, null);
+  const stored = localStorage.getItem('sa-theme') || readStorage(STORAGE.theme, null);
   const systemLight = window.matchMedia('(prefers-color-scheme: light)').matches;
   applyTheme(stored || (systemLight ? 'light' : 'dark'));
 
@@ -196,13 +196,14 @@ function initTheme() {
     const next = dom.html.dataset.theme === 'light' ? 'dark' : 'light';
     applyTheme(next);
     writeStorage(STORAGE.theme, next);
+    try { localStorage.setItem('sa-theme', next); } catch {}
     
     gauge.redraw();
   });
 
   
   window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (event) => {
-    if (readStorage(STORAGE.theme, null)) return;
+    if (localStorage.getItem('sa-theme') || readStorage(STORAGE.theme, null)) return;
     applyTheme(event.matches ? 'light' : 'dark');
     gauge.redraw();
   });

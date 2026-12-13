@@ -207,9 +207,16 @@ for (const file of rootFiles) {
   }
 }
 
-const dirs = ['styles', 'js', 'assets', 'typing', 'gpa-calculator', 'speed-test', 'legal'];
+const dirs = ['styles', 'js', 'assets', 'legal'];
 for (const d of dirs) {
   copyDirectory(path.join(rootDir, d), path.join(distDir, d));
+}
+
+// Copy apps to both dist/apps/<app> and canonical root dist/<app> for direct routing compatibility
+const apps = ['typing', 'gpa-calculator', 'speed-test'];
+for (const app of apps) {
+  copyDirectory(path.join(rootDir, 'apps', app), path.join(distDir, app));
+  copyDirectory(path.join(rootDir, 'apps', app), path.join(distDir, 'apps', app));
 }
 
 console.log('Production build successfully generated in ./dist (unnecessary comments stripped).');

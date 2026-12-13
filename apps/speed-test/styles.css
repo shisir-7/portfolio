@@ -591,3 +591,12 @@ stroke: Highlight; }
 }
 [hidden] {
 display: none !important; }
+
+/* Reduce decorative noise and align speed test surfaces with the portfolio. */
+:root { --bg:#faf9f6; --surface:rgba(255,255,255,.96); --surface-solid:#fff; --surface-2:#f3f1eb; --surface-hover:#eeece5; --border:rgba(32,32,30,.1); --border-strong:rgba(32,32,30,.18); --text:#20201e; --text-2:#5e5b55; --text-3:#858178; --c-cyan:#a9432a; --c-blue:#a9432a; --c-violet:#a9432a; --brand-gradient:#a9432a; --shadow-accent:none; --glass-blur:0px; }
+[data-theme='dark'] { --bg:#141412; --surface:rgba(25,25,23,.98); --surface-solid:#191917; --surface-2:#1c1c19; --surface-hover:#252520; --border:rgba(242,240,233,.1); --border-strong:rgba(242,240,233,.18); --text:#f2f0e9; --text-2:#c8c4ba; --text-3:#9c988e; --c-cyan:#e07859; --c-blue:#e07859; --c-violet:#e07859; --brand-gradient:#e07859; }
+.bg-gradient { display:none; }
+.card { backdrop-filter:none; -webkit-backdrop-filter:none; box-shadow:var(--shadow-sm); }
+
+.project-quote { max-width: var(--container); margin: 0 auto; padding: var(--sp-6) clamp(16px, 4vw, 32px) var(--sp-7); }
+.project-quote blockquote { border-top: 1px solid var(--border); padding-top: var(--sp-4); color: var(--text-3); font-size: clamp(.95rem, 1.8vw, 1.15rem); font-style: italic; line-height: 1.6; text-align: center; }

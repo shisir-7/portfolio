@@ -1960,3 +1960,7 @@ a,
     min-height: -webkit-fill-available;
   }
 }
+
+/* Refined neutral app surface */
+:root { --bg-primary:#faf9f6; --bg-secondary:#f3f1eb; --surface-card:#fff; --surface-elevated:#f7f6f2; --text-primary:#20201e; --text-secondary:#5e5b55; --border-subtle:#e9e6df; --border-medium:#d9d5cb; --accent:#a9432a; --accent-hover:#87351f; --shadow-subtle:0 2px 12px rgba(32,32,30,.04); --shadow-medium:0 10px 28px rgba(32,32,30,.08); }
+[data-theme="dark"] { --bg-primary:#141412; --bg-secondary:#1c1c19; --surface-card:#191917; --surface-elevated:#20201d; --text-primary:#f2f0e9; --text-secondary:#c8c4ba; --border-subtle:#302f2a; --border-medium:#44423b; --accent:#e07859; --accent-hover:#ed8c6e; }
