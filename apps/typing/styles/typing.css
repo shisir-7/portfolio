@@ -445,13 +445,10 @@ body.is-fullscreen #typing-stage { max-height: 100vh; }
   border-radius: 2px;
   will-change: transform;
   transition: transform .12s cubic-bezier(.2, 0, .4, 1);
-  animation: tt-caret-blink 1.2s step-end infinite;
+  opacity: 1;
+  animation: none;
 }
 [data-theme="dark"] .tt-caret__bar { background: #f0c800; }
-@keyframes tt-caret-blink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
-}
 
 .tt-word.is-active {
   background: transparent;
