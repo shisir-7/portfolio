@@ -22,12 +22,17 @@ shisir-acharya-portfolio/
 ├── index.html                 # Main semantic HTML5 document
 ├── 404.html                   # Editorial 404 error page
 ├── styles/
-│   ├── typography.css         # Fluid typography scale, fonts & line heights
-│   ├── main.css               # Design tokens, CSS variables, reset & layout
-│   └── components.css         # Navigation, hero, case study modal, disciplines, about, contact & footer
+│   ├── site.css               # Main portfolio homepage styles
+│   ├── typography.css         # Shared typography and font definitions
+│   ├── main.css               # Shared foundation used by legal and app pages
+│   ├── components.css         # Shared navigation, content, and footer components
+│   └── unified-theme.css      # Shared portfolio theme tokens for subpages
 ├── js/
 │   ├── projects-data.js       # Structured project dataset with case studies, demoUrl & repoUrl
 │   └── app.js                 # Theme switcher, live clock, modal engine, clipboard, inquiry composer
+├── assets/
+│   ├── favicon.svg             # Main portfolio favicon
+│   └── images/                 # Brand, hero, social preview, and project artwork
 ├── apps/                      # Standalone interactive web applications
 │   ├── gpa-calculator/        # Standalone, bilingual NEB GPA calculator
 │   │   ├── index.html
@@ -50,19 +55,14 @@ shisir-acharya-portfolio/
 │       ├── share.js           # Lazy-loaded 1200x630 result image renderer
 │       ├── fonts/             # Subset self-hosted WOFF2 fonts
 │       └── tools/             # Font subsetting scripts
-└── assets/
-    ├── favicon.svg            # Distinctive architectural brand logo
-    └── images/
-        ├── brand-logo.svg          # Vector brand logo glyph
-        ├── og-cover.png            # High-resolution (1200x630) social preview image
-        ├── hero-composition.svg    # Editorial hero architectural artwork
-        ├── avatar-shisir.svg       # Geometric monogram & biography emblem
-        ├── project-2-neb-gpa.svg   # NEB GPA calculator preview thumbnail
-        ├── project-4-lumina.svg    # Lumina FinTech web app preview
-        ├── project-5-chronicle.svg # Chronicle motion reel preview
-        ├── project-6-forma.svg     # Forma architectural monograph preview
-        ├── project-7-typing-test.svg # Typing speed test dashboard preview
-        └── project-8-speed-test.svg # Internet speed test dashboard preview
+├── legal/                     # Privacy, terms, refunds, and cookie pages
+├── scripts/
+│   └── build.js               # Bundles/minifies production site into dist/
+├── .github/workflows/         # GitHub Pages build and deployment workflow
+├── package.json               # Build and test commands
+├── package-lock.json          # Reproducible npm dependency versions
+├── robots.txt                 # Search crawler rules and sitemap location
+└── sitemap.xml                # Canonical public pages for search engines
 ```
 
 ---
@@ -138,14 +138,10 @@ The internet speed test appears in the **Selected Work** project gallery and is 
 
 ---
 
-## ✦ How to Run and Preview
+## ✦ Build and Preview
 
-Since this project uses pure standard HTML5, CSS3, and JavaScript with zero build steps:
+Run `npm ci` followed by `npm run build` to create the production site in `dist/`. The build bundles and minifies production JavaScript and minifies HTML/CSS. Deploy the contents of `dist/` (the GitHub Pages workflow does this automatically). For local development, serve the repository root with a static server.
 
-1. Double-click **`index.html`** to open it directly in any modern browser (Google Chrome, Microsoft Edge, Safari, Firefox).
-2. Or use any static file server, for example:
-   - VS Code "Live Server" extension
-   - Or deploy directly to **GitHub Pages**, **Vercel**, **Netlify**, or **Cloudflare Pages** (no build command needed, publish directory is root `.`).
 
 ---
 
