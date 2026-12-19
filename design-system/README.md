@@ -15,9 +15,10 @@ Clean, editorial, friendly, and product focused. Use blue, white, and near-black
 | `--surface-elevated` | `#fafbff` | `#202437` | Raised surfaces |
 | `--text-primary` | `#171a28` | `#f6f7ff` | Headlines and primary copy |
 | `--text-secondary` | `#555b70` | `#c3c8dc` | Body copy |
-| `--text-muted` | `#858ba0` | `#969db8` | Metadata and hints |
+| `--text-muted` | `#62687c` | `#aeb5cc` | Metadata and hints; maintains readable contrast |
 | `--border-subtle` | `#e4e7f0` | `#2b3045` | Dividers and quiet borders |
 | `--border-medium` | `#cfd4e3` | `#3a4059` | Inputs and prominent borders |
+| `--border-contrast` | `#858ba0` | `#69718c` | Component outlines that need stronger visibility |
 | `--accent` | `#5b5ce2` | `#9293ff` | Actions, links, focus, highlights |
 | `--accent-hover` | `#4849c3` | `#b0b1ff` | Hover and pressed states |
 | `--accent-tint` | `#eff0ff` | `#292b46` | Soft accent fills |

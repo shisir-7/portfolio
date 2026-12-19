@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-  <script src="js/clean-url.js"></script>
+  <script defer src="js/clean-url.js"></script>
 
 <title>Shisir Acharya — UI/UX Designer, Video Editor &amp; Graphic Designer</title>
   <meta name="title" content="Shisir Acharya — UI/UX Designer, Video Editor &amp; Graphic Designer" />
@@ -54,10 +54,12 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
 
-<link rel="stylesheet" href="styles/typography.css" />
-  <link rel="stylesheet" href="styles/site.css" />
+<link rel="preload" href="styles/typography.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" href="styles/site.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="styles/typography.css" /><link rel="stylesheet" href="styles/site.css" /></noscript>
 </head>
 <body>
 
@@ -167,8 +169,8 @@
 
 <div class="hero-visual" aria-hidden="true">
             <picture>
-              <source media="(max-width: 767px)" srcset="assets/images/hero-composition-mobile.svg" />
-              <img src="assets/images/hero-composition.svg" alt="A modern interface design collage with dashboard cards, charts, and color studies" fetchpriority="high" />
+              <source media="(max-width: 767px)" srcset="assets/images/hero-composition-mobile.svg" width="760" height="560" />
+              <img src="assets/images/hero-composition.svg" width="800" height="900" alt="A modern interface design collage with dashboard cards, charts, and color studies" fetchpriority="high" />
             </picture>
           </div>
 
@@ -224,7 +226,7 @@
           <!-- Static fallback card: replaced by js/app.js renderProjects() when JavaScript runs. -->
           <a href="#case-study-modal" class="project-card" data-project-id="typing-speed-test" aria-label="View case study for Typing Speed Test — WPM &amp; Accuracy">
             <div class="project-card__media">
-              <picture class="project-card__picture"><img class="project-card__image" src="assets/images/project-7-typing-test.svg" alt="Typing practice dashboard with speed results, accuracy, and a live chart" loading="lazy" /></picture>
+              <picture class="project-card__picture"><img class="project-card__image" src="assets/images/project-7-typing-test.svg" width="1200" height="750" alt="Typing practice dashboard with speed results, accuracy, and a live chart" loading="lazy" /></picture>
               <span class="project-card__badge">Web Application</span>
             </div>
             <div class="project-card__body">
@@ -247,7 +249,7 @@
           <!-- Static fallback card: replaced by js/app.js renderProjects() when JavaScript runs. -->
           <a href="#case-study-modal" class="project-card" data-project-id="neb-gpa-calculator" aria-label="View case study for NEB GPA Calculator — SEE &amp; +2 Marks">
             <div class="project-card__media">
-              <picture class="project-card__picture"><img class="project-card__image" src="assets/images/project-2-neb-gpa.svg" alt="NEB GPA calculator with subject marks and estimated grades" loading="lazy" /></picture>
+              <picture class="project-card__picture"><img class="project-card__image" src="assets/images/project-2-neb-gpa.svg" width="1200" height="750" alt="NEB GPA calculator with subject marks and estimated grades" loading="lazy" /></picture>
               <span class="project-card__badge">Web Application</span>
             </div>
             <div class="project-card__body">
@@ -270,7 +272,7 @@
           <!-- Static fallback card: replaced by js/app.js renderProjects() when JavaScript runs. -->
           <a href="#case-study-modal" class="project-card" data-project-id="speed-pulse-test" aria-label="View case study for SpeedPulse — Internet Speed Test">
             <div class="project-card__media">
-              <picture class="project-card__picture"><img class="project-card__image" src="assets/images/project-8-speed-test.svg" alt="Internet speed test dashboard with download, upload, ping, and a live graph" loading="lazy" /></picture>
+              <picture class="project-card__picture"><img class="project-card__image" src="assets/images/project-8-speed-test.svg" width="1200" height="750" alt="Internet speed test dashboard with download, upload, ping, and a live graph" loading="lazy" /></picture>
               <span class="project-card__badge">Web Application</span>
             </div>
             <div class="project-card__body">
@@ -313,7 +315,7 @@
             <h3 class="cert-card__title">Apply AI at Work Pathway Completion</h3>
             <div class="cert-card__footer">
               <span class="cert-card__date">Issued Nov 17, 2026 · Expires May 17, 2027</span>
-              <a class="cert-card__verify" href="https://oaiacademy.credential.net/de10273a-5f53-4cdf-9c89-721eddd61075" target="_blank" rel="noopener noreferrer">Verify Certificate <span aria-hidden="true">↗</span></a>
+              <a class="cert-card__verify" href="https://oaiacademy.credential.net/de10273a-5f53-4cdf-9c89-721eddd61075" target="_blank" rel="noopener noreferrer" aria-label="Verify OpenAI Academy certificate">Verify Certificate <span aria-hidden="true">↗</span></a>
             </div>
           </article>
 
@@ -322,7 +324,7 @@
             <h3 class="cert-card__title">Explore Emerging Tech</h3>
             <div class="cert-card__footer">
               <span class="cert-card__date">Issued Nov 8, 2026</span>
-              <a class="cert-card__verify" href="https://www.credly.com/badges/eed3ee20-f59f-45cb-8351-b6b47fed5016/public_url" target="_blank" rel="noopener noreferrer">Verify Certificate <span aria-hidden="true">↗</span></a>
+              <a class="cert-card__verify" href="https://www.credly.com/badges/eed3ee20-f59f-45cb-8351-b6b47fed5016/public_url" target="_blank" rel="noopener noreferrer" aria-label="Verify IBM SkillsBuild Explore Emerging Tech certificate">Verify Certificate <span aria-hidden="true">↗</span></a>
             </div>
           </article>
 
@@ -331,7 +333,7 @@
             <h3 class="cert-card__title">Project Management Fundamentals</h3>
             <div class="cert-card__footer">
               <span class="cert-card__date">Issued Nov 12, 2026</span>
-              <a class="cert-card__verify" href="https://www.credly.com/badges/4ce98797-5df3-49f1-b89b-e36d8db0308c/public_url" target="_blank" rel="noopener noreferrer">Verify Certificate <span aria-hidden="true">↗</span></a>
+              <a class="cert-card__verify" href="https://www.credly.com/badges/4ce98797-5df3-49f1-b89b-e36d8db0308c/public_url" target="_blank" rel="noopener noreferrer" aria-label="Verify IBM SkillsBuild Project Management Fundamentals certificate">Verify Certificate <span aria-hidden="true">↗</span></a>
             </div>
           </article>
 
@@ -340,7 +342,7 @@
             <h3 class="cert-card__title">AI Fluency: Framework &amp; Foundations</h3>
             <div class="cert-card__footer">
               <span class="cert-card__date">Issued Nov 12, 2026</span>
-              <a class="cert-card__verify" href="https://academy.claude.com/verify/575a3a45b5c6e153f92e0c3eaacee42e" target="_blank" rel="noopener noreferrer">Verify Certificate <span aria-hidden="true">↗</span></a>
+              <a class="cert-card__verify" href="https://academy.claude.com/verify/575a3a45b5c6e153f92e0c3eaacee42e" target="_blank" rel="noopener noreferrer" aria-label="Verify Anthropic certificate">Verify Certificate <span aria-hidden="true">↗</span></a>
             </div>
           </article>
 
@@ -349,7 +351,7 @@
             <h3 class="cert-card__title">Introduction to Generative AI</h3>
             <div class="cert-card__footer">
               <span class="cert-card__date">Issued Nov 9, 2026</span>
-              <a class="cert-card__verify" href="https://www.skills.google/public_profiles/331c053e-65a1-442d-84c7-2f83936d8407/badges/29513891" target="_blank" rel="noopener noreferrer">Verify Certificate <span aria-hidden="true">↗</span></a>
+              <a class="cert-card__verify" href="https://www.skills.google/public_profiles/331c053e-65a1-442d-84c7-2f83936d8407/badges/29513891" target="_blank" rel="noopener noreferrer" aria-label="Verify Google certificate">Verify Certificate <span aria-hidden="true">↗</span></a>
             </div>
           </article>
 
@@ -357,7 +359,7 @@
             <div class="cert-card__issuer">HubSpot Academy</div>
             <h3 class="cert-card__title">Digital Marketing Certification</h3>
             <div class="cert-card__footer">
-              <a class="cert-card__verify" href="https://app-na2.hubspot.com/academy/achievements/nvhkvr9b/en/1/shisir-acharya/digital-marketing-certified" target="_blank" rel="noopener noreferrer">View Certificate <span aria-hidden="true">↗</span></a>
+              <a class="cert-card__verify" href="https://app-na2.hubspot.com/academy/achievements/nvhkvr9b/en/1/shisir-acharya/digital-marketing-certified" target="_blank" rel="noopener noreferrer" aria-label="Verify HubSpot Digital Marketing certificate">View Certificate <span aria-hidden="true">↗</span></a>
             </div>
           </article>
         </div>
@@ -473,8 +475,8 @@
 
 <div class="about-visual" aria-hidden="true">
             <picture>
-              <source media="(max-width: 767px)" srcset="assets/images/avatar-shisir-mobile.svg" />
-              <img src="assets/images/avatar-shisir.svg" alt="Shisir Acharya design profile graphic" loading="lazy" />
+              <source media="(max-width: 767px)" srcset="assets/images/avatar-shisir-mobile.svg" width="800" height="600" />
+              <img src="assets/images/avatar-shisir.svg" width="600" height="700" alt="Shisir Acharya design profile graphic" loading="lazy" />
             </picture>
           </div>
 
@@ -612,7 +614,7 @@
               Have a project, an idea, or an interesting collaboration in mind? Whether you're building a digital interface, cutting a narrative story, or defining a visual identity, let's make something meaningful together.
             </p>
 
-            <div class="business-details-card" style="background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 1.25rem; margin: 1.5rem 0; font-size: var(--text-xs);">
+            <div class="business-details-card" style="background: var(--surface-card); border: 1px solid var(--border-contrast); border-radius: 4px; padding: 1.25rem; margin: 1.5rem 0; font-size: var(--text-xs);">
               <div style="font-family: var(--font-mono); color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.4rem; font-weight: 600; letter-spacing: 0.05em;">Registered Studio Entity</div>
               <div style="color: var(--text-primary); font-weight: 700; font-size: var(--text-sm);">Shisir Acharya Studio</div>
               <div style="color: var(--text-secondary); margin-top: 0.25rem;">Kapilvastu, Lumbini Province, Nepal</div>
@@ -761,8 +763,8 @@
 
 <div class="modal-media-frame">
         <picture class="modal-project-artwork">
-          <source id="modal-img-mobile" media="(max-width: 767px)" srcset="" />
-          <img id="modal-img" src="" alt="Project visual preview" />
+          <source id="modal-img-mobile" media="(max-width: 767px)" />
+          <img id="modal-img" width="1200" height="750" alt="Project visual preview" />
         </picture>
       </div>
 
@@ -845,8 +847,8 @@
     </div>
   </div>
 
-<script src="js/projects-data.js"></script>
-  <script src="js/app.js"></script>
+<script defer src="js/projects-data.js"></script>
+  <script defer src="js/app.js"></script>
 
 <aside class="cookie-banner" id="cookie-banner" role="region" aria-label="Cookie and Privacy Preferences" hidden>
     <div class="cookie-banner__inner">

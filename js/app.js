@@ -196,7 +196,7 @@ function initProjects() {
   function projectPicture(project, pictureClass, imageClass = '') {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     const darkImage = project.imageDark || project.image;
-    return `<picture class="${pictureClass}"><img class="${imageClass}" src="${isDark ? darkImage : project.image}" data-light-src="${project.image}" data-dark-src="${darkImage}" alt="${project.imageAlt || project.title + ' preview'}" loading="lazy" /></picture>`;
+    return `<picture class="${pictureClass}"><img class="${imageClass}" src="${isDark ? darkImage : project.image}" width="1200" height="750" data-light-src="${project.image}" data-dark-src="${darkImage}" alt="${project.imageAlt || project.title + ' preview'}" loading="lazy" /></picture>`;
   }
 
   function normalizeSearchText(value) {
