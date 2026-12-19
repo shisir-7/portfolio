@@ -22,6 +22,7 @@ const text = {
     subjectGrade: "Subject grade", marksObtained: "Marks obtained", chooseGrade: "Choose grade", searchSubjects: "Search subjects",
     customSubject: "Create custom subject", subjectName: "Subject name", theoryMaximum: "Theory maximum",
     practicalMaximum: "Practical maximum", saveSubject: "Save subject", remove: "Remove",
+    done: "Done", optional: "Optional", removeOptionalSubject: "Remove optional Computer Science subject",
     selected: "Added", add: "Add", none: "No subjects selected",
     unknown: "Max unknown", overallGpa: "Indicative GPA", overallGrade: "Overall Grade",
     ready: "Equal-weight estimate", readyPartial: "Indicative GPA based on {count} completed subject(s).", incomplete: "Enter all available marks or grades to see GPA",
@@ -54,6 +55,7 @@ const text = {
     subjectGrade: "विषय ग्रेड", marksObtained: "प्राप्ताङ्क", chooseGrade: "ग्रेड छान्नुहोस्", searchSubjects: "विषय खोज्नुहोस्",
     customSubject: "आफ्नो विषय बनाउनुहोस्", subjectName: "विषयको नाम", theoryMaximum: "सैद्धान्तिक पूर्णाङ्क",
     practicalMaximum: "प्रयोगात्मक पूर्णाङ्क", saveSubject: "विषय सुरक्षित गर्नुहोस्", remove: "हटाउनुहोस्",
+    done: "भयो", optional: "ऐच्छिक", removeOptionalSubject: "ऐच्छिक कम्प्युटर विज्ञान विषय हटाउनुहोस्",
     selected: "थपिएको", add: "थप्नुहोस्", none: "विषय छानिएको छैन",
     unknown: "पूर्णाङ्क अज्ञात", overallGpa: "अनुमानित GPA", overallGrade: "समग्र ग्रेड",
     ready: "समान भारको अनुमान", readyPartial: "पूरा भएका {count} वटा विषयमा आधारित अनुमानित GPA.", incomplete: "GPA हेर्न सबै उपलब्ध प्राप्ताङ्क वा ग्रेड भर्नुहोस्",
@@ -86,7 +88,7 @@ function getPresets() {
     },
     "12": {
       science: { compulsory: ["English", "Nepali", "Mathematics", "Physics", "Chemistry", "Social Studies & Life Skill Education"], elective: ["Biology", "Computer Science"], electiveLabel: t("chooseElectivesScience"), maxElectives: 1 },
-      management: { compulsory: ["English", "Nepali", "Accounting", "Economics", "Mathematics", "Social Studies & Life Skill Education"], elective: ["Business Studies", "Finance"], electiveLabel: t("chooseElectivesManagement"), maxElectives: 1 },
+      management: { compulsory: ["English", "Nepali", "Accounting", "Economics", "Mathematics", "Social Studies & Life Skill Education"], optional: ["Computer Science"], elective: ["Business Studies", "Finance"], electiveLabel: t("chooseElectivesManagement"), maxElectives: 1 },
       humanities: { compulsory: ["English", "Nepali", "History", "Geography"], elective: ["Sociology", "Rural Development"], electiveLabel: t("chooseElectivesHumanities"), maxElectives: 1 },
       law: { compulsory: ["English", "Nepali", "Jurisprudence and Legal Theories", "Legal Drafting", "Civil and Criminal Law and Justice", "General Law"], elective: ["Procedural Law"], electiveLabel: t("chooseElectivesLaw"), maxElectives: 1 },
       technical: { compulsory: ["English", "Nepali", "Mathematics", "Physics", "Chemistry"], elective: ["Computer Science", "Hotel Management", "Culinary Arts", "Tourism and Mountaineering Studies"], electiveLabel: t("chooseElectivesTechnical"), maxElectives: 1 },
@@ -107,6 +109,7 @@ const gpaElement = document.getElementById("live-gpa");
 const gradeElement = document.getElementById("live-grade");
 const downloadButton = document.getElementById("download-pdf");
 const dialog = document.getElementById("subject-dialog");
+const subjectDoneButton = document.getElementById("subject-done");
 const searchInput = document.getElementById("catalogue-search");
 const catalogueResults = document.getElementById("catalogue-results");
 const customForm = document.getElementById("custom-subject-form");
@@ -119,6 +122,7 @@ let mode = "marks";
 let selectedSubjects = [];
 let subjectSequence = 0;
 let lastAcademicStream = "science";
+let dialogStartingSubjectIds = new Set();
 
 const getLevelValue = () => levelTrigger?.getAttribute("data-value") || "";
 const getStreamValue = () => streamTrigger?.getAttribute("data-value") || "science";
@@ -335,6 +339,10 @@ function initialSubjects() {
     const subject = catalogueForLevel(level).find(s => s.name.toLocaleLowerCase() === name.toLocaleLowerCase());
     if (subject) records.push(createSubject(subject));
   }
+  for (const name of preset.optional ?? []) {
+    const subject = catalogueForLevel(level).find(s => s.name.toLocaleLowerCase() === name.toLocaleLowerCase());
+    if (subject) records.push({ ...createSubject(subject), optional: true });
+  }
   return records;
 }
 
@@ -548,9 +556,10 @@ function renderSubject(subject) {
       subject.practicalMaximum !== null && gradeField(subject, "practical", t("practicalGrade"))
     ].filter(Boolean).join("")
     : gradeField(subject, "overall", t("subjectGrade"));
-  return `<article class="subject-card" data-key="${safe(subject.key)}">
+  return `<article class="subject-card${subject.optional ? " is-optional" : ""}" data-key="${safe(subject.key)}" tabindex="-1">
     <div class="subject-heading">
       <h2>${safe(subject.name)}</h2>
+      ${subject.optional ? `<span class="subject-optional-badge">${safe(t("optional"))}</span><button type="button" class="subject-remove" data-remove-key="${safe(subject.key)}" aria-label="${safe(t("removeOptionalSubject"))}" title="${safe(t("remove"))}">×</button>` : ""}
       <span class="subject-grade${badgeClass}" aria-label="Subject grade">${safe(badgeText)}</span>
     </div>
     <div class="subject-fields">
@@ -926,6 +935,15 @@ subjectList.addEventListener("input", event => {
 });
 
 subjectList.addEventListener("click", event => {
+  const removeButton = event.target.closest(".subject-remove");
+  if (removeButton) {
+    const subject = selectedSubjects.find(item => item.key === removeButton.dataset.removeKey);
+    if (subject) {
+      selectedSubjects = selectedSubjects.filter(item => item !== subject);
+      renderSubjects();
+    }
+    return;
+  }
   const button = event.target.closest(".subject-card__switch");
   if (!button) return;
   event.preventDefault();
@@ -969,12 +987,33 @@ subjectList.addEventListener("change", event => {
   updateResult();
 });
 
+function updateSubjectDoneVisibility() {
+  subjectDoneButton.hidden = !selectedSubjects.some(subject => !dialogStartingSubjectIds.has(subject.id));
+}
+
+function returnToAddedSubject() {
+  const addedSubject = [...selectedSubjects].reverse().find(subject => !dialogStartingSubjectIds.has(subject.id));
+  dialog.close();
+  requestAnimationFrame(() => {
+    const card = addedSubject
+      ? subjectList.querySelector(`.subject-card[data-key="${CSS.escape(addedSubject.key)}"]`)
+      : null;
+    const destination = card || document.getElementById("subjects-section");
+    destination?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    card?.focus({ preventScroll: true });
+  });
+}
+
+subjectDoneButton.addEventListener("click", returnToAddedSubject);
+
 document.getElementById("add-subject").addEventListener("click", () => {
   if (!getLevelValue()) {
     statusElement.textContent = t("chooseLevelStatus");
     levelTrigger.focus();
     return;
   }
+  dialogStartingSubjectIds = new Set(selectedSubjects.map(subject => subject.id));
+  subjectDoneButton.hidden = true;
   customForm.hidden = true;
   searchInput.value = "";
   renderCatalogue();
@@ -993,6 +1032,7 @@ catalogueResults.addEventListener("click", event => {
   else if (!selectedSubjects.some(item => item.id === subject.id)) selectedSubjects.push(createSubject(subject));
   renderSubjects();
   renderCatalogue();
+  updateSubjectDoneVisibility();
 });
 
 document.getElementById("show-custom-form").addEventListener("click", () => {
@@ -1025,8 +1065,9 @@ customForm.addEventListener("submit", event => {
   if (!saveCustomSubjects(customSubjects)) return;
   selectedSubjects.push(createSubject(record));
   customForm.reset();
-  dialog.close();
   renderSubjects();
+  renderCatalogue();
+  updateSubjectDoneVisibility();
 });
 
 document.getElementById("reset-calculator").addEventListener("click", () => {

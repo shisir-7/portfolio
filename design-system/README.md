@@ -53,7 +53,7 @@ Use `--accent-muted` for translucent focus or hover rings. Use white text on sol
 ## Responsive behavior and accessibility
 
 - Support widths from 320px upward. Use fluid `clamp()` sizing and flexible grids; avoid fixed widths that cause horizontal scrolling.
-- At phone widths, stack multi-column content, allow action rows to wrap, retain touch targets around 44px, and keep navigation in the mobile drawer. At desktop widths, expand navigation and use the existing multi-column layouts.
+- At phone widths, stack multi-column content, use compact project cards with a 16:10 preview and title only, allow action rows to wrap, retain touch targets around 44px, and keep navigation in the mobile drawer. At desktop widths, expand navigation and use the existing multi-column layouts.
 - Keep color contrast, semantic headings, keyboard access, reduced-motion behavior, and focus indicators. Don't use color alone to convey status.
 
 ## Source files

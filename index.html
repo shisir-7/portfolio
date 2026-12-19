@@ -113,7 +113,7 @@
     </div>
   </header>
 
-<div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
+<div class="mobile-nav-drawer" id="mobile-nav-drawer" inert>
     <div class="mobile-nav-drawer__links">
       <a href="#work" class="mobile-nav-drawer__link">Selected Work</a>
       <a href="#certifications" class="mobile-nav-drawer__link">Certifications</a>
@@ -222,9 +222,9 @@
 
 <div class="projects-grid" id="projects-grid" role="region" aria-label="Projects Showcase">
           <!-- Static fallback card: replaced by js/app.js renderProjects() when JavaScript runs. -->
-          <article class="project-card" data-project-id="typing-speed-test" tabindex="0" role="button" aria-label="View case study for Typing Speed Test — WPM &amp; Accuracy">
+          <a href="#case-study-modal" class="project-card" data-project-id="typing-speed-test" aria-label="View case study for Typing Speed Test — WPM &amp; Accuracy">
             <div class="project-card__media">
-              <picture class="project-card__picture"><source media="(max-width: 767px)" srcset="assets/images/project-7-typing-test-mobile.svg" /><img class="project-card__image" src="assets/images/project-7-typing-test.svg" alt="Typing practice dashboard with speed results, accuracy, and a live chart" loading="lazy" /></picture>
+              <picture class="project-card__picture"><img class="project-card__image" src="assets/images/project-7-typing-test.svg" alt="Typing practice dashboard with speed results, accuracy, and a live chart" loading="lazy" /></picture>
               <span class="project-card__badge">Web Application</span>
             </div>
             <div class="project-card__body">
@@ -242,12 +242,12 @@
                 </span>
               </div>
             </div>
-          </article>
+          </a>
 
           <!-- Static fallback card: replaced by js/app.js renderProjects() when JavaScript runs. -->
-          <article class="project-card" data-project-id="neb-gpa-calculator" tabindex="0" role="button" aria-label="View case study for NEB GPA Calculator — SEE &amp; +2 Marks">
+          <a href="#case-study-modal" class="project-card" data-project-id="neb-gpa-calculator" aria-label="View case study for NEB GPA Calculator — SEE &amp; +2 Marks">
             <div class="project-card__media">
-              <picture class="project-card__picture"><source media="(max-width: 767px)" srcset="assets/images/project-2-neb-gpa-mobile.svg" /><img class="project-card__image" src="assets/images/project-2-neb-gpa.svg" alt="NEB GPA calculator with subject marks and estimated grades" loading="lazy" /></picture>
+              <picture class="project-card__picture"><img class="project-card__image" src="assets/images/project-2-neb-gpa.svg" alt="NEB GPA calculator with subject marks and estimated grades" loading="lazy" /></picture>
               <span class="project-card__badge">Web Application</span>
             </div>
             <div class="project-card__body">
@@ -265,12 +265,12 @@
                 </span>
               </div>
             </div>
-          </article>
+          </a>
 
           <!-- Static fallback card: replaced by js/app.js renderProjects() when JavaScript runs. -->
-          <article class="project-card" data-project-id="speed-pulse-test" tabindex="0" role="button" aria-label="View case study for SpeedPulse — Internet Speed Test">
+          <a href="#case-study-modal" class="project-card" data-project-id="speed-pulse-test" aria-label="View case study for SpeedPulse — Internet Speed Test">
             <div class="project-card__media">
-              <picture class="project-card__picture"><source media="(max-width: 767px)" srcset="assets/images/project-8-speed-test-mobile.svg" /><img class="project-card__image" src="assets/images/project-8-speed-test.svg" alt="Internet speed test dashboard with download, upload, ping, and a live graph" loading="lazy" /></picture>
+              <picture class="project-card__picture"><img class="project-card__image" src="assets/images/project-8-speed-test.svg" alt="Internet speed test dashboard with download, upload, ping, and a live graph" loading="lazy" /></picture>
               <span class="project-card__badge">Web Application</span>
             </div>
             <div class="project-card__body">
@@ -288,7 +288,7 @@
                 </span>
               </div>
             </div>
-          </article>
+          </a>
         </div>
 
       </div>

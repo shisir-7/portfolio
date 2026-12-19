@@ -62,6 +62,9 @@ body {
   transition: background-color 260ms ease, color 260ms ease;
 }
 body, button, input, select, textarea { font-family: var(--font-sans); }
+select option { background-color: var(--surface-card); color: var(--text-primary); }
+[data-theme="dark"] select option:hover, [data-theme="dark"] select option:checked { background-color: #292b46; color: #f6f7ff; }
+[data-theme="light"] select option:hover, [data-theme="light"] select option:checked { background-color: #eff0ff; color: #171a28; }
 img, svg, video { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 button { color: inherit; font: inherit; cursor: pointer; }
@@ -393,9 +396,9 @@ body { isolation: isolate; }
   .filter-btn { padding-inline: .62rem; }
   .work-counter { justify-self: end; }
   .projects-grid { grid-template-columns: 1fr; gap: 1rem; }
-  .project-card__body { padding: 1rem; }
-  .project-card__title { font-size: 1.15rem; }
-  .project-card__summary { font-size: .82rem; }
+  .project-card__body { padding: .85rem 1rem; }
+  .project-card__meta, .project-card__summary, .project-card__footer, .project-card__badge { display: none; }
+  .project-card__title { margin: 0; font-size: 1rem; line-height: 1.35; }
   .discipline-item { grid-template-columns: 2rem minmax(0, 1fr); gap: .6rem 1rem; padding: 1.35rem 0; }
   .discipline-item__body { grid-column: 2; }
   .discipline-item__title { font-size: 1.1rem; }
@@ -571,10 +574,13 @@ body { background: radial-gradient(34rem circle at var(--mouse-x, 75%) var(--mou
   .project-card:hover .project-card__media::before { opacity: 1; transform: translateY(0); }
 }
 @media (hover: none), (max-width: 767px) {
-  .project-card__media { aspect-ratio: 3 / 4; }
+  .project-card__media { aspect-ratio: 16 / 10; }
   .project-card__media::after { inset: 55% 0 0; opacity: .48; }
   .project-card__media::before { bottom: .8rem; left: .85rem; opacity: 1; transform: none; }
   .project-card__image { object-fit: cover; }
+}
+@media (max-width: 767px) {
+  .project-card__media::before, .project-card__media::after { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-visual img, .about-visual img, .project-card__image, .project-card__media::before, .project-card__media::after { transition: none; }

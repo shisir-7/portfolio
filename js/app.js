@@ -122,7 +122,7 @@ function initNavigation() {
       const isOpen = mobileToggle.classList.toggle('open');
       mobileDrawer.classList.toggle('open', isOpen);
       mobileToggle.setAttribute('aria-expanded', isOpen);
-      mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+      mobileDrawer.inert = !isOpen;
       document.body.style.overflow = isOpen ? 'hidden' : '';
       if (isOpen && mobileLinks[0]) mobileLinks[0].focus();
     });
@@ -132,8 +132,9 @@ function initNavigation() {
         mobileToggle.classList.remove('open');
         mobileDrawer.classList.remove('open');
         mobileToggle.setAttribute('aria-expanded', 'false');
-        mobileDrawer.setAttribute('aria-hidden', 'true');
+        mobileDrawer.inert = true;
         document.body.style.overflow = '';
+        mobileToggle.focus({ preventScroll: true });
       });
     });
 
@@ -143,7 +144,7 @@ function initNavigation() {
         mobileToggle.classList.remove('open');
         mobileDrawer.classList.remove('open');
         mobileToggle.setAttribute('aria-expanded', 'false');
-        mobileDrawer.setAttribute('aria-hidden', 'true');
+        mobileDrawer.inert = true;
         document.body.style.overflow = '';
         mobileToggle.focus();
         return;
@@ -194,13 +195,8 @@ function initProjects() {
 
   function projectPicture(project, pictureClass, imageClass = '') {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    const mobileImage = project.imageMobile || project.image;
     const darkImage = project.imageDark || project.image;
-    const darkMobileImage = project.imageMobileDark || darkImage;
-    const mobileSource = project.imageMobile
-      ? `<source media="(max-width: 767px)" srcset="${isDark ? darkMobileImage : mobileImage}" data-light-srcset="${mobileImage}" data-dark-srcset="${darkMobileImage}" />`
-      : '';
-    return `<picture class="${pictureClass}">${mobileSource}<img class="${imageClass}" src="${isDark ? darkImage : project.image}" data-light-src="${project.image}" data-dark-src="${darkImage}" alt="${project.imageAlt || project.title + ' preview'}" loading="lazy" /></picture>`;
+    return `<picture class="${pictureClass}"><img class="${imageClass}" src="${isDark ? darkImage : project.image}" data-light-src="${project.image}" data-dark-src="${darkImage}" alt="${project.imageAlt || project.title + ' preview'}" loading="lazy" /></picture>`;
   }
 
   function normalizeSearchText(value) {
@@ -327,11 +323,11 @@ function initProjects() {
     const filtered = categoryMatches.filter(project => matchesProject(project, query));
 
     grid.innerHTML = filtered.map(project => {
-      const cardAttributes = `data-project-id="${project.id}" tabindex="0" role="button" aria-label="View case study for ${project.title}"`;
+      const cardAttributes = `href="#case-study-modal" data-project-id="${project.id}" aria-label="View case study for ${project.title}"`;
       const actionLabel = 'Case Study';
 
       return `
-      <article class="project-card" ${cardAttributes}>
+      <a class="project-card" ${cardAttributes}>
         <div class="project-card__media">
           ${projectPicture(project, 'project-card__picture', 'project-card__image')}
           <span class="project-card__badge">${project.discipline}</span>
@@ -351,7 +347,7 @@ function initProjects() {
             </span>
           </div>
         </div>
-      </article>
+      </a>
     `;
     }).join('');
 
@@ -370,12 +366,9 @@ function initProjects() {
         const id = card.getAttribute('data-project-id');
         window.openCaseStudy(id);
       };
-      card.addEventListener('click', openModal);
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openModal();
-        }
+      card.addEventListener('click', event => {
+        event.preventDefault();
+        openModal();
       });
     });
   }
