@@ -1088,15 +1088,15 @@ function initPointerNetwork() {
     canvas.height = Math.round(height * scale);
     context.setTransform(scale, 0, 0, scale, 0, 0);
     const count = touchDevice
-      ? Math.min(68, Math.max(36, Math.round(width * height / 9000)))
-      : Math.min(240, Math.max(90, Math.round(width * height / 4750)));
+      ? Math.min(136, Math.max(72, Math.round(width * height / 4500)))
+      : Math.min(480, Math.max(180, Math.round(width * height / 2375)));
     points.length = 0;
     for (let index = 0; index < count; index += 1) {
       points.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - .5) * .64,
-        vy: (Math.random() - .5) * .64,
+        vx: (Math.random() - .5) * .96,
+        vy: (Math.random() - .5) * .96,
         radius: .7 + Math.random() * 1.1,
         star: Math.random() < .1,
         starLength: 6 + Math.random() * 5,

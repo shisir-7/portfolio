@@ -2,20 +2,20 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: "typing-speed-test",
     number: "01",
-    title: "Typing Speed Test — WPM & Accuracy",
-    discipline: "Web Application",
+    title: "Typing Speed Test",
+    discipline: "Online Tool",
     category: "ui-ux",
-    role: "Product Designer & Developer",
+    role: "Designer & Developer",
     year: "2026",
     badge: "Interactive Tool",
-    headline: "A focused typing practice experience with meaningful performance insights.",
-    summary: "A private browser-based typing test with timed and word-count challenges, live WPM and accuracy readings, detailed result graphs, error analysis, and personal progress history.",
+    headline: "Practise typing and see how you improve.",
+    summary: "Take timed typing tests, check your speed and accuracy, and view past results. Your history stays on your device.",
     image: "assets/images/project-7-typing-test.svg",
     imageMobile: "assets/images/project-7-typing-test-mobile.svg",
     imageDark: "assets/images/project-7-typing-test-dark.svg",
     imageMobileDark: "assets/images/project-7-typing-test-mobile-dark.svg",
-    imageAlt: "Typing test dashboard showing an 84 WPM result, 98 percent accuracy, a typing passage, progress chart, and keyboard",
-    searchDescription: "Test your typing speed, accuracy, and WPM.",
+    imageAlt: "Typing test showing a typing exercise and results",
+    searchDescription: "Test your typing speed and accuracy.",
     searchKeywords: [
       "typing",
       "typing test",
@@ -28,19 +28,15 @@ window.PORTFOLIO_PROJECTS = [
       "typing accuracy test"
     ],
     caseStudy: {
-      challenge: "Typing practice tools often bury the numbers that matter — speed, accuracy and error patterns — behind accounts, ads and clutter.",
-      targetAudience: "Students, job seekers and anyone practising English typing who wants a private, focused test.",
-      approach: "Kept everything in the browser: timed and word-count modes, live WPM and accuracy, result graphs, error analysis and a local history — no account, no upload.",
+      challenge: "Many typing tests are cluttered or require an account.",
+      targetAudience: "Anyone who wants to practise typing and check their progress.",
+      approach: "Made a simple typing test with timers, speed and accuracy results, and a history saved on your device. No account is needed.",
       interfaceDecisions: [
-        "Live WPM and accuracy readings update as you type.",
-        "Result graphs and error analysis make progress visible after every test.",
-        "Test history stays in the browser, so results are private by default."
+        "See your speed and accuracy while you type.",
+        "Check a chart of your results after each test.",
+        "Your test history stays on your device."
       ],
-      deliverables: [
-        "Timed and word-count typing test",
-        "Live WPM, accuracy and error analysis",
-        "Result graphs and local test history"
-      ],
+      deliverables: ["Timed typing tests", "Speed and accuracy results", "Result charts and saved history"],
       tools: ["JavaScript", "Canvas Charts", "Local Storage"]
     },
     projectUrl: "/apps/typing/"
@@ -48,19 +44,19 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: "neb-gpa-calculator",
     number: "02",
-    title: "NEB GPA Calculator — SEE & +2 Marks",
-    discipline: "Web Application",
+    title: "NEB GPA Calculator — SEE & +2",
+    discipline: "Online Tool",
     category: "ui-ux",
-    role: "Product Designer & Developer",
+    role: "Designer & Developer",
     year: "2026",
     badge: "Interactive Tool",
-    headline: "Nepal-focused GPA calculator for SEE & NEB +2 with indicative grade-point estimates.",
-    summary: "Estimate NEB GPA for SEE and +2 from subject marks or letter grades, with theory and practical splits, bilingual entry, and credit-hour weighting. Indicative only, not an official result.",
+    headline: "Get an estimated GPA for SEE or +2.",
+    summary: "Enter marks or grades for SEE and +2 subjects. Supports theory and practical marks in Nepali or English. This is an estimate, not an official result.",
     image: "assets/images/project-2-neb-gpa.svg",
     imageMobile: "assets/images/project-2-neb-gpa-mobile.svg",
     imageDark: "assets/images/project-2-neb-gpa-dark.svg",
     imageMobileDark: "assets/images/project-2-neb-gpa-mobile-dark.svg",
-    imageAlt: "NEB GPA calculator preview showing subject marks, letter grades, and an indicative GPA",
+    imageAlt: "Grade calculator showing subjects, marks, and an estimated result",
     searchDescription: "Estimate Nepal NEB GPA for SEE and NEB +2 using subject marks or letter grades.",
     searchKeywords: [
       "NEB GPA",
@@ -73,19 +69,15 @@ window.PORTFOLIO_PROJECTS = [
       "NEB grade calculator",
     ],
     caseStudy: {
-      challenge: "Nepal's NEB grading — SEE and +2, theory and practical splits, credit-hour weighting — is hard to estimate by hand, and most calculators online are not built for it.",
-      targetAudience: "SEE and +2 students in Nepal estimating their GPA from subject marks or letter grades.",
-      approach: "Built a bilingual calculator around the NEB subject catalogue, with theory and practical splits and credit-hour weighting. Results are clearly labelled as indicative estimates, not official results.",
+      challenge: "Working out an SEE or +2 GPA by hand can be difficult.",
+      targetAudience: "SEE and +2 students in Nepal.",
+      approach: "Made a calculator that accepts marks or grades and explains that the answer is an estimate, not an official result.",
       interfaceDecisions: [
-        "Subject marks or letter-grade entry, with theory and practical splits.",
-        "Bilingual entry for Nepali students.",
-        "Credit-hour weighting for +2, with sources and known limitations documented."
+        "Enter marks or grades, including theory and practical marks.",
+        "Use the calculator in Nepali or English.",
+        "See how the estimate is worked out and what it cannot confirm."
       ],
-      deliverables: [
-        "SEE and +2 GPA estimator",
-        "Bilingual subject entry with theory and practical splits",
-        "Documented source list and limitations (AUDIT.md)"
-      ],
+      deliverables: ["SEE and +2 GPA estimate", "Nepali and English options", "Sources and notes about estimates"],
       tools: ["JavaScript", "NEB Grade Catalogue", "Bilingual UI"]
     },
     projectUrl: "/apps/gpa-calculator/"
@@ -93,20 +85,20 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: "speed-pulse-test",
     number: "03",
-    title: "SpeedPulse — Internet Speed Test",
-    discipline: "Web Application",
+    title: "Internet Speed Test",
+    discipline: "Online Tool",
     category: "ui-ux",
-    role: "Product Designer & Developer",
+    role: "Designer & Developer",
     year: "2026",
     badge: "Interactive Tool",
-    headline: "An honest connection measurement with a live gauge, graph, and shareable result card.",
-    summary: "A private browser-based internet speed test measuring download, upload, ping, and jitter against a nearby Cloudflare edge, with a live gauge, local history, and a shareable result image.",
+    headline: "Check how fast your internet is.",
+    summary: "Check download and upload speed and connection delay. View past results and save or share a result image.",
     image: "assets/images/project-8-speed-test.svg",
     imageMobile: "assets/images/project-8-speed-test-mobile.svg",
     imageDark: "assets/images/project-8-speed-test-dark.svg",
     imageMobileDark: "assets/images/project-8-speed-test-mobile-dark.svg",
-    imageAlt: "Speed test dashboard showing a 248 Mbps download result, upload, ping, jitter, and a live speed graph",
-    searchDescription: "Check your internet speed — download, upload, ping, and jitter.",
+    imageAlt: "Internet speed test showing connection results and a chart",
+    searchDescription: "Check your internet speed and connection delay.",
     searchKeywords: [
       "speed test",
       "internet speed test",
@@ -120,19 +112,15 @@ window.PORTFOLIO_PROJECTS = [
       "connection test"
     ],
     caseStudy: {
-      challenge: "Speed tests often report a single number with no context — no ping, jitter or history, and no way to share the result.",
-      targetAudience: "Anyone checking whether their connection is actually performing, before a call, a class or a deadline.",
-      approach: "Measured download, upload, ping and jitter against a nearby Cloudflare edge, with a live gauge and graph, local history and a shareable result image — all in the browser.",
+      challenge: "A single speed number does not tell the whole story about an internet connection.",
+      targetAudience: "Anyone who wants to check their internet connection.",
+      approach: "Shows download and upload speed, connection delay, a live chart, past results, and an image you can share.",
       interfaceDecisions: [
-        "Live gauge and graph show speed as it is measured, not just at the end.",
-        "Ping and jitter reported alongside download and upload.",
-        "Results can be shared as an image, with history kept locally."
+        "Watch your speed as the test runs.",
+        "See connection delay as well as download and upload speed.",
+        "Save past results or share them as an image."
       ],
-      deliverables: [
-        "Download, upload, ping and jitter measurement",
-        "Live gauge, graph and local history",
-        "Shareable result image"
-      ],
+      deliverables: ["Download and upload speed results", "Live chart and saved history", "Shareable result image"],
       tools: ["JavaScript", "Web Worker", "Cloudflare Edge", "Canvas Gauges"]
     },
     projectUrl: "/apps/speed-test/"
