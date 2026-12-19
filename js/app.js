@@ -923,12 +923,16 @@ function initPointerNetwork() {
   if (!canvas || !context) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const touchDevice = window.matchMedia('(pointer: coarse)').matches;
   const pointer = { x: 0, y: 0, active: false };
   const points = [];
   let width = 0;
   let height = 0;
   let scale = 1;
   let frame = 0;
+  let animationTimer = 0;
+  let resizeTimer = 0;
+  let lastScrollY = window.scrollY;
   let cachedTheme = null;
   let cachedAccent = '72, 73, 195';
 
@@ -1041,11 +1045,20 @@ function initPointerNetwork() {
     frame = 0;
     if (document.hidden || !liveEffectsEnabled()) return;
     draw();
-    if (!reducedMotion) frame = requestAnimationFrame(animate);
+    if (!reducedMotion) {
+      if (touchDevice) {
+        animationTimer = window.setTimeout(() => {
+          animationTimer = 0;
+          if (!frame) frame = requestAnimationFrame(animate);
+        }, 34);
+      } else {
+        frame = requestAnimationFrame(animate);
+      }
+    }
   }
 
   function startAnimation() {
-    if (!frame && liveEffectsEnabled() && !document.hidden && !reducedMotion) {
+    if (!frame && !animationTimer && liveEffectsEnabled() && !document.hidden && !reducedMotion) {
       frame = requestAnimationFrame(animate);
     }
   }
@@ -1053,7 +1066,9 @@ function initPointerNetwork() {
   document.addEventListener('portfolio:effects-change', (event) => {
     if (!event.detail.enabled) {
       if (frame) cancelAnimationFrame(frame);
+      if (animationTimer) clearTimeout(animationTimer);
       frame = 0;
+      animationTimer = 0;
       pointer.active = false;
       context.clearRect(0, 0, width, height);
       return;
@@ -1063,13 +1078,18 @@ function initPointerNetwork() {
   });
 
   function resize() {
-    width = window.innerWidth;
-    height = window.innerHeight;
-    scale = Math.min(window.devicePixelRatio || 1, 1.5);
+    const nextWidth = window.innerWidth;
+    const nextHeight = window.innerHeight;
+    if (touchDevice && width === nextWidth && Math.abs(height - nextHeight) < 140) return;
+    width = nextWidth;
+    height = nextHeight;
+    scale = Math.min(window.devicePixelRatio || 1, touchDevice ? 1 : 1.5);
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     context.setTransform(scale, 0, 0, scale, 0, 0);
-    const count = Math.min(240, Math.max(90, Math.round(width * height / 4750)));
+    const count = touchDevice
+      ? Math.min(68, Math.max(36, Math.round(width * height / 9000)))
+      : Math.min(240, Math.max(90, Math.round(width * height / 4750)));
     points.length = 0;
     for (let index = 0; index < count; index += 1) {
       points.push({
@@ -1084,9 +1104,21 @@ function initPointerNetwork() {
         twinkleSpeed: .001 + Math.random() * .0015
       });
     }
+    lastScrollY = window.scrollY;
     draw();
     startAnimation();
   }
+
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    const shift = (scrollY - lastScrollY) * (touchDevice ? .48 : .22);
+    lastScrollY = scrollY;
+    if (!shift || !height) return;
+    points.forEach(point => {
+      point.y = ((point.y - shift) % height + height) % height;
+    });
+    if (reducedMotion) draw();
+  }, { passive: true });
 
   window.addEventListener('pointermove', (event) => {
     if (!liveEffectsEnabled() || event.pointerType !== 'mouse') return;
@@ -1100,7 +1132,10 @@ function initPointerNetwork() {
     if (reducedMotion) draw();
   });
   document.addEventListener('visibilitychange', startAnimation);
-  window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener('resize', () => {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(resize, touchDevice ? 180 : 80);
+  }, { passive: true });
 
   resize();
 }
