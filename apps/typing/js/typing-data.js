@@ -300,8 +300,8 @@ print(counts.most_common(1))`,
   margin: 0 auto;
 }`,
     `:root {
-  --accent: #bd3a1b;
-  --text-primary: #121211;
+  --accent: #5b5ce2;
+  --text-primary: #171a28;
 }
 
 [data-theme="dark"] {

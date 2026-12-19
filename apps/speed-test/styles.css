@@ -593,8 +593,8 @@ stroke: Highlight; }
 display: none !important; }
 
 /* Reduce decorative noise and align speed test surfaces with the portfolio. */
-:root { --bg:#faf9f6; --surface:rgba(255,255,255,.96); --surface-solid:#fff; --surface-2:#f3f1eb; --surface-hover:#eeece5; --border:rgba(32,32,30,.1); --border-strong:rgba(32,32,30,.18); --text:#20201e; --text-2:#5e5b55; --text-3:#858178; --c-cyan:#a9432a; --c-blue:#a9432a; --c-violet:#a9432a; --brand-gradient:#a9432a; --shadow-accent:none; --glass-blur:0px; }
-[data-theme='dark'] { --bg:#141412; --surface:rgba(25,25,23,.98); --surface-solid:#191917; --surface-2:#1c1c19; --surface-hover:#252520; --border:rgba(242,240,233,.1); --border-strong:rgba(242,240,233,.18); --text:#f2f0e9; --text-2:#c8c4ba; --text-3:#9c988e; --c-cyan:#e07859; --c-blue:#e07859; --c-violet:#e07859; --brand-gradient:#e07859; }
+:root { --bg:#f7f8fc; --surface:rgba(255,255,255,.96); --surface-solid:#fff; --surface-2:#eef0f8; --surface-hover:#eeece5; --border:rgba(31,36,70,.1); --border-strong:rgba(31,36,70,.18); --text:#171a28; --text-2:#555b70; --text-3:#858ba0; --c-cyan:#5b5ce2; --c-blue:#5b5ce2; --c-violet:#5b5ce2; --brand-gradient:#5b5ce2; --shadow-accent:none; --glass-blur:0px; }
+[data-theme='dark'] { --bg:#11131e; --surface:rgba(25,25,23,.98); --surface-solid:#191c2a; --surface-2:#181b29; --surface-hover:#22263a; --border:rgba(242,240,233,.1); --border-strong:rgba(242,240,233,.18); --text:#f6f7ff; --text-2:#c3c8dc; --text-3:#969db8; --c-cyan:#9293ff; --c-blue:#9293ff; --c-violet:#9293ff; --brand-gradient:#9293ff; }
 .bg-gradient { display:none; }
 .card { backdrop-filter:none; -webkit-backdrop-filter:none; box-shadow:var(--shadow-sm); }
 

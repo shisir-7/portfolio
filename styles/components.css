@@ -602,7 +602,7 @@
   padding: 0.3rem 0.7rem;
   background-color: rgba(26, 24, 22, 0.88);
   backdrop-filter: blur(8px);
-  color: #F7F5F0;
+  color: #f7f8fc;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   letter-spacing: var(--ls-mono);

@@ -1,24 +1,24 @@
 :root {
   
-  --bg-primary: #F7F5F0;
-  --bg-secondary: #EFECE4;
-  --bg-tertiary: #E5E0D5;
+  --bg-primary: #f7f8fc;
+  --bg-secondary: #eef0f8;
+  --bg-tertiary: #e5e8f2;
   --surface-card: #FFFFFF;
-  --surface-elevated: #FAF8F4;
+  --surface-elevated: #fafbff;
 
-  --text-primary: #121211;
-  --text-secondary: #524F48;
-  --text-muted: #7E796F;
-  --text-light: #A8A295;
+  --text-primary: #171a28;
+  --text-secondary: #555b70;
+  --text-muted: #858ba0;
+  --text-light: #858ba0;
 
-  --border-subtle: #E8E4DA;
-  --border-medium: #DCD6C9;
-  --border-dark: #121211;
+  --border-subtle: #e4e7f0;
+  --border-medium: #cfd4e3;
+  --border-dark: #171a28;
 
-  --accent: #BD3A1B;           
-  --accent-hover: #9E2F14;
-  --accent-muted: rgba(189, 58, 27, 0.12);
-  --accent-tint: #FDF3F0;
+  --accent: #5b5ce2;
+  --accent-hover: #4849c3;
+  --accent-muted: rgba(194, 65, 74, 0.12);
+  --accent-tint: #eff0ff;
 
   --shadow-subtle: 0 4px 20px -2px rgba(18, 18, 17, 0.05);
   --shadow-medium: 0 12px 32px -4px rgba(18, 18, 17, 0.08);
@@ -60,9 +60,9 @@
   --border-medium: #4A4A42;
   --border-dark: #F5F3EC;
 
-  --accent: #E04E2C;
-  --accent-hover: #F06543;
-  --accent-muted: rgba(224, 78, 44, 0.16);
+  --accent: #9293ff;
+  --accent-hover: #b0b1ff;
+  --accent-muted: rgba(241, 118, 121, 0.16);
   --accent-tint: #231613;
 
   --shadow-subtle: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
@@ -323,7 +323,7 @@ ul, ol {
 .cursor-hover {
   width: 48px;
   height: 48px;
-  background-color: rgba(189, 58, 27, 0.15);
+  background-color: rgba(194, 65, 74, 0.15);
   border-color: var(--accent);
 }
 

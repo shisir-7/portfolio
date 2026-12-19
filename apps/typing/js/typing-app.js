@@ -1944,7 +1944,7 @@ window.TypingApp = (function () {
         ['correct', res.correct, 'var(--tt-correct)'],
         ['incorrect', res.incorrect, 'var(--tt-incorrect)'],
         ['extra', res.extra, 'var(--tt-extra)'],
-        ['missed', res.missed, '#7e796f']
+        ['missed', res.missed, '#858ba0']
       ].filter(([, v]) => v > 0);
       breakdownEl.innerHTML = items.map(([label, value, col]) =>
         '<span class="result-breakdown__chip"><span class="result-breakdown__dot" style="background:' + col + '"></span>' + value + ' ' + label + '</span>'

@@ -25,90 +25,90 @@
   <text x="1484" y="113" fill="#8E897F" font-family="Arial, sans-serif" font-size="17" letter-spacing="2" text-anchor="end">GPA CALC  —  02</text>
 
   <g filter="url(#shadow)">
-    <rect x="142" y="154" width="1316" height="670" rx="20" fill="#F7F5F0"/>
+    <rect x="142" y="154" width="1316" height="670" rx="20" fill="#f7f8fc"/>
     <path d="M162 154H1438C1449.05 154 1458 162.954 1458 174V228H142V174C142 162.954 150.954 154 162 154Z" fill="#EEECE6"/>
-    <circle cx="179" cy="191" r="6" fill="#BD3A1B"/>
+    <circle cx="179" cy="191" r="6" fill="#5b5ce2"/>
     <circle cx="201" cy="191" r="6" fill="#D7C7AA"/>
     <circle cx="223" cy="191" r="6" fill="#C4BFB3"/>
     <text x="800" y="198" fill="#767168" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3" text-anchor="middle">NEB GPA CALCULATOR</text>
     <rect x="1274" y="176" width="152" height="32" rx="16" fill="#E6E1D7"/>
-    <circle cx="1294" cy="192" r="4" fill="#BD3A1B"/>
+    <circle cx="1294" cy="192" r="4" fill="#5b5ce2"/>
     <text x="1308" y="197" fill="#625D54" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.3">INDICATIVE</text>
 
     <!-- Section label -->
     <text x="206" y="284" fill="#8D887E" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2.4">SUBJECT ENTRY / MARKS OR LETTER GRADE</text>
-    <text x="1415" y="284" fill="#BD3A1B" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2" text-anchor="end">SEE &amp; +2</text>
+    <text x="1415" y="284" fill="#5b5ce2" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2" text-anchor="end">SEE &amp; +2</text>
 
     <!-- Table header -->
     <text x="206" y="336" fill="#777267" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.6">SUBJECT</text>
     <text x="560" y="336" fill="#777267" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.6">MARKS</text>
     <text x="740" y="336" fill="#777267" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.6">GRADE</text>
     <text x="890" y="336" fill="#777267" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.6">CREDITS</text>
-    <path d="M206 356H1000" stroke="#DCD6C9" stroke-width="2"/>
+    <path d="M206 356H1000" stroke="#cfd4e3" stroke-width="2"/>
 
     <!-- Row 1 -->
-    <text x="206" y="400" fill="#121211" font-family="Arial, sans-serif" font-size="19" font-weight="500">English</text>
-    <text x="560" y="400" fill="#121211" font-family="Courier New, monospace" font-size="17">91 / 100</text>
+    <text x="206" y="400" fill="#171a28" font-family="Arial, sans-serif" font-size="19" font-weight="500">English</text>
+    <text x="560" y="400" fill="#171a28" font-family="Courier New, monospace" font-size="17">91 / 100</text>
     <rect x="734" y="378" width="62" height="30" rx="4" fill="#E9F2EC"/>
     <text x="765" y="399" fill="#286149" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">A+</text>
-    <text x="890" y="400" fill="#121211" font-family="Courier New, monospace" font-size="17">4</text>
-    <path d="M206 416H1000" stroke="#E8E4DA"/>
+    <text x="890" y="400" fill="#171a28" font-family="Courier New, monospace" font-size="17">4</text>
+    <path d="M206 416H1000" stroke="#e4e7f0"/>
 
     <!-- Row 2 -->
-    <text x="206" y="452" fill="#121211" font-family="Arial, sans-serif" font-size="19" font-weight="500">Physics</text>
-    <text x="560" y="452" fill="#121211" font-family="Courier New, monospace" font-size="17">84 / 100</text>
+    <text x="206" y="452" fill="#171a28" font-family="Arial, sans-serif" font-size="19" font-weight="500">Physics</text>
+    <text x="560" y="452" fill="#171a28" font-family="Courier New, monospace" font-size="17">84 / 100</text>
     <rect x="734" y="430" width="62" height="30" rx="4" fill="#E9F2EC"/>
     <text x="765" y="451" fill="#286149" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">A</text>
-    <text x="890" y="452" fill="#121211" font-family="Courier New, monospace" font-size="17">5</text>
-    <path d="M206 468H1000" stroke="#E8E4DA"/>
+    <text x="890" y="452" fill="#171a28" font-family="Courier New, monospace" font-size="17">5</text>
+    <path d="M206 468H1000" stroke="#e4e7f0"/>
 
     <!-- Row 3 -->
-    <text x="206" y="504" fill="#121211" font-family="Arial, sans-serif" font-size="19" font-weight="500">Mathematics</text>
-    <text x="560" y="504" fill="#121211" font-family="Courier New, monospace" font-size="17">78 / 100</text>
+    <text x="206" y="504" fill="#171a28" font-family="Arial, sans-serif" font-size="19" font-weight="500">Mathematics</text>
+    <text x="560" y="504" fill="#171a28" font-family="Courier New, monospace" font-size="17">78 / 100</text>
     <rect x="734" y="482" width="62" height="30" rx="4" fill="#F3F0E2"/>
     <text x="765" y="503" fill="#8A6D1F" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">B+</text>
-    <text x="890" y="504" fill="#121211" font-family="Courier New, monospace" font-size="17">5</text>
-    <path d="M206 520H1000" stroke="#E8E4DA"/>
+    <text x="890" y="504" fill="#171a28" font-family="Courier New, monospace" font-size="17">5</text>
+    <path d="M206 520H1000" stroke="#e4e7f0"/>
 
     <!-- Row 4 -->
-    <text x="206" y="556" fill="#121211" font-family="Arial, sans-serif" font-size="19" font-weight="500">Chemistry</text>
-    <text x="560" y="556" fill="#121211" font-family="Courier New, monospace" font-size="17">66 / 100</text>
+    <text x="206" y="556" fill="#171a28" font-family="Arial, sans-serif" font-size="19" font-weight="500">Chemistry</text>
+    <text x="560" y="556" fill="#171a28" font-family="Courier New, monospace" font-size="17">66 / 100</text>
     <rect x="734" y="534" width="62" height="30" rx="4" fill="#F3F0E2"/>
     <text x="765" y="555" fill="#8A6D1F" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">B</text>
-    <text x="890" y="556" fill="#121211" font-family="Courier New, monospace" font-size="17">4</text>
+    <text x="890" y="556" fill="#171a28" font-family="Courier New, monospace" font-size="17">4</text>
 
     <!-- Result panel -->
-    <rect x="1020" y="300" width="395" height="290" rx="14" fill="#121211"/>
+    <rect x="1020" y="300" width="395" height="290" rx="14" fill="#171a28"/>
     <text x="1052" y="344" fill="#B8B3A8" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">WEIGHTED GPA</text>
-    <text x="1050" y="430" fill="#F7F5F0" font-family="Arial, sans-serif" font-size="84" font-weight="700" letter-spacing="-3">3.72</text>
+    <text x="1050" y="430" fill="#f7f8fc" font-family="Arial, sans-serif" font-size="84" font-weight="700" letter-spacing="-3">3.72</text>
     <path d="M1052 452H1383" stroke="#3A3A35" stroke-width="2"/>
     <text x="1052" y="488" fill="#8E897F" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6">INDICATIVE · UNOFFICIAL</text>
     <text x="1052" y="530" fill="#C4BFB3" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1">OVERALL GRADE</text>
-    <text x="1383" y="530" fill="#F7F5F0" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1" text-anchor="end">B+</text>
+    <text x="1383" y="530" fill="#f7f8fc" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1" text-anchor="end">B+</text>
     <text x="1052" y="560" fill="#C4BFB3" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1">TOTAL CREDITS</text>
-    <text x="1383" y="560" fill="#F7F5F0" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1" text-anchor="end">18</text>
+    <text x="1383" y="560" fill="#f7f8fc" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1" text-anchor="end">18</text>
 
     <!-- Grade bands -->
     <text x="206" y="636" fill="#8D887E" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2.4">GRADE BANDS</text>
     <g>
       <rect x="206" y="654" width="156" height="40" rx="4" fill="#EEECE6"/>
-      <text x="222" y="680" fill="#121211" font-family="Arial, sans-serif" font-size="15" font-weight="700">A+</text>
+      <text x="222" y="680" fill="#171a28" font-family="Arial, sans-serif" font-size="15" font-weight="700">A+</text>
       <text x="346" y="680" fill="#777267" font-family="Courier New, monospace" font-size="15" text-anchor="end">4.0</text>
 
       <rect x="376" y="654" width="156" height="40" rx="4" fill="#EEECE6"/>
-      <text x="392" y="680" fill="#121211" font-family="Arial, sans-serif" font-size="15" font-weight="700">A</text>
+      <text x="392" y="680" fill="#171a28" font-family="Arial, sans-serif" font-size="15" font-weight="700">A</text>
       <text x="516" y="680" fill="#777267" font-family="Courier New, monospace" font-size="15" text-anchor="end">3.6</text>
 
-      <rect x="546" y="654" width="156" height="40" rx="4" fill="#121211"/>
-      <text x="562" y="680" fill="#F7F5F0" font-family="Arial, sans-serif" font-size="15" font-weight="700">B+</text>
+      <rect x="546" y="654" width="156" height="40" rx="4" fill="#171a28"/>
+      <text x="562" y="680" fill="#f7f8fc" font-family="Arial, sans-serif" font-size="15" font-weight="700">B+</text>
       <text x="686" y="680" fill="#B8B3A8" font-family="Courier New, monospace" font-size="15" text-anchor="end">3.2</text>
 
       <rect x="716" y="654" width="156" height="40" rx="4" fill="#EEECE6"/>
-      <text x="732" y="680" fill="#121211" font-family="Arial, sans-serif" font-size="15" font-weight="700">B</text>
+      <text x="732" y="680" fill="#171a28" font-family="Arial, sans-serif" font-size="15" font-weight="700">B</text>
       <text x="856" y="680" fill="#777267" font-family="Courier New, monospace" font-size="15" text-anchor="end">2.8</text>
 
       <rect x="886" y="654" width="156" height="40" rx="4" fill="#EEECE6"/>
-      <text x="902" y="680" fill="#121211" font-family="Arial, sans-serif" font-size="15" font-weight="700">C+</text>
+      <text x="902" y="680" fill="#171a28" font-family="Arial, sans-serif" font-size="15" font-weight="700">C+</text>
       <text x="1026" y="680" fill="#777267" font-family="Courier New, monospace" font-size="15" text-anchor="end">2.4</text>
     </g>
 
@@ -124,8 +124,8 @@
       <text x="109" y="86" fill="#C4BFB3">A+  4.0</text>
       <rect x="186" y="66" width="130" height="30" rx="6" fill="#393934" stroke="#5A5952"/>
       <text x="251" y="86" fill="#C4BFB3">A  3.6</text>
-      <rect x="328" y="66" width="130" height="30" rx="6" fill="#BD3A1B"/>
-      <text x="393" y="86" fill="#F7F5F0">B+  3.2</text>
+      <rect x="328" y="66" width="130" height="30" rx="6" fill="#5b5ce2"/>
+      <text x="393" y="86" fill="#f7f8fc">B+  3.2</text>
       <rect x="470" y="66" width="130" height="30" rx="6" fill="#393934" stroke="#5A5952"/>
       <text x="535" y="86" fill="#C4BFB3">B  2.8</text>
       <rect x="612" y="66" width="130" height="30" rx="6" fill="#393934" stroke="#5A5952"/>

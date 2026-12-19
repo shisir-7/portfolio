@@ -17,7 +17,7 @@
       <feBlend in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
     </filter>
     <linearGradient id="speedRamp" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#BD3A1B"/>
+      <stop offset="0%" stop-color="#5b5ce2"/>
       <stop offset="100%" stop-color="#9333EA" stop-opacity="0.35"/>
     </linearGradient>
   </defs>
@@ -31,12 +31,12 @@
   <g filter="url(#shadow)">
     <rect x="142" y="154" width="1316" height="670" rx="20" fill="#121214"/>
     <path d="M162 154H1438C1449.05 154 1458 162.954 1458 174V228H142V174C142 162.954 150.954 154 162 154Z" fill="#1B1B1E"/>
-    <circle cx="179" cy="191" r="6" fill="#BD3A1B"/>
+    <circle cx="179" cy="191" r="6" fill="#5b5ce2"/>
     <circle cx="201" cy="191" r="6" fill="#D7C7AA"/>
     <circle cx="223" cy="191" r="6" fill="#C4BFB3"/>
     <text x="800" y="198" fill="#767168" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3" text-anchor="middle">KINETIC BRAND REEL / 60 SECONDS</text>
     <rect x="1250" y="176" width="176" height="32" rx="16" fill="#242427"/>
-    <circle cx="1270" cy="192" r="4" fill="#BD3A1B"/>
+    <circle cx="1270" cy="192" r="4" fill="#5b5ce2"/>
     <text x="1284" y="197" fill="#B8B3A8" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.3">BRAND FILM</text>
 
     <!-- Hero frame -->
@@ -48,7 +48,7 @@
       <circle cx="810" cy="400" r="104" fill="none" stroke-dasharray="4 8"/>
     </g>
     <text x="810" y="392" fill="#F4F1F7" font-family="Arial, sans-serif" font-weight="900" font-size="76" letter-spacing="-3" text-anchor="middle">MOMENTUM</text>
-    <text x="810" y="440" fill="#BD3A1B" font-family="Georgia, serif" font-style="italic" font-size="28" text-anchor="middle">and the physics of human attention.</text>
+    <text x="810" y="440" fill="#5b5ce2" font-family="Georgia, serif" font-style="italic" font-size="28" text-anchor="middle">and the physics of human attention.</text>
     <rect x="238" y="486" width="196" height="30" rx="4" fill="#1C1824" stroke="#362E44"/>
     <text x="254" y="506" fill="#C5BBD6" font-family="Courier New, monospace" font-size="12">SPEED RAMP 300% &gt; 100%</text>
     <text x="1383" y="506" fill="#A79BBF" font-family="Courier New, monospace" font-size="12" text-anchor="end">SYNCED TRANSIENT 128 BPM</text>
@@ -61,21 +61,21 @@
       <rect x="222" y="624" width="355" height="66" fill="#201A29"/>
       <text x="400" y="662" fill="#8C809E" font-family="Courier New, monospace" font-size="13" text-anchor="middle">FRAME A / IMPACT CUT</text>
       <text x="222" y="718" fill="#C5BBD6" font-family="Courier New, monospace" font-size="13">TC 00:01:14:02</text>
-      <text x="577" y="718" fill="#BD3A1B" font-family="Courier New, monospace" font-size="13" text-anchor="end">FLASH</text>
+      <text x="577" y="718" fill="#5b5ce2" font-family="Courier New, monospace" font-size="13" text-anchor="end">FLASH</text>
     </g>
     <g>
       <rect x="617" y="608" width="387" height="128" rx="10" fill="#17131D" stroke="#2B2336"/>
       <rect x="633" y="624" width="355" height="66" fill="#201A29"/>
       <text x="810" y="662" fill="#8C809E" font-family="Courier New, monospace" font-size="13" text-anchor="middle">FRAME B / MATCH CUT</text>
       <text x="633" y="718" fill="#C5BBD6" font-family="Courier New, monospace" font-size="13">TC 00:01:14:18</text>
-      <text x="988" y="718" fill="#BD3A1B" font-family="Courier New, monospace" font-size="13" text-anchor="end">AXIAL ZOOM</text>
+      <text x="988" y="718" fill="#5b5ce2" font-family="Courier New, monospace" font-size="13" text-anchor="end">AXIAL ZOOM</text>
     </g>
     <g>
       <rect x="1028" y="608" width="387" height="128" rx="10" fill="#17131D" stroke="#2B2336"/>
       <rect x="1044" y="624" width="355" height="66" fill="#201A29"/>
       <text x="1221" y="662" fill="#8C809E" font-family="Courier New, monospace" font-size="13" text-anchor="middle">FRAME C / TYPO DROP</text>
       <text x="1044" y="718" fill="#C5BBD6" font-family="Courier New, monospace" font-size="13">TC 00:01:15:06</text>
-      <text x="1399" y="718" fill="#BD3A1B" font-family="Courier New, monospace" font-size="13" text-anchor="end">MOTION BLUR</text>
+      <text x="1399" y="718" fill="#5b5ce2" font-family="Courier New, monospace" font-size="13" text-anchor="end">MOTION BLUR</text>
     </g>
   </g>
 
@@ -83,8 +83,8 @@
     <rect width="904" height="116" rx="18" fill="#242421" stroke="#fff" stroke-opacity=".12"/>
     <text x="44" y="46" fill="#8E897F" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2">DELIVERABLE CUTS</text>
     <g font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" text-anchor="middle">
-      <rect x="44" y="66" width="192" height="30" rx="6" fill="#BD3A1B"/>
-      <text x="140" y="87" fill="#F7F5F0">16:9 MASTER</text>
+      <rect x="44" y="66" width="192" height="30" rx="6" fill="#5b5ce2"/>
+      <text x="140" y="87" fill="#f7f8fc">16:9 MASTER</text>
       <rect x="248" y="66" width="192" height="30" rx="6" fill="#393934" stroke="#5A5952"/>
       <text x="344" y="87" fill="#C4BFB3">9:16 REELS x3</text>
       <rect x="452" y="66" width="192" height="30" rx="6" fill="#393934" stroke="#5A5952"/>

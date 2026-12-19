@@ -1,14 +1,48 @@
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
+  initEffectsToggle();
   initLiveClock();
   initNavigation();
+  initMobileDisclosures();
   initProjects();
   initCaseStudyModal();
   initInquiryForm();
   initClipboard();
   initScrollSpy();
   initCookieConsent();
+  initPointerNetwork();
+  initMouseGradient();
+  initCardTilt();
+  initMagneticButtons();
 });
+
+function initEffectsToggle() {
+  const toggle = document.getElementById('effects-toggle');
+  if (!toggle) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const savedChoice = localStorage.getItem('sa-live-effects');
+  let enabled = savedChoice === null ? !reducedMotion : savedChoice === 'on';
+
+  function applyEffectsState() {
+    document.body.classList.toggle('effects-off', !enabled);
+    toggle.setAttribute('aria-pressed', String(enabled));
+    toggle.title = `Live effects ${enabled ? 'on' : 'off'}`;
+    document.dispatchEvent(new CustomEvent('portfolio:effects-change', { detail: { enabled } }));
+  }
+
+  toggle.addEventListener('click', () => {
+    enabled = !enabled;
+    localStorage.setItem('sa-live-effects', enabled ? 'on' : 'off');
+    applyEffectsState();
+  });
+
+  applyEffectsState();
+}
+
+function liveEffectsEnabled() {
+  return !document.body.classList.contains('effects-off');
+}
 
 function initTheme() {
   const themeToggleBtn = document.getElementById('theme-toggle');
@@ -128,6 +162,21 @@ function initNavigation() {
       }
     });
   }
+}
+
+function initMobileDisclosures() {
+  const mobileLayout = window.matchMedia('(max-width: 767px)');
+  document.querySelectorAll('[data-mobile-disclosure]').forEach((disclosure) => {
+    const setDisclosureState = () => {
+      disclosure.open = !mobileLayout.matches;
+    };
+
+    setDisclosureState();
+    disclosure.querySelector('summary')?.addEventListener('click', (event) => {
+      if (!mobileLayout.matches) event.preventDefault();
+    });
+    mobileLayout.addEventListener('change', setDisclosureState);
+  });
 }
 
 function initProjects() {
@@ -635,7 +684,7 @@ function initClipboard() {
     navigator.clipboard.writeText(emailText).then(() => {
       const originalHtml = copyBtn.innerHTML;
       copyBtn.innerHTML = `
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#BD3A1B" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5b5ce2" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
         Copied to Clipboard!
       `;
       setTimeout(() => {
@@ -789,45 +838,62 @@ function initMouseGlow() {
 }
 
 function initCardTilt() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce), (hover: none), (pointer: coarse)').matches) return;
 
   const grid = document.getElementById('projects-grid');
   if (!grid) return;
 
-  const handleMove = (e) => {
-    const cards = grid.querySelectorAll('.project-card');
-    const { clientX: mx, clientY: my } = e;
-
-    cards.forEach((card) => {
-      const rect = card.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = (mx - cx) / 12;
-      const dy = (my - cy) / 12;
-      card.style.transform = `rotateY(${dx}deg) rotateX(${-dy}deg)`;
-    });
+  let activeCard = null;
+  const resetCard = (card) => {
+    if (!card) return;
+    card.classList.remove('is-pointer-active');
+    card.style.removeProperty('--tilt-x');
+    card.style.removeProperty('--tilt-y');
+    card.style.removeProperty('--pointer-x');
+    card.style.removeProperty('--pointer-y');
   };
 
-  const handleLeave = () => {
-    grid.querySelectorAll('.project-card').forEach((card) => {
-      card.style.transform = '';
-    });
-  };
+  document.addEventListener('portfolio:effects-change', (event) => {
+    if (event.detail.enabled) return;
+    grid.querySelectorAll('.project-card.is-pointer-active').forEach(resetCard);
+    activeCard = null;
+  });
 
-  grid.addEventListener('mousemove', handleMove);
-  grid.addEventListener('mouseleave', handleLeave);
+  grid.addEventListener('pointermove', (event) => {
+    if (!liveEffectsEnabled() || event.pointerType !== 'mouse') return;
+    const card = event.target.closest('.project-card');
+    if (!card) return;
+    if (activeCard !== card) resetCard(activeCard);
+    activeCard = card;
+    const rect = card.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - .5;
+    const y = (event.clientY - rect.top) / rect.height - .5;
+    const mediaRect = card.querySelector('.project-card__media').getBoundingClientRect();
+    card.style.setProperty('--tilt-x', `${x * 5}deg`);
+    card.style.setProperty('--tilt-y', `${y * -5}deg`);
+    card.style.setProperty('--pointer-x', `${event.clientX - mediaRect.left}px`);
+    card.style.setProperty('--pointer-y', `${event.clientY - mediaRect.top}px`);
+    card.classList.add('is-pointer-active');
+  });
+
+  grid.addEventListener('pointerout', (event) => {
+    const card = event.target.closest('.project-card');
+    if (card && !card.contains(event.relatedTarget)) {
+      resetCard(card);
+      if (activeCard === card) activeCard = null;
+    }
+  });
 }
 
 function initMagneticButtons() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce), (hover: none), (pointer: coarse)').matches) return;
 
   document.querySelectorAll('.btn--primary, .magnetic').forEach((btn) => {
-    btn.addEventListener('mousemove', (e) => {
+    btn.addEventListener('pointermove', (e) => {
+      if (!liveEffectsEnabled() || e.pointerType !== 'mouse') return;
       const rect = btn.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = (e.clientX - cx) * 0.6;
-      const dy = (e.clientY - cy) * 0.6;
+      const dx = ((e.clientX - rect.left) / rect.width - .5) * 12;
+      const dy = ((e.clientY - rect.top) / rect.height - .5) * 12;
       btn.style.transform = `translate(${dx}px, ${dy}px)`;
     });
 
@@ -835,21 +901,213 @@ function initMagneticButtons() {
       btn.style.transform = '';
     });
   });
+
+  document.addEventListener('portfolio:effects-change', (event) => {
+    if (event.detail.enabled) return;
+    document.querySelectorAll('.btn--primary, .magnetic').forEach((btn) => {
+      btn.style.transform = '';
+    });
+  });
 }
 
 function initMouseGradient() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce), (hover: none), (pointer: coarse)').matches) return;
 
-  document.body.style.setProperty('--mouse-x', '50%');
-  document.body.style.setProperty('--mouse-y', '50%');
+  let frame = 0;
+  window.addEventListener('pointermove', (event) => {
+    if (!liveEffectsEnabled() || event.pointerType !== 'mouse' || frame) return;
+    frame = requestAnimationFrame(() => {
+      document.body.style.setProperty('--mouse-x', `${event.clientX}px`);
+      document.body.style.setProperty('--mouse-y', `${event.clientY}px`);
+      frame = 0;
+    });
+  }, { passive: true });
+}
 
-  let mx = window.innerWidth / 2;
-  let my = window.innerHeight / 2;
+function initPointerNetwork() {
+  const canvas = document.querySelector('.pointer-network');
+  const context = canvas?.getContext('2d');
+  if (!canvas || !context) return;
 
-  window.addEventListener('mousemove', (e) => {
-    mx = e.clientX;
-    my = e.clientY;
-    document.body.style.setProperty('--mouse-x', `${mx}px`);
-    document.body.style.setProperty('--mouse-y', `${my}px`);
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pointer = { x: 0, y: 0, active: false };
+  const points = [];
+  let width = 0;
+  let height = 0;
+  let scale = 1;
+  let frame = 0;
+  let cachedTheme = null;
+  let cachedAccent = '72, 73, 195';
+
+  function accentRgb() {
+    const theme = document.documentElement.getAttribute('data-theme');
+    if (theme === cachedTheme) return cachedAccent;
+    cachedTheme = theme;
+    const value = getComputedStyle(document.documentElement).getPropertyValue('--accent-hover').trim();
+    const hex = value.match(/^#([\da-f]{3}|[\da-f]{6})$/i)?.[1];
+    if (!hex) return cachedAccent;
+    const full = hex.length === 3 ? [...hex].map((digit) => digit + digit).join('') : hex;
+    cachedAccent = [0, 2, 4].map((index) => parseInt(full.slice(index, index + 2), 16)).join(', ');
+    return cachedAccent;
+  }
+
+  function draw() {
+    context.clearRect(0, 0, width, height);
+    if (!liveEffectsEnabled()) return;
+    const accent = accentRgb();
+    const nearPointer = [];
+    const now = performance.now();
+
+    points.forEach((point, index) => {
+      if (!reducedMotion) {
+        point.x += point.vx;
+        point.y += point.vy;
+        if (point.x < -8) point.x = width + 8;
+        if (point.x > width + 8) point.x = -8;
+        if (point.y < -8) point.y = height + 8;
+        if (point.y > height + 8) point.y = -8;
+      }
+
+      let x = point.x;
+      let y = point.y;
+      const dx = pointer.x - x;
+      const dy = pointer.y - y;
+      const distance = Math.hypot(dx, dy);
+      if (pointer.active && distance < 240) {
+        const pull = (1 - distance / 240) * .12;
+        x += dx * pull;
+        y += dy * pull;
+        nearPointer.push({ x, y, distance, index });
+      }
+
+      const size = distance < 180 && pointer.active ? 2.1 : point.radius;
+      const alpha = pointer.active && distance < 240 ? 1 : .68;
+      context.fillStyle = `rgba(${accent}, ${alpha})`;
+      if (point.star) {
+        const sparkle = reducedMotion ? 1 : .88 + Math.sin(now * point.twinkleSpeed + point.phase) * .12;
+        const ray = point.starLength * sparkle;
+        const halo = context.createRadialGradient(x, y, 0, x, y, ray * 1.8);
+        halo.addColorStop(0, `rgba(${accent}, ${alpha * .16})`);
+        halo.addColorStop(1, `rgba(${accent}, 0)`);
+        context.fillStyle = halo;
+        context.beginPath();
+        context.arc(x, y, ray * 1.8, 0, Math.PI * 2);
+        context.fill();
+
+        context.strokeStyle = `rgba(${accent}, ${alpha * .72})`;
+        context.lineWidth = .8;
+        context.beginPath();
+        context.moveTo(x - ray, y);
+        context.lineTo(x + ray, y);
+        context.moveTo(x, y - ray);
+        context.lineTo(x, y + ray);
+        context.moveTo(x - ray * .56, y - ray * .56);
+        context.lineTo(x + ray * .56, y + ray * .56);
+        context.moveTo(x + ray * .56, y - ray * .56);
+        context.lineTo(x - ray * .56, y + ray * .56);
+        context.stroke();
+
+        context.fillStyle = `rgba(${accent}, ${alpha})`;
+        context.beginPath();
+        context.arc(x, y, 1.25, 0, Math.PI * 2);
+        context.fill();
+      } else {
+        context.beginPath();
+        context.arc(x, y, size, 0, Math.PI * 2);
+        context.fill();
+      }
+      point.drawX = x;
+      point.drawY = y;
+    });
+
+    if (pointer.active) {
+      nearPointer.forEach((point, index) => {
+        const alpha = .52 * (1 - point.distance / 240);
+        context.beginPath();
+        context.moveTo(pointer.x, pointer.y);
+        context.lineTo(point.x, point.y);
+        context.strokeStyle = `rgba(${accent}, ${alpha * 1.4})`;
+        context.lineWidth = .7;
+        context.stroke();
+
+        for (let next = index + 1; next < nearPointer.length; next += 1) {
+          const neighbor = nearPointer[next];
+          const gap = Math.hypot(point.x - neighbor.x, point.y - neighbor.y);
+          if (gap > 112) continue;
+          context.beginPath();
+          context.moveTo(point.x, point.y);
+          context.lineTo(neighbor.x, neighbor.y);
+          context.strokeStyle = `rgba(${accent}, ${.38 * (1 - gap / 112)})`;
+          context.stroke();
+        }
+      });
+    }
+  }
+
+  function animate() {
+    frame = 0;
+    if (document.hidden || !liveEffectsEnabled()) return;
+    draw();
+    if (!reducedMotion) frame = requestAnimationFrame(animate);
+  }
+
+  function startAnimation() {
+    if (!frame && liveEffectsEnabled() && !document.hidden && !reducedMotion) {
+      frame = requestAnimationFrame(animate);
+    }
+  }
+
+  document.addEventListener('portfolio:effects-change', (event) => {
+    if (!event.detail.enabled) {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      pointer.active = false;
+      context.clearRect(0, 0, width, height);
+      return;
+    }
+    draw();
+    startAnimation();
   });
+
+  function resize() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    scale = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+    const count = Math.min(240, Math.max(90, Math.round(width * height / 4750)));
+    points.length = 0;
+    for (let index = 0; index < count; index += 1) {
+      points.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - .5) * .64,
+        vy: (Math.random() - .5) * .64,
+        radius: .7 + Math.random() * 1.1,
+        star: Math.random() < .1,
+        starLength: 6 + Math.random() * 5,
+        phase: Math.random() * Math.PI * 2,
+        twinkleSpeed: .001 + Math.random() * .0015
+      });
+    }
+    draw();
+    startAnimation();
+  }
+
+  window.addEventListener('pointermove', (event) => {
+    if (!liveEffectsEnabled() || event.pointerType !== 'mouse') return;
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
+    pointer.active = true;
+    if (reducedMotion) draw();
+  }, { passive: true });
+  window.addEventListener('pointerleave', () => {
+    pointer.active = false;
+    if (reducedMotion) draw();
+  });
+  document.addEventListener('visibilitychange', startAnimation);
+  window.addEventListener('resize', resize, { passive: true });
+
+  resize();
 }

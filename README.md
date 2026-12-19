@@ -6,7 +6,7 @@ A production-quality personal portfolio website designed for **Shisir Acharya**,
 
 ## ✦ Art Direction & Design Philosophy
 
-- **Minimalist, Editorial & Swiss Graphic Design**: Monochromatic palette with warm ivory linen surfaces (`#F7F5F0`), obsidian charcoal text (`#121211`), and a restrained cinnabar terracotta accent (`#BD3A1B`).
+- **Minimalist, Editorial & Swiss Graphic Design**: Cool white surfaces (`#f7f8fc`), near-black text (`#171a28`), and a restrained blue accent (`#5b5ce2`). See [`design-system/README.md`](design-system/README.md) for the complete visual specification.
 - **Typography**: Editorial contrast combining Google Fonts:
   - `Newsreader` (Editorial serif italic accents)
   - `Plus Jakarta Sans` (Contemporary geometric sans-serif)

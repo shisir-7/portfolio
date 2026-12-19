@@ -25,32 +25,32 @@
   <text x="1484" y="113" fill="#8E897F" font-family="Arial, sans-serif" font-size="17" letter-spacing="2" text-anchor="end">LUMINA  —  04</text>
 
   <g filter="url(#shadow)">
-    <rect x="142" y="154" width="1316" height="670" rx="20" fill="#F7F5F0"/>
+    <rect x="142" y="154" width="1316" height="670" rx="20" fill="#f7f8fc"/>
     <path d="M162 154H1438C1449.05 154 1458 162.954 1458 174V228H142V174C142 162.954 150.954 154 162 154Z" fill="#EEECE6"/>
-    <circle cx="179" cy="191" r="6" fill="#BD3A1B"/>
+    <circle cx="179" cy="191" r="6" fill="#5b5ce2"/>
     <circle cx="201" cy="191" r="6" fill="#D7C7AA"/>
     <circle cx="223" cy="191" r="6" fill="#C4BFB3"/>
     <text x="800" y="198" fill="#767168" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3" text-anchor="middle">ASSET ANALYTICS DASHBOARD</text>
     <rect x="1274" y="176" width="152" height="32" rx="16" fill="#E6E1D7"/>
-    <circle cx="1294" cy="192" r="4" fill="#BD3A1B"/>
+    <circle cx="1294" cy="192" r="4" fill="#5b5ce2"/>
     <text x="1308" y="197" fill="#625D54" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.3">WEB APPLICATION</text>
 
     <!-- Metric row -->
     <rect x="206" y="262" width="392" height="128" rx="14" fill="#EEECE6"/>
     <text x="234" y="298" fill="#8D887E" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">TOTAL PORTFOLIO</text>
-    <text x="232" y="360" fill="#121211" font-family="Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="-2">$1.84<tspan font-size="28" fill="#767168">M</tspan></text>
+    <text x="232" y="360" fill="#171a28" font-family="Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="-2">$1.84<tspan font-size="28" fill="#767168">M</tspan></text>
 
     <rect x="622" y="262" width="392" height="128" rx="14" fill="#EEECE6"/>
     <text x="650" y="298" fill="#8D887E" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">LIQUIDITY INDEX</text>
-    <text x="648" y="360" fill="#121211" font-family="Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="-2">98.4<tspan font-size="28" fill="#767168">/100</tspan></text>
+    <text x="648" y="360" fill="#171a28" font-family="Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="-2">98.4<tspan font-size="28" fill="#767168">/100</tspan></text>
 
-    <rect x="1038" y="262" width="377" height="128" rx="14" fill="#121211"/>
+    <rect x="1038" y="262" width="377" height="128" rx="14" fill="#171a28"/>
     <text x="1066" y="298" fill="#B8B3A8" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">REBALANCE LATENCY</text>
-    <text x="1064" y="360" fill="#F7F5F0" font-family="Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="-2">0.038<tspan font-size="28" fill="#8E897F">s</tspan></text>
+    <text x="1064" y="360" fill="#f7f8fc" font-family="Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="-2">0.038<tspan font-size="28" fill="#8E897F">s</tspan></text>
 
     <!-- Chart -->
     <text x="206" y="446" fill="#8D887E" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2.4">ASSET TRAJECTORY / 12 MONTHS</text>
-    <text x="1415" y="446" fill="#BD3A1B" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2" text-anchor="end">+14.28% THIS QUARTER</text>
+    <text x="1415" y="446" fill="#5b5ce2" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2" text-anchor="end">+14.28% THIS QUARTER</text>
 
     <rect x="206" y="466" width="1209" height="200" rx="12" fill="#EEECE6"/>
     <g stroke="#E0DCD2" stroke-width="1" stroke-dasharray="4 6">
@@ -58,23 +58,23 @@
       <line x1="240" y1="556" x2="1381" y2="556"/>
       <line x1="240" y1="602" x2="1381" y2="602"/>
     </g>
-    <path d="M240 632C320 620 372 578 452 586C532 594 584 528 664 544C744 560 796 500 876 518C956 536 1008 470 1088 486C1168 502 1220 448 1300 462C1348 470 1370 458 1381 452V640H240Z" fill="#BD3A1B" fill-opacity=".08"/>
-    <path d="M240 632C320 620 372 578 452 586C532 594 584 528 664 544C744 560 796 500 876 518C956 536 1008 470 1088 486C1168 502 1220 448 1300 462C1348 470 1370 458 1381 452" stroke="#BD3A1B" stroke-width="4" stroke-linecap="round" fill="none"/>
-    <circle cx="1381" cy="452" r="8" fill="#BD3A1B"/>
+    <path d="M240 632C320 620 372 578 452 586C532 594 584 528 664 544C744 560 796 500 876 518C956 536 1008 470 1088 486C1168 502 1220 448 1300 462C1348 470 1370 458 1381 452V640H240Z" fill="#5b5ce2" fill-opacity=".08"/>
+    <path d="M240 632C320 620 372 578 452 586C532 594 584 528 664 544C744 560 796 500 876 518C956 536 1008 470 1088 486C1168 502 1220 448 1300 462C1348 470 1370 458 1381 452" stroke="#5b5ce2" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <circle cx="1381" cy="452" r="8" fill="#5b5ce2"/>
 
     <!-- Table -->
     <text x="206" y="722" fill="#8D887E" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2.4">HOLDINGS</text>
-    <g font-family="Courier New, monospace" font-size="15" fill="#121211">
+    <g font-family="Courier New, monospace" font-size="15" fill="#171a28">
       <text x="206" y="754">NPR</text>
       <text x="400" y="754">EUR</text>
       <text x="594" y="754">USD</text>
       <text x="788" y="754">JPY</text>
       <text x="982" y="754">AED</text>
     </g>
-    <g font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#121211" text-anchor="end">
+    <g font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#171a28" text-anchor="end">
       <text x="1415" y="754">+9.4%</text>
     </g>
-    <path d="M206 766H1415" stroke="#DCD6C9" stroke-width="2"/>
+    <path d="M206 766H1415" stroke="#cfd4e3" stroke-width="2"/>
   </g>
 
   <g transform="translate(348 858)">
@@ -83,8 +83,8 @@
     <g font-family="Courier New, monospace" font-size="15" font-weight="700" text-anchor="middle">
       <rect x="44" y="66" width="130" height="30" rx="6" fill="#393934" stroke="#5A5952"/>
       <text x="109" y="87" fill="#C4BFB3">NPR</text>
-      <rect x="186" y="66" width="130" height="30" rx="6" fill="#BD3A1B"/>
-      <text x="251" y="87" fill="#F7F5F0">EUR</text>
+      <rect x="186" y="66" width="130" height="30" rx="6" fill="#5b5ce2"/>
+      <text x="251" y="87" fill="#f7f8fc">EUR</text>
       <rect x="328" y="66" width="130" height="30" rx="6" fill="#393934" stroke="#5A5952"/>
       <text x="393" y="87" fill="#C4BFB3">USD</text>
       <rect x="470" y="66" width="130" height="30" rx="6" fill="#393934" stroke="#5A5952"/>

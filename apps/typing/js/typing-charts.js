@@ -9,17 +9,17 @@ window.TypingCharts = (function () {
 
   function themeColors() {
     return {
-      accent: cssVar('--accent', '#BD3A1B'),
-      accentMuted: cssVar('--accent-muted', 'rgba(189,58,27,0.12)'),
-      textMuted: cssVar('--text-muted', '#7E796F'),
-      textPrimary: cssVar('--text-primary', '#121211'),
-      bgPrimary: cssVar('--bg-primary', '#F7F5F0'),
+      accent: cssVar('--accent', '#5b5ce2'),
+      accentMuted: cssVar('--accent-muted', 'rgba(194,65,74,0.12)'),
+      textMuted: cssVar('--text-muted', '#858ba0'),
+      textPrimary: cssVar('--text-primary', '#171a28'),
+      bgPrimary: cssVar('--bg-primary', '#f7f8fc'),
       surface: cssVar('--surface-card', '#FFFFFF'),
-      border: cssVar('--border-subtle', '#E8E4DA'),
+      border: cssVar('--border-subtle', '#e4e7f0'),
       correct: cssVar('--tt-correct', '#2e7d4f'),
-      incorrect: cssVar('--tt-incorrect', '#bd3a1b'),
+      incorrect: cssVar('--tt-incorrect', '#5b5ce2'),
       extra: cssVar('--tt-extra', '#a06a00'),
-      missed: cssVar('--tt-missed', '#7e796f'),
+      missed: cssVar('--tt-missed', '#858ba0'),
       raw: cssVar('--tt-raw', '#5b7ba6')
     };
   }
@@ -28,7 +28,7 @@ window.TypingCharts = (function () {
     padding: { top: 22, right: 18, bottom: 28, left: 46 },
     gridColor: 'rgba(126, 121, 111, 0.15)',
     axisColor: 'rgba(126, 121, 111, 0.35)',
-    labelColor: '#7E796F',
+    labelColor: '#858ba0',
     fontFamily: "'JetBrains Mono', monospace",
     fontSize: 9.5
   };
@@ -558,7 +558,7 @@ window.TypingCharts = (function () {
       });
 
       
-      ctx.fillStyle = cssVar('--text-primary', '#121211');
+      ctx.fillStyle = cssVar('--text-primary', '#171a28');
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.font = '700 17px ' + DEFAULTS.fontFamily;
