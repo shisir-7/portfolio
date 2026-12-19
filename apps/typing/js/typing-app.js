@@ -56,7 +56,9 @@ window.TypingApp = (function () {
   let charSpans = [];              
   let charWordIndex = [];          
   let wordSpans = [];              
-  let lineTops = [];               
+  let lineMetrics = null;
+  let caretRaf = 0;
+  let testGeneration = 0;
   let currentWordIdx = -1;
   let lastTypedLen = 0;
   let lastSecondShown = -1;
@@ -149,10 +151,9 @@ window.TypingApp = (function () {
       const state = engine.getState();
       if (state === 'idle' || state === 'paused') return;
       if (state === 'finished') { clearTimeTick(); return; }
-      renderLiveStats(engine.liveStats());
-      updateTypedClasses();
-      scrollCaretIntoView();
-      if (engine.liveStats().mode === 'time' && engine.getElapsedMs() >= engine.getConfig().limit * 1000) {
+      const stats = engine.liveStats();
+      renderLiveStats(stats);
+      if (stats.mode === 'time' && stats.elapsedMs >= engine.getConfig().limit * 1000) {
         try { engine.finish('time'); } catch (e) { clearTimeTick(); }
       }
     }, 100);
@@ -203,7 +204,6 @@ window.TypingApp = (function () {
     hideIdleHint();
     playSound('finish');
     renderResults(res);
-    showView('results');
     
     const ti = document.getElementById('typing-input');
     if (ti) ti.blur();
@@ -279,7 +279,7 @@ window.TypingApp = (function () {
     lastTypedLen = typedLen;
     
     
-    lineTops = [];
+    lineMetrics = null;
     updateTypedClasses();
   }
 
@@ -287,6 +287,7 @@ window.TypingApp = (function () {
 
   function newTest(opts) {
     opts = opts || {};
+    testGeneration++;
     const wasTestView = currentView === 'test';
     stopCountdown();
     clearTimeTick();
@@ -551,6 +552,7 @@ window.TypingApp = (function () {
     });
 
     input.addEventListener('focus', () => {
+      syncCaret();
       if (_blurTimeout) { clearTimeout(_blurTimeout); _blurTimeout = null; }
       $('pause-overlay').classList.remove('open');
       if (engine.getState() === 'paused') {
@@ -578,7 +580,8 @@ window.TypingApp = (function () {
       maybePlayKeySounds(input.value);
     });
 
-    input.addEventListener('input', () => {
+    input.addEventListener('input', (event) => {
+      if (event.isComposing) return;
       if (inputLocked) { input.value = engine.getTyped(); return; }
       if (engine.getState() === 'finished') { input.value = engine.getTyped(); return; }
 
@@ -630,7 +633,7 @@ window.TypingApp = (function () {
         }
       }
       engine.syncFromValue(input.value);
-      input.value = engine.getTyped();
+      if (input.value !== engine.getTyped()) input.value = engine.getTyped();
       maybePlayKeySounds(input.value);
     });
 
@@ -812,11 +815,19 @@ window.TypingApp = (function () {
   }
 
   function syncCaret() {
+    if (caretRaf) return;
+    caretRaf = requestAnimationFrame(() => {
+      caretRaf = 0;
+      positionCaret();
+    });
+  }
+
+  function positionCaret() {
     const caret = $('caret') || ensureCaret();
     const wrap = $('typing-text');
     if (!wrap || currentView !== 'test') { caret.style.display = 'none'; return; }
 
-    let activeChar = wrap.querySelector('.tt-char.is-current');
+    let activeChar = engine && engine.getState() !== 'finished' ? charSpans[engine.getTyped().length] : null;
     if (!activeChar) {
       caret.style.display = 'none';
       return;
@@ -864,7 +875,7 @@ window.TypingApp = (function () {
     charSpans = [];
     charWordIndex = [];
     wordSpans = [];
-    lineTops = [];
+    lineMetrics = null;
     currentWordIdx = -1;
 
     if (!text) {
@@ -920,27 +931,11 @@ window.TypingApp = (function () {
     wrap.appendChild(frag);
     
     
-    requestAnimationFrame(() => {
-      const tops = new Set();
-      wordSpans.forEach(w => tops.add(w.offsetTop));
-      lineTops = Array.from(tops).sort((a, b) => a - b);
-      const finish = () => {
-        updateTypedClasses();
-        syncCaret();
-        scrollToActiveWord();
-        
-        requestAnimationFrame(() => {
-          caret.style.transition = '';
-          if (bar) bar.style.transition = '';
-        });
-      };
-      
-      if (lineTops.length <= 1 && wordSpans.length > 1) {
-        requestAnimationFrame(finish);
-      } else {
-        finish();
-      }
-    });
+    updateTypedClasses();
+    syncCaret();
+    scrollToActiveWord();
+    caret.style.transition = '';
+    if (bar) bar.style.transition = '';
 
   }
 
@@ -949,7 +944,13 @@ window.TypingApp = (function () {
     const text = engine.getText();
     const state = engine.getState();
     const prevLen = lastTypedLen;
-    const n = Math.max(typed.length + 1, prevLen);
+    let start = Math.min(prevLen, typed.length);
+    const end = Math.min(charSpans.length, Math.max(prevLen, typed.length) + 1);
+    // Skipping a word can also change earlier characters in that word.
+    const firstWord = charWordIndex[start];
+    if (firstWord >= 0) {
+      while (start > 0 && charWordIndex[start - 1] === firstWord) start--;
+    }
 
     
     
@@ -958,7 +959,7 @@ window.TypingApp = (function () {
     const skippedWordIdx = (() => {
       const set = {};
       const len = Math.min(typed.length, text.length);
-      for (let i = 0; i < len; i++) {
+      for (let i = start; i < len; i++) {
         if (typed[i] === ' ' && text[i] !== ' ') {
           const wIdx = charWordIndex[i];
           if (wIdx !== -1) set[wIdx] = true;
@@ -978,7 +979,7 @@ window.TypingApp = (function () {
       }
     }
 
-    for (let i = 0; i < n; i++) {
+    for (let i = start; i < end; i++) {
       const span = charSpans[i];
       if (!span) continue;
       const isSpace = span.classList.contains('tt-space');
@@ -1030,8 +1031,8 @@ window.TypingApp = (function () {
         const wsIdx = charWordIndex[prevLen - 1];
         if (wsIdx !== -1) {
           
-          for (let i = 0; i < text.length; i++) {
-            if (charWordIndex[i] === wsIdx && typed[i] !== text[i]) { wordClean = false; break; }
+          for (let i = prevLen - 1; i >= 0 && charWordIndex[i] === wsIdx; i--) {
+            if (typed[i] !== text[i]) { wordClean = false; break; }
           }
         }
         if (wordClean && !prefs.reducedMotion) playTone(1050, 0.04, 'sine', 0.012);
@@ -1076,29 +1077,17 @@ window.TypingApp = (function () {
       const activeWord = wordSpans[currentWordIdx] || viewport?.querySelector('.tt-word.is-active');
       if (!viewport || !textEl || !activeWord) return;
 
-      if (!lineTops.length) {
-        const tops = new Set();
-        wordSpans.forEach(w => tops.add(w.offsetTop));
-        lineTops = Array.from(tops).sort((a, b) => a - b);
+      if (!lineMetrics) {
+        const firstWord = wordSpans[0];
+        if (!firstWord) return;
+        lineMetrics = {
+          firstTop: firstWord.offsetTop,
+          height: parseFloat(getComputedStyle(textEl).lineHeight) || firstWord.offsetHeight
+        };
       }
-      if (lineTops.length <= 1) return;
-
-      const activeTop = activeWord.offsetTop;
-      let activeRow = lineTops.indexOf(activeTop);
-      if (activeRow === -1) {
-        let best = 0; let bestDiff = Infinity;
-        for (let i = 0; i < lineTops.length; i++) {
-          const d = Math.abs(lineTops[i] - activeTop);
-          if (d < bestDiff) { bestDiff = d; best = i; }
-        }
-        activeRow = best;
-      }
-
-      const targetRow = Math.max(0, activeRow - ACTIVE_ROW_INDEX);
-      if (targetRow === lastScrolledRow) return;
-      lastScrolledRow = targetRow;
-
-      const targetScrollTop = lineTops[Math.min(targetRow, lineTops.length - 1)] || 0;
+      const targetScrollTop = Math.max(0, activeWord.offsetTop - lineMetrics.firstTop - lineMetrics.height * ACTIVE_ROW_INDEX);
+      if (targetScrollTop === lastScrolledRow) return;
+      lastScrolledRow = targetScrollTop;
       textEl.style.transform = `translateY(${-targetScrollTop}px)`;
       syncCaret();
     });
@@ -1116,7 +1105,7 @@ window.TypingApp = (function () {
   }
 
   window.addEventListener('resize', () => {
-    lineTops = [];
+    lineMetrics = null;
     scrollToActiveWord();
     syncCaret();
   });
@@ -1321,6 +1310,7 @@ window.TypingApp = (function () {
   }
 
   function startDailyChallenge() {
+    testGeneration++;
     
     const d = new Date();
     const key = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
@@ -1445,7 +1435,10 @@ window.TypingApp = (function () {
   function focusResultsRestartButton() {
     const btn = $('results-retry');
     if (!btn) return;
-    requestAnimationFrame(() => requestAnimationFrame(() => btn.focus({ preventScroll: true })));
+    const generation = testGeneration;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (currentView === 'results' && generation === testGeneration) btn.focus({ preventScroll: true });
+    }));
     const hint = document.getElementById('results-restart-hint');
     if (hint) hint.style.display = '';
   }
@@ -1906,8 +1899,10 @@ window.TypingApp = (function () {
       const isInt = String(target).indexOf('.') === -1 && suffix !== '%';
       const duration = 520;
       const t0 = performance.now();
+      const generation = testGeneration;
       const start = 0;
       const step = (now) => {
+        if (currentView !== 'results' || generation !== testGeneration) return;
         const p = Math.min(1, (now - t0) / duration);
         const e = 1 - Math.pow(1 - p, 3);
         const v = start + (num - start) * e;
@@ -1985,7 +1980,6 @@ window.TypingApp = (function () {
     renderVirtualKeyboard(res);
 
     showView('results');
-    focusResultsRestartButton();
     updatePersonalBestUI();
     if (statsBefore.count > 0) maybeCelebrateRecord(res, statsBefore);
     
@@ -1993,10 +1987,7 @@ window.TypingApp = (function () {
     
     
     
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      renderResultCharts();
-      setTimeout(() => { if (currentView === 'results' && result) renderResultCharts(); }, 380);
-    }));
+    requestAnimationFrame(() => requestAnimationFrame(renderResultCharts));
   }
 
   function renderComparison(res, stats, validation) {
@@ -2064,24 +2055,29 @@ window.TypingApp = (function () {
     const text = res.text || '';
     const typed = res.typed || '';
     const frag = document.createDocumentFragment();
-    const comparable = Math.min(typed.length, text.length);
-
-    for (let i = 0; i < text.length; i++) {
-      const ch = text[i];
+    const reviewLimit = 5000;
+    const reviewLength = Math.min(text.length, reviewLimit);
+    let runStart = 0;
+    let runState = null;
+    const appendRun = (end) => {
+      if (runStart >= end) return;
       const span = document.createElement('span');
-      span.className = 'rv-char';
-      if (ch === '\n') { span.classList.add('rv-newline'); span.textContent = ''; }
-      else { span.textContent = ch; }
-
-      if (i < comparable) {
-        span.classList.add(typed[i] === ch ? 'rv-correct' : 'rv-incorrect');
-        if (typed[i] !== ch) span.title = 'typed &quot;' + printable(typed[i]) + '&quot;';
-      } else if (i >= typed.length) {
-        span.classList.add('rv-missed');
-      }
+      span.className = 'rv-char' + (runState ? ' rv-' + runState : '');
+      span.textContent = text.slice(runStart, end);
+      if (runState === 'incorrect') span.title = 'Typed: ' + typed.slice(runStart, end);
       frag.appendChild(span);
+      runStart = end;
+    };
+
+    for (let i = 0; i < reviewLength; i++) {
+      const state = i >= typed.length ? 'missed' : typed[i] === text[i] ? 'correct' : 'incorrect';
+      if (runState !== state) {
+        appendRun(i);
+        runState = state;
+      }
     }
-    
+    appendRun(reviewLength);
+
     if (typed.length > text.length) {
       const extra = document.createElement('span');
       extra.className = 'rv-char rv-extra';
@@ -2089,6 +2085,12 @@ window.TypingApp = (function () {
       frag.appendChild(extra);
     }
     wrap.appendChild(frag);
+    if (text.length > reviewLength) {
+      const note = document.createElement('p');
+      note.className = 'review-truncated-note';
+      note.textContent = `Showing the first ${reviewLength.toLocaleString()} of ${text.length.toLocaleString()} passage characters to keep results responsive. All characters are included in your score.`;
+      wrap.appendChild(note);
+    }
   }
 
   function renderFrequentErrors(res) {
@@ -2142,7 +2144,7 @@ window.TypingApp = (function () {
   }
 
   function renderResultCharts() {
-    if (!result) return;
+    if (!result || currentView !== 'results') return;
     let samples = (result.samples || []).slice();
     const colors = TypingCharts.themeColors();
 
@@ -2157,7 +2159,7 @@ window.TypingApp = (function () {
     const unifiedCanvas = $('chart-unified');
     if (unifiedCanvas) {
       TypingCharts.autoRender(unifiedCanvas, () => {
-        TypingCharts.unifiedPerformanceChart(unifiedCanvas, samples, { animate: true });
+        TypingCharts.unifiedPerformanceChart(unifiedCanvas, samples, { animate: false });
       });
     }
 
@@ -2182,7 +2184,8 @@ window.TypingApp = (function () {
             { label: 'missed', value: result.missed, color: colors.missed }
           ],
           centerLabel: result.correct + result.incorrect + result.extra + result.missed,
-          centerSub: 'chars'
+          centerSub: 'chars',
+          animate: false
         });
       });
     }
@@ -2370,14 +2373,4 @@ window.TypingApp = (function () {
 
   
   return { init, syncCaret, _state: () => ({ settings, prefs, engine, result }) };
-})();
-
-(function () {
-  function placeCaret() {
-    if (window.TypingApp && window.TypingApp.syncCaret) window.TypingApp.syncCaret();
-  }
-  ['input', 'keydown', 'keyup', 'click', 'focusin'].forEach(function (ev) {
-    document.addEventListener(ev, function () { requestAnimationFrame(placeCaret); }, true);
-  });
-  setInterval(placeCaret, 500);
 })();

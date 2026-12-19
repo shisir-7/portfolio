@@ -1296,6 +1296,12 @@ body.is-fullscreen #typing-stage { max-height: 100vh; }
   margin: 0 1px;
 }
 
+.review-truncated-note {
+  margin: .75rem 0 0;
+  color: var(--text-muted);
+  font-size: .82rem;
+}
+
 .freq-row {
   display: flex;
   align-items: center;
@@ -1931,6 +1937,11 @@ a,
 .tt-char {
   transition: none;
 }
+
+#view-test.visible { animation: none; }
+.typing-viewport .typing-text { will-change: auto; }
+.typing-viewport .tt-caret,
+.typing-viewport .tt-caret__bar { transition: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *,

@@ -42,6 +42,7 @@ window.TypingEngine = (function () {
     let correctKeystrokesThisSecond = 0;
 
     let listeners = { update: [], finish: [], state: [] };
+    let matchedChars = 0;
 
     
 
@@ -69,15 +70,9 @@ window.TypingEngine = (function () {
 
     function charStats() {
       const comparable = Math.min(typed.length, text.length);
-      let correct = 0;
-      let incorrect = 0;
-      for (let i = 0; i < comparable; i++) {
-        if (typed[i] === text[i]) correct++;
-        else incorrect++;
-      }
       const extra = Math.max(0, typed.length - text.length);
       const missed = Math.max(0, text.length - typed.length);
-      return { correct, incorrect, extra, missed, comparable };
+      return { correct: matchedChars, incorrect: comparable - matchedChars, extra, missed, comparable };
     }
 
     function computeAccuracy() {
@@ -314,6 +309,7 @@ window.TypingEngine = (function () {
       text = config.text || '';
       if (text.length > CHAR_LIMIT) text = text.slice(0, CHAR_LIMIT);
       typed = '';
+      matchedChars = 0;
       state = 'idle';
       startAt = 0; endAt = 0; pausedAt = 0; totalPausedMs = 0;
       totalKeystrokes = 0; correctKeystrokes = 0; incorrectKeystrokes = 0;
@@ -351,6 +347,7 @@ window.TypingEngine = (function () {
       lastKeystrokeAt = currentElapsed;
 
       typed += ch;
+      if (correct) matchedChars++;
       totalKeystrokes++;
       keystrokesThisSecond++;
       if (correct) { correctKeystrokes++; correctKeystrokesThisSecond++; }
@@ -384,6 +381,8 @@ window.TypingEngine = (function () {
       let removed = 0;
       for (let i = 0; i < (count || 1); i++) {
         if (typed.length === 0) break;
+        const index = typed.length - 1;
+        if (index < text.length && typed[index] === text[index]) matchedChars--;
         typed = typed.slice(0, typed.length - 1);
         backspaces++;
         removed++;
@@ -443,6 +442,7 @@ window.TypingEngine = (function () {
         spacesNeeded++;
         const expected = exp;
         const correct = expected !== undefined && ch === expected;
+        if (correct) matchedChars++;
         if (correct) { correctKeystrokes++; correctKeystrokesThisSecond++; }
         else { incorrectKeystrokes++; errorsThisSecond++; }
         if (keystrokeLog.length < KEYLOG_CAP) {
@@ -476,6 +476,15 @@ window.TypingEngine = (function () {
     
     function syncFromValue(value) {
       if (state === 'finished') return;
+      if (value === typed) return;
+      if (value.length === typed.length + 1 && value.startsWith(typed)) {
+        typeChar(value[typed.length]);
+        return;
+      }
+      if (value.length < typed.length && typed.startsWith(value)) {
+        backspace(typed.length - value.length);
+        return;
+      }
       
       let prefix = 0;
       const minLen = Math.min(typed.length, value.length);

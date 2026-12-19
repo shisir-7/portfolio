@@ -949,31 +949,38 @@ window.TypingCharts = (function () {
 
   
   const registry = new Map();
+  const pendingRenders = new WeakMap();
   let resizeBound = false;
+
+  function queueRender(canvas) {
+    if (pendingRenders.has(canvas)) return;
+    const frame = requestAnimationFrame(() => {
+      pendingRenders.delete(canvas);
+      if (!canvas.isConnected || !canvas.getClientRects().length) return;
+      const fn = registry.get(canvas);
+      if (fn) { try { fn(); } catch (_) {} }
+    });
+    pendingRenders.set(canvas, frame);
+  }
 
   function autoRender(canvas, renderFn) {
     if (!canvas) return;
     registry.set(canvas, renderFn);
-    renderFn();
-    requestAnimationFrame(() => {
-      try { renderFn(); } catch (_) {}
-    });
+    queueRender(canvas);
     if (!resizeBound) {
       resizeBound = true;
       let raf = null;
       window.addEventListener('resize', () => {
         if (raf) cancelAnimationFrame(raf);
         raf = requestAnimationFrame(() => {
-          registry.forEach((fn, cv) => {
-            if (cv.isConnected) { try { fn(); } catch (_) {} }
-          });
+          registry.forEach((fn, cv) => queueRender(cv));
           hideTip();
         });
       });
 
       const obs = new MutationObserver((m) => {
         if (m.some((x) => x.attributeName === 'data-theme' || x.attributeName === 'class' || x.attributeName === 'style')) {
-          registry.forEach((fn, cv) => { if (cv.isConnected) { try { fn(); } catch (_) {} } });
+          registry.forEach((fn, cv) => queueRender(cv));
         }
       });
       obs.observe(document.documentElement, { attributes: true });
@@ -996,7 +1003,7 @@ window.TypingCharts = (function () {
           if (w > 40 && w !== _lastW) {
             _lastW = w;
             const fn = registry.get(canvas);
-            if (fn && canvas.isConnected) { try { fn(); } catch (_) {} }
+            if (fn) queueRender(canvas);
           }
         }
       });
