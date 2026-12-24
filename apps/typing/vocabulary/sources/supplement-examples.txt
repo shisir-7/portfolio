@@ -1,0 +1,162 @@
+[Research and analysis]
+absorb|take in information or a substance|The material can absorb a large amount of water.
+accumulate|gather gradually over time|Researchers accumulate evidence through repeated studies.
+accumulation|the gradual gathering of something|The accumulation of data helped the team identify a pattern.
+allocate|set aside for a particular purpose|The university will allocate funds to the project.
+allocation|the process of assigning resources|The report examines the allocation of public funding.
+appendix|an extra section at the end of a document|The appendix contains the full survey results.
+approximately|close to a number without being exact|Approximately half of the participants completed the course.
+attribute|explain something as the result of a cause|The authors attribute the change to higher demand.
+comparable|similar enough to be meaningfully compared|The two studies used comparable sample sizes.
+comprehensive|covering all or nearly all relevant details|The review provides a comprehensive account of the findings.
+comprise|consist of particular parts|The sample will comprise students from four schools.
+concentration|the amount of a substance in a given volume|The team measured the concentration of salt in the water.
+constitute|form or make up something|The responses constitute a large part of the evidence.
+constrain|limit what is possible|Limited funding can constrain the scope of a study.
+contradict|be inconsistent with a statement or finding|The new results contradict the earlier prediction.
+correlate|vary in a related way|The two measures appear to correlate across the sample.
+denote|represent or indicate a particular meaning|The symbol will denote the average temperature.
+derivative|a quantity describing how a function changes|The derivative gives the rate of change at a point.
+derive|obtain something from a source or calculation|The team can derive an estimate from the survey data.
+detect|notice or discover something difficult to see|The instrument can detect small changes in pressure.
+differentiate|recognise or explain a difference|The analysis must differentiate between cause and correlation.
+differentiation|the process of making or identifying a distinction|The report explains the differentiation between the two methods.
+discrete|separate and individually distinct|The researcher divided the responses into discrete groups.
+elimination|the removal of something|The elimination of duplicate records improved the dataset.
+entity|something considered as a separate unit|Each organisation was treated as a separate entity.
+evaluation|a judgement of quality or effectiveness|The evaluation considered both cost and usefulness.
+evident|clear from the available information|A difference between the groups was evident in the chart.
+explicit|stated clearly and directly|The report gives an explicit definition of each term.
+explicitly|in a clear and direct manner|The authors explicitly describe the limits of the study.
+identification|the act of recognising or establishing what something is|Accurate identification of the sample was essential.
+imply|suggest something without stating it directly|The results may imply that the method needs revision.
+methodology|the system of methods used in a study|The paper describes its methodology in the second section.
+minimal|very small in amount or degree|The revised method produced minimal variation.
+modification|a change made to something|A small modification improved the accuracy of the measure.
+objective|a result that someone aims to achieve|The primary objective was to compare the two approaches.
+overlap|share some features or occupy the same area|The two categories overlap in several respects.
+participant|a person taking part in an activity or study|Each participant completed the questionnaire.
+plausible|seeming reasonable or possible|The researchers proposed a plausible explanation for the pattern.
+precede|come before something in time or order|The pilot study will precede the main survey.
+presume|accept something as likely without complete proof|We should not presume that every response is accurate.
+qualitative|concerned with qualities rather than numerical amounts|The interviews provided qualitative evidence.
+reliability|the ability to produce consistent results|The researchers checked the reliability of the questionnaire.
+retain|keep something for later use|The study will retain anonymised responses for analysis.
+similarity|a feature shared by two things|The comparison revealed a similarity between the groups.
+statistical|related to the analysis of numerical data|The report includes a statistical summary of the responses.
+subsequent|happening after something else|A subsequent study confirmed the initial finding.
+substitution|the act of replacing one thing with another|The model tests the substitution of one resource for another.
+theorem|a mathematical statement established by proof|The lesson explains the theorem using a simple example.
+validity|the extent to which something measures what it should|The researchers examined the validity of the test.
+[Language and communication]
+cite|refer to a source as evidence|Students should cite the original study in their essays.
+commentary|a discussion that explains or evaluates a subject|The article offers commentary on changes in public education.
+convention|an accepted way of doing something|Academic writing follows conventions for presenting evidence.
+conventional|following an accepted practice|The author compares the new method with a conventional approach.
+depict|show or describe something|The charts depict changes in population over time.
+implication|a possible consequence or suggested meaning|The conclusion discusses the implication for future research.
+portray|describe or represent someone or something|The article aims to portray the issue from several viewpoints.
+stance|a position or attitude towards an issue|The writer takes a cautious stance on the proposal.
+subjective|influenced by personal views or feelings|The reviewers recognised that the judgement was subjective.
+transcribe|write down spoken words|The assistant will transcribe the interviews.
+[Economy and work]
+commodity|a product that is bought and sold|The report examines changes in the price of each commodity.
+commission|officially request work or a study|The council will commission a study of transport costs.
+compensate|provide something in return for a loss or effort|The grant will compensate participants for their time.
+decline|a gradual reduction in amount|The chart shows a decline in household spending.
+expenditure|money spent on a particular purpose|The budget records public expenditure on education.
+goods|items made or sold for use|The survey compared spending on goods and services.
+incentive|a reason or reward that encourages action|The policy offers an incentive to reduce waste.
+marginal|small or close to a limit|The new method produced only a marginal improvement.
+media|channels used to communicate information to the public|The study examines how media influence public opinion.
+vehicle|a means of carrying people or goods|The survey recorded the type of vehicle used for each journey.
+[Science and technology]
+altitude|height above sea level|Air temperature often falls as altitude increases.
+artifact|an object made or used by people in the past|The museum displayed an artifact found during the excavation.
+bacterial|related to bacteria|The researchers measured bacterial growth in the samples.
+cognitive|related to thinking and understanding|The study examined the effect of sleep on cognitive performance.
+displacement|the movement of something from its position|The experiment measured the displacement of water.
+elimination|the removal of a substance or possibility|The procedure supports the elimination of waste.
+emergence|the process of becoming visible or important|The report traces the emergence of new technologies.
+incidence|the frequency with which an event occurs|The study compared the incidence of illness across regions.
+induce|cause a particular response or change|The researchers examined factors that induce stress.
+inhibit|slow down or prevent a process|Low temperatures can inhibit plant growth.
+nutrient|a substance needed for growth and health|The soil contains each nutrient required by the plants.
+periodic|happening at regular intervals|The study included periodic measurements of rainfall.
+simulate|imitate the behaviour of a process or system|The model can simulate changes in temperature.
+specification|a detailed statement of requirements|The team checked the specification before building the model.
+statistical|related to numerical analysis|The report provides a statistical account of the findings.
+stimulus|something that produces a response|The experiment measured the response to a visual stimulus.
+transmit|pass information or energy from one place to another|The device can transmit measurements to a nearby receiver.
+[Environment]
+sustainable|able to continue without exhausting resources|The report compares sustainable ways to produce energy.
+[Education]
+catalog|list and organise items for reference|The library will catalog its new collection.
+competent|having the skills needed to do something well|The course prepares students to become competent researchers.
+semester|a period into which an academic year is divided|The university introduced the module in the spring semester.
+orientation|an introduction to a new place or activity|The orientation helped new students understand the course.
+[Society and culture]
+advocate|publicly support a particular idea or policy|Many educators advocate better access to libraries.
+commit|pledge time or resources to something|The council will commit funds to the programme.
+commitment|a firm promise or dedication|The project requires a long term commitment.
+controversial|causing strong disagreement|The proposal remains controversial among local residents.
+conventional|following an established custom or approach|The researchers compared the proposal with a conventional method.
+enforcement|the act of making sure a rule is obeyed|The report examines enforcement of the new regulations.
+influential|having a strong effect on people or ideas|The author was influential in the field of education.
+legitimate|recognised as reasonable or lawful|The committee considered the concern legitimate.
+norm|a usual or accepted standard|The study questioned a social norm about work.
+objection|a reason for opposing something|The committee recorded an objection to the proposal.
+pragmatic|focused on what works in practice|The team adopted a pragmatic approach to the problem.
+stereotype|a fixed and oversimplified idea about a group|The essay challenges a common stereotype.
+widespread|existing in many places or among many people|The report describes widespread access to mobile phones.
+[Language and communication]
+cite|refer to a source as evidence|The writer must cite the original research.
+commentary|a discussion that explains or evaluates a subject|The article includes commentary on changes in education.
+depict|show or describe something|The graph will depict changes in population.
+explicit|stated clearly and directly|The report gives an explicit definition of each term.
+explicitly|in a clear and direct manner|The authors explicitly describe the limits of the study.
+imply|suggest something without stating it directly|The results may imply that the method needs revision.
+portray|describe or represent someone or something|The article aims to portray the issue from several viewpoints.
+stance|a position or attitude towards an issue|The writer takes a cautious stance on the proposal.
+transcribe|write down spoken words|The assistant will transcribe the interviews.
+[General academic]
+average|calculate a typical value from several amounts|The researchers will average the scores from three sessions.
+capability|the ability to do something|The study measured the capability of each system.
+capable|having the ability to do something|The model is capable of handling a larger sample.
+character|the qualities that distinguish something|The report describes the changing character of the region.
+characteristic|a typical feature of something|Each group shared a common characteristic.
+combine|bring things together|The review will combine evidence from several studies.
+compose|form something from several parts|Three sections compose the final report.
+convert|change something into another form|The team will convert the measurements into the same units.
+convince|make someone believe something through reasons|The evidence may convince readers that the change is needed.
+creation|the act of making something new|The project supported the creation of new learning materials.
+creative|showing the ability to develop original ideas|The students proposed a creative solution to the problem.
+declare|state something clearly or formally|The authors declare the assumptions behind their model.
+define|give the precise meaning of something|The introduction will define the key terms.
+develop|grow or cause something to become more advanced|The team will develop a new approach to the study.
+devote|give time or effort to a purpose|The final section will devote more attention to the findings.
+differ|be unlike in some way|The two methods differ in their use of resources.
+dimension|an aspect or measurable direction of something|The analysis considers the social dimension of the issue.
+flexibility|the ability to change or adapt|The method offers flexibility when the sample is small.
+grant|give or allow something formally|The committee may grant additional time for the study.
+indifference|a lack of interest or concern|The survey explored indifference towards local policy.
+manipulate|change or handle something deliberately|The experiment will manipulate one variable at a time.
+minimal|very small in amount or degree|The revised method produced minimal variation.
+mutual|shared by two or more parties|The agreement depends on mutual trust.
+novel|new or unfamiliar|The team proposed a novel method of classification.
+obligation|a duty that someone is required to fulfil|The institution has an obligation to report its methods.
+panel|a group chosen to discuss or judge something|A panel of reviewers examined the proposal.
+pose|present a question or problem|The findings pose an important question for future research.
+reflect|show or express a feature of something|The results reflect differences in access to education.
+reinforce|make an idea or structure stronger|The additional evidence can reinforce the argument.
+resolution|a solution or the process of settling a problem|The discussion focused on a resolution of the dispute.
+resolve|find a solution to a problem|Further research may resolve the disagreement.
+reverse|change the direction or effect of something|The policy aims to reverse the decline in attendance.
+route|a path or method for reaching a goal|The report describes a route towards wider participation.
+spontaneous|happening naturally without advance planning|The researchers recorded spontaneous responses during the discussion.
+trivial|too small or unimportant to matter much|The difference was too trivial to affect the conclusion.
+ultimate|final or most important|The ultimate aim is to improve access to education.
+undergo|experience a process or change|The sample will undergo a series of measurements.
+undermine|weaken the strength or credibility of something|Missing data can undermine confidence in the result.
+unify|bring separate parts together into a whole|The framework will unify the different approaches.
+uniform|the same in form or quality throughout|The team used a uniform method across all sites.

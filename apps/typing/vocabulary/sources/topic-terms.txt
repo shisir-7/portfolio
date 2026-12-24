@@ -1,0 +1,98 @@
+[Education]
+education|noun|foundation|the process of teaching and learning|Education can improve access to employment.
+curriculum|noun|intermediate|the subjects and material taught in a course|The school revised its curriculum to include science projects.
+literacy|noun|intermediate|the ability to read and write|Adult literacy improved over the decade.
+assessment|noun|intermediate|a process of judging ability or quality|The assessment included a written task.
+qualification|noun|intermediate|a skill or award showing suitable training|The job requires a teaching qualification.
+scholarship|noun|intermediate|financial support for a student|She received a scholarship to study abroad.
+tuition|noun|intermediate|teaching or the fees paid for teaching|The university provides tuition in several languages.
+vocational|adjective|advanced|related to training for a particular job|Vocational courses can prepare students for employment.
+attendance|noun|foundation|the act of being present at a place|Attendance rose after the timetable changed.
+instruction|noun|intermediate|teaching or guidance about what to do|Clear instruction helps students understand the task.
+discipline|noun|intermediate|a branch of knowledge or study|Economics is an important academic discipline.
+feedback|noun|foundation|comments that help someone improve|The teacher gave feedback on the essay.
+graduate|verb|intermediate|complete a course of study|Many students graduate in the summer.
+pedagogy|noun|advanced|the theory and practice of teaching|The course explores new approaches to pedagogy.
+[Environment]
+climate|noun|foundation|the usual weather conditions of a place over many years|The region has a warm climate throughout the year.
+environment|noun|intermediate|the natural surroundings in which living things exist|The policy aims to protect the environment.
+biodiversity|noun|advanced|the variety of living species in an area|The forest supports rich biodiversity.
+conservation|noun|intermediate|the protection of nature and resources|Water conservation is important during the dry season.
+pollution|noun|intermediate|harmful substances introduced into the environment|Air pollution remains a concern in large cities.
+renewable|adjective|intermediate|able to be replaced naturally|Solar power is a renewable source of energy.
+erosion|noun|intermediate|the gradual removal of soil or rock|Planting trees can reduce soil erosion.
+habitat|noun|intermediate|the natural home of a plant or animal|The wetland provides a habitat for many birds.
+emission|noun|intermediate|the release of a substance into the air|The study measured the emission of carbon dioxide from transport.
+vegetation|noun|advanced|the plants growing in a particular area|Dense vegetation covers the hillside.
+sustainability|noun|advanced|the ability to continue without exhausting resources|The plan considers the sustainability of water use.
+precipitation|noun|advanced|water that falls as rain, snow or hail|Annual precipitation varies across the region.
+[Health]
+health|noun|foundation|the condition of a person's body or mind|Regular exercise can improve health.
+nutrition|noun|intermediate|the process of obtaining and using food for health|Good nutrition supports healthy development.
+prevention|noun|intermediate|action taken to stop something harmful|Prevention is a key part of public health.
+recovery|noun|intermediate|the process of becoming well again|Rest can support recovery after illness.
+treatment|noun|intermediate|care given for an illness or injury|The clinic offers treatment for common illnesses.
+immunity|noun|intermediate|the body's ability to resist disease|Vaccination can help the body develop immunity.
+infection|noun|intermediate|the presence and growth of harmful organisms|The report describes measures to prevent infection.
+mortality|noun|advanced|the number or rate of deaths in a population|The study compared mortality across age groups.
+obesity|noun|intermediate|a condition involving excessive body fat|The survey examined factors associated with obesity.
+cardiovascular|adjective|advanced|related to the heart and blood vessels|Walking can support cardiovascular health.
+[Science and technology]
+science|noun|foundation|the study of the natural world through evidence|Science helps explain changes in the atmosphere.
+experiment|noun|intermediate|a planned test used to investigate an idea|The experiment measured changes in water temperature.
+observation|noun|intermediate|information noticed or recorded by watching|Each observation was recorded in a notebook.
+measurement|noun|intermediate|the act or result of finding a quantity|The team repeated the measurement twice.
+innovation|noun|intermediate|a new idea or method put into use|Innovation has changed how students access resources.
+simulation|noun|advanced|an imitation of a real process or system|The simulation predicted changes in rainfall.
+algorithm|noun|intermediate|a sequence of steps for solving a problem|The algorithm sorted the survey responses.
+theory|noun|foundation|an explanation supported by reasoning or evidence|The theory explains the observed pattern.
+precision|noun|intermediate|the degree of exactness in a measurement|The new instrument improved measurement precision.
+technology|noun|intermediate|tools and methods developed for practical use|Technology has changed the way people communicate.
+[Society and culture]
+community|noun|foundation|people connected by place or shared interests|The project involved the local community.
+democracy|noun|intermediate|a system in which people choose their government|Elections are an important part of democracy.
+diversity|noun|intermediate|the presence of different kinds of people or things|The survey reflected the diversity of the population.
+inequality|noun|intermediate|an unfair difference in access or opportunity|The report examines inequality in education.
+migration|noun|intermediate|the movement of people or animals between places|The study tracked migration between rural and urban areas.
+heritage|noun|intermediate|traditions and features inherited from the past|The museum protects the region's cultural heritage.
+identity|noun|intermediate|the qualities that make a person or group distinct|Language can shape a person's identity.
+integration|noun|advanced|the process of bringing parts into a whole|The policy supports the integration of new residents.
+population|noun|intermediate|the people living in a particular area|The population of the city grew steadily.
+justice|noun|foundation|fair treatment under laws or principles|The essay discusses the importance of social justice.
+[Economy and work]
+economy|noun|foundation|the system of producing and exchanging goods and services|The local economy depends on tourism.
+inflation|noun|intermediate|a general rise in prices over time|Inflation reduced the purchasing power of wages.
+revenue|noun|intermediate|money received from sales or other activities|The company reported higher revenue this year.
+employment|noun|intermediate|the state of having paid work|The project created opportunities for employment.
+productivity|noun|advanced|the amount produced for a given amount of work|The report links training to productivity.
+investment|noun|intermediate|money or resources committed for future benefit|Public investment improved the transport network.
+demand|noun|foundation|the amount people want to buy or use|Demand for housing increased in the city.
+supply|noun|foundation|the amount available for use or sale|The supply of fresh water was limited.
+budget|noun|foundation|a plan for income and spending|The department prepared a budget for the project.
+workforce|noun|intermediate|the people available for or engaged in work|The region has a growing skilled workforce.
+[Language and communication]
+language|noun|foundation|a system of words used for communication|Language helps communities share knowledge.
+vocabulary|noun|intermediate|the words used or understood by a person or group|Reading widely can build academic vocabulary.
+discourse|noun|advanced|connected spoken or written discussion|The article examines public discourse about education.
+lexical|adjective|advanced|related to the words of a language|The lesson focused on lexical choices in the essay.
+intonation|noun|advanced|the rise and fall of the voice in speech|Her intonation made the question clear.
+comprehension|noun|advanced|the ability to understand something|The reading task assessed comprehension of the passage.
+grammar|noun|foundation|the rules for combining words into sentences|The editor checked the grammar of the report.
+opinion|noun|foundation|a view or judgement about a subject|The writer gives an opinion on public transport.
+context|noun|intermediate|the surrounding information that helps explain meaning|The reader can infer the meaning from context.
+[Research and analysis]
+research|noun|intermediate|careful study to discover or establish facts|The research examined changes in student attendance.
+analysis|noun|intermediate|detailed examination of information or parts|The analysis revealed a difference between groups.
+method|noun|foundation|a way of doing something systematically|The team described its method in the report.
+sample|noun|foundation|a smaller group used to represent a larger one|The sample included students from three schools.
+criterion|noun|advanced|a standard used to judge something|Accuracy was the main criterion for evaluation.
+estimate|verb|intermediate|make an approximate calculation|The researchers will estimate the total cost.
+factor|noun|foundation|something that influences a result|Age was one factor in the analysis.
+correlation|noun|advanced|a relationship in which two things vary together|The study found a correlation between sleep and concentration.
+variable|noun|intermediate|a factor that can change in a study|Temperature was the main variable in the experiment.
+hypothesis|noun|advanced|an explanation that can be tested|The experiment was designed to test the hypothesis.
+reliable|adjective|intermediate|able to be trusted to give consistent results|The researchers checked whether the data were reliable.
+validate|verb|advanced|check that something is sound or accurate|A second study can validate the findings.
+significant|adjective|intermediate|important or noticeable|The chart shows a significant increase in enrolment.
+proportion|noun|intermediate|a part of a total amount|A large proportion of respondents used public transport.
+trend|noun|foundation|a general direction of change over time|The graph illustrates a downward trend in energy use.

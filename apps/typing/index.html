@@ -171,6 +171,10 @@
             </div>
           </div>
 
+          <details class="vocab-study" id="vocab-study" hidden>
+            <summary>Word meaning and example</summary>
+            <div id="vocab-study-content"></div>
+          </details>
         </div>
       </div>
 
@@ -359,6 +363,8 @@
           <select class="select-input" id="set-content">
             <option value="common">Common words</option>
             <option value="random">Random words</option>
+            <option value="ielts">IELTS Academic vocabulary</option>
+            <option value="pte">PTE Academic vocabulary</option>
             <option value="sentences">Sentences</option>
             <option value="punctuation">Punctuation</option>
             <option value="numbers">Numbers</option>
@@ -367,6 +373,7 @@
             <option value="custom">Custom text</option>
           </select>
         </div>
+        <p class="setting-note">IELTS and PTE practice uses general and academic English. PTE also includes workplace words. These are practice banks, not official exam lists. Vocabulary by Browne, Culligan and Phillips via the <a href="https://www.newgeneralservicelist.com/word-lists">NGSL Project</a>, used under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Word forms were extracted and deduplicated.</p>
         <div class="setting-row">
           <div>Challenges<span class="setting-desc">Optional extra difficulty.</span></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -377,6 +384,12 @@
           </div>
         </div>
       </div>
+
+      <section class="settings-group vocabulary-practice" aria-labelledby="vocabulary-practice-title">
+        <h3 class="settings-group__title" id="vocabulary-practice-title">Vocabulary Practice</h3>
+        <p class="setting-note">Explore IELTS Academic and PTE Academic words, meanings and examples.</p>
+        <button class="btn btn--outline vocabulary-practice__insert" id="open-vocabulary" type="button">Browse vocabulary</button>
+      </section>
 
       <div class="settings-group">
         <div class="settings-group__title">Defaults</div>
@@ -439,6 +452,8 @@
           <option value="all">all content</option>
           <option value="common">common</option>
           <option value="random">random</option>
+          <option value="ielts">IELTS</option>
+          <option value="pte">PTE</option>
           <option value="sentences">sentences</option>
           <option value="punctuation">punctuation</option>
           <option value="numbers">numbers</option>
@@ -478,6 +493,35 @@
     </div>
     <button class="record-toast__close" id="record-close" type="button" aria-label="Dismiss">✕</button>
   </div>
+
+<dialog class="vocab-browser" id="vocab-browser" aria-labelledby="vocab-title">
+  <div class="vocab-browser__header">
+    <div><p class="vocab-browser__eyebrow">Vocabulary Practice</p><h2 id="vocab-title">IELTS / PTE Academic vocabulary</h2></div>
+    <button class="tt-icon-btn" id="close-vocabulary" type="button" aria-label="Close vocabulary library">✕</button>
+  </div>
+  <div class="vocab-browser__body">
+    <div class="vocab-filters">
+      <label>Exam<select id="vocab-exam" class="select-input"><option value="ielts">IELTS Academic</option><option value="pte">PTE Academic</option></select></label>
+      <label>Topic<select id="vocab-topic" class="select-input"><option value="">All topics</option></select></label>
+      <label>Category<select id="vocab-category" class="select-input"><option value="">All categories</option></select></label>
+      <label>Difficulty<select id="vocab-difficulty" class="select-input"><option value="">All levels</option><option value="foundation">Foundation</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label>
+    </div>
+    <label class="vocab-search">Search words or meanings<input id="vocab-search" type="search" placeholder="Try evidence or education" autocomplete="off" /></label>
+    <div class="vocab-list-tools">
+      <span id="vocab-results" role="status"></span>
+      <div><button id="vocab-select-filtered" type="button">Select results</button><button id="vocab-clear-filtered" type="button">Deselect results</button><button id="vocab-clear-all" type="button">Clear all</button></div>
+    </div>
+    <div class="vocab-list" id="vocab-list"></div>
+    <button class="btn btn--outline vocab-more" id="vocab-more" type="button" hidden>Show more</button>
+    <p class="vocab-credits">Practice material, not official exam questions. Academic headwords from Browne, Culligan and Phillips’ <a href="https://www.newgeneralservicelist.com/new-academic-word-list" target="_blank" rel="noopener">NAWL</a>, plus general English headwords from their <a href="https://www.newgeneralservicelist.com/new-general-service-list" target="_blank" rel="noopener">NGSL</a>, under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Topic words, meanings and examples also include <a href="https://englishcue.app/datasets/english-vocabulary-by-topic" target="_blank" rel="noopener">EnglishCue’s vocabulary dataset</a> under CC BY 4.0. Definitions and examples also use <a href="https://wordnet.princeton.edu/" target="_blank" rel="noopener">WordNet</a> and Tatoeba. Source credits appear with each entry. Some entries are general English practice, not exam-specific terms.</p>
+  </div>
+  <div class="vocab-browser__footer">
+    <label>Practice with<select id="vocab-source" class="select-input"><option value="selected">Selected words</option><option value="random">Random results</option><option value="category">Entire category</option></select></label>
+    <label id="vocab-count-label" hidden>Word count<select id="vocab-count" class="select-input"><option>10</option><option selected>25</option><option>50</option><option>100</option></select></label>
+    <span id="vocab-summary" role="status"></span>
+    <button class="btn btn--primary" id="start-vocabulary" type="button">Start Practice</button>
+  </div>
+</dialog>
 
 <div class="modal-overlay-center" id="confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
     <div class="confirm-card">
@@ -524,6 +568,8 @@
     </div>
   </footer>
 
+  <script src="./js/academic-vocabulary.js"></script>
+  <script src="./js/academic-practice.js"></script>
   <script src="./js/typing-data.js"></script>
   <script src="./js/typing-engine.js"></script>
   <script src="./js/typing-charts.js"></script>

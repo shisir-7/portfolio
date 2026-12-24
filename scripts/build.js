@@ -72,6 +72,7 @@ function rewriteScriptReferences(html, relative) {
   if (relative === 'apps/typing/index.html') {
     return html
       .replaceAll('../../js/clean-url.js', '../../js/clean-url.min.js')
+      .replace(/\s*<script src="\.\/js\/academic-(?:vocabulary|practice)\.js"><\/script>/g, '')
       .replace(/\s*<script\s+src="\.\/js\/typing-(?:data|engine|charts|history|app)\.js"><\/script>/g, '')
       .replace('</body>', '  <script src="./js/typing.min.js"></script>\n</body>');
   }
@@ -100,6 +101,10 @@ async function copyDirectory(srcDir, destDir) {
       continue;
     }
     if (!entry.isFile() || excludedFiles.test(entry.name)) continue;
+    // The local vocabulary reference PDF is not licensed for public redistribution.
+    if (srcPath.includes(path.join('apps', 'typing', 'vocabulary')) && /\.pdf$/i.test(entry.name)) continue;
+    // The EnglishCue source is bundled into academic-vocabulary.js with in-app attribution.
+    if (entry.name === 'englishcue-vocabulary.json' && srcPath.includes(path.join('apps', 'typing', 'vocabulary', 'sources'))) continue;
     // Production scripts are built as explicit bundles below; never publish source modules.
     if (/\.(?:js|mjs)$/i.test(entry.name)) continue;
     await copyFile(srcPath, destPath);
@@ -136,7 +141,7 @@ async function main() {
     }
   }
 
-  const typingEntry = ['typing-data', 'typing-engine', 'typing-charts', 'typing-history', 'typing-app']
+  const typingEntry = ['academic-vocabulary', 'academic-practice', 'typing-data', 'typing-engine', 'typing-charts', 'typing-history', 'typing-app']
     .map((name) => `import ${JSON.stringify(path.join(rootDir, 'apps/typing/js', `${name}.js`))};`).join('\n');
   await buildScript([{ stdin: { contents: typingEntry, resolveDir: rootDir, sourcefile: 'typing-entry.js', loader: 'js' } }], path.join(distDir, 'typing/js/typing.min.js'));
   ensureDir(path.join(distDir, 'apps/typing/js/typing.min.js'));

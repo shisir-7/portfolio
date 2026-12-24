@@ -23,6 +23,7 @@ window.TypingApp = (function () {
     uppercase: false,
     punctuation: false,
     customText: '',
+    vocabularyWords: [],
     countdown: false,       
     stopOnError: false
   };
@@ -80,6 +81,19 @@ window.TypingApp = (function () {
 
     initTheme();
     initEngine();
+  AcademicPractice.init((exam, words) => {
+    const start = () => {
+      settings.content = exam;
+      settings.language = 'en';
+      settings.vocabularyWords = words;
+      settings.vocabularyUseAll = settings.mode === 'words';
+      persistSettings();
+      buildSettingsUI();
+      newTest();
+    };
+    if (engine.getState() === 'running' && engine.getTyped().length > 0) showRestartConfirm(start);
+    else start();
+  }, () => [engine.getText(), engine.getTyped(), settings.content === 'ielts' || settings.content === 'pte']);
     buildSettingsUI();
     bindChrome();
     bindTestControls();
@@ -164,10 +178,13 @@ window.TypingApp = (function () {
   }
 
   function limitValue() {
+    if (settings.mode === 'words' && settings.vocabularyUseAll && settings.vocabularyWords?.length
+      && (settings.content === 'ielts' || settings.content === 'pte')) return settings.vocabularyWords.length;
     return settings.mode === 'time' ? settings.timeLimit : settings.wordLimit;
   }
 
   function onEngineUpdate(stats) {
+    AcademicPractice.updateStudy(engine.getText(), engine.getTyped(), settings.content === 'ielts' || settings.content === 'pte');
     skippedWords = typeof stats.skippedWords === 'number' ? stats.skippedWords : skippedWords;
     renderLiveStats(stats);
     if (engine.getState() === 'running') {
@@ -218,6 +235,7 @@ window.TypingApp = (function () {
       language: settings.language,
       difficulty: settings.difficulty,
       complexity: settings.complexity,
+      vocabularyWords: settings.vocabularyWords,
       uppercase: settings.uppercase,
       punctuation: settings.punctuation
     });
@@ -355,6 +373,7 @@ window.TypingApp = (function () {
       language: settings.language,
       difficulty: settings.difficulty,
       complexity: settings.complexity,
+      vocabularyWords: settings.vocabularyWords,
       uppercase: settings.uppercase,
       punctuation: settings.punctuation,
       customText: settings.customText
@@ -1214,7 +1233,7 @@ window.TypingApp = (function () {
       if (settings.language === l.code) o.selected = true;
       langSel.appendChild(o);
     });
-    langSel.addEventListener('change', () => { settings.language = langSel.value; persistSettings(); newTest(); });
+    langSel.addEventListener('change', () => { setLanguage(langSel.value); newTest(); });
     langWrap.appendChild(langSel);
     right.appendChild(langWrap);
 
@@ -1250,6 +1269,7 @@ window.TypingApp = (function () {
 
   function setMode(mode) {
     if (settings.mode === mode) return;
+    settings.vocabularyUseAll = false;
     settings.mode = mode;
     
     if (mode === 'time' && TIME_PRESETS.indexOf(settings.timeLimit) === -1) settings.timeLimit = 30;
@@ -1259,6 +1279,7 @@ window.TypingApp = (function () {
   }
 
   function setLimit(v) {
+    settings.vocabularyUseAll = false;
     if (settings.mode === 'time') settings.timeLimit = v;
     else settings.wordLimit = v;
     persistSettings();
@@ -1283,6 +1304,9 @@ window.TypingApp = (function () {
 
   function setContent(v) {
     settings.content = v;
+    settings.vocabularyWords = [];
+    settings.vocabularyUseAll = false;
+    if (v === 'ielts' || v === 'pte') settings.language = 'en';
     persistSettings();
     if (v === 'custom' && !settings.customText.trim()) {
       
@@ -1297,6 +1321,15 @@ window.TypingApp = (function () {
       return;
     }
     newTest();
+  }
+
+  function setLanguage(language) {
+    settings.language = language;
+    if (language !== 'en' && (settings.content === 'ielts' || settings.content === 'pte')) {
+      settings.content = 'common';
+      settings.vocabularyWords = [];
+    }
+    persistSettings();
   }
 
   function setComplexity(v) {
@@ -1527,6 +1560,7 @@ window.TypingApp = (function () {
     
     const alreadyBound = $('set-sound').dataset.bound === '1';
 
+
     
     $('set-sound').checked = !!prefs.sound;
     if (!alreadyBound) {
@@ -1662,10 +1696,10 @@ window.TypingApp = (function () {
     }
     if (setLangSel) {
       setLangSel.value = settings.language;
+      setLangSel.disabled = settings.content === 'ielts' || settings.content === 'pte';
       if (!alreadyBound) {
         setLangSel.addEventListener('change', () => {
-          settings.language = setLangSel.value;
-          persistSettings();
+          setLanguage(setLangSel.value);
           closePanel('settings-panel');
           renderModeChips();
           newTest();
@@ -1723,7 +1757,10 @@ window.TypingApp = (function () {
     const complexBtn = $('set-complexity-complex');
     if (setContentSel) setContentSel.value = settings.content;
     if (setDiffSel) setDiffSel.value = settings.difficulty;
-    if (setLangSel) setLangSel.value = settings.language;
+    if (setLangSel) {
+      setLangSel.value = settings.language;
+      setLangSel.disabled = settings.content === 'ielts' || settings.content === 'pte';
+    }
     if (setUpperChk) setUpperChk.checked = !!settings.uppercase;
     if (setPunctChk) setPunctChk.checked = !!settings.punctuation;
     if (easyBtn && complexBtn) {

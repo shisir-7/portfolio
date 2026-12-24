@@ -48,7 +48,7 @@ window.TypingHistory = (function () {
       id: typeof raw.id === 'string' && raw.id ? raw.id : ('r_' + Math.random().toString(36).slice(2) + '_' + (raw.finishedAt || Date.now())),
       finishedAt: Number(raw.finishedAt) || Date.now(),
       mode: raw.mode === 'words' ? 'words' : 'time',
-      limit: Math.max(1, Math.min(600, Number(raw.limit) || 30)),
+      limit: Math.max(1, Math.min(raw.mode === 'words' && ['ielts', 'pte'].includes(raw.meta?.content) ? 2000 : 600, Number(raw.limit) || 30)),
       wpm: Math.round(wpm * 10) / 10,
       rawWpm: Math.round((Number(raw.rawWpm) || 0) * 10) / 10,
       accuracy: Math.round(acc * 100) / 100,

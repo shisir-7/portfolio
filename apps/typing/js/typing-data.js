@@ -371,6 +371,9 @@ git push origin main`,
   }
 
   function poolFor(language, difficulty, content, complexity) {
+    if (content === 'ielts' || content === 'pte') {
+      return (window.AcademicVocabulary || []).filter((w) => !w.exams || w.exams.includes(content)).map((w) => w.word);
+    }
     if (language !== 'en') {
       return ES_WORDS_FOR(language);
     }
@@ -416,7 +419,7 @@ git push origin main`,
     const words = [];
     let last = '';
     while (words.length < count) {
-      let w = pick(rng, pool);
+      let w = pick(rng, pool.length ? pool : EN_COMMON);
       if (w === last && words.length >= 2 && words[words.length - 2] === w) continue;
       words.push(w);
       last = w;
@@ -552,7 +555,8 @@ git push origin main`,
 
     let minWords;
     if (settings.mode === 'words') {
-      minWords = Math.max(1, Math.min(500, parseInt(settings.limit, 10) || 25));
+      const max = (content === 'ielts' || content === 'pte') && settings.vocabularyWords?.length ? 2000 : 500;
+      minWords = Math.max(1, Math.min(max, parseInt(settings.limit, 10) || 25));
     } else {
       
       
@@ -564,7 +568,14 @@ git push origin main`,
     }
 
     let text;
-    if (content === 'numbers') {
+    if ((content === 'ielts' || content === 'pte') && Array.isArray(settings.vocabularyWords) && settings.vocabularyWords.length) {
+      const pool = settings.vocabularyWords.filter((w) => typeof w === 'string' && /^[a-z]+(?:[ ,'-][a-z]+)*$/i.test(w));
+      if (!pool.length) return '';
+      const target = settings.mode === 'words' ? minWords : Math.max(minWords, pool.length);
+      const words = [];
+      while (words.length < target) words.push(...shuffled(rng, pool).slice(0, target - words.length));
+      text = words.join(' ');
+    } else if (content === 'numbers') {
       
       
       text = generateNumbers(Math.max(8, minWords), rng);
