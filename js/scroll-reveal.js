@@ -4,8 +4,6 @@
     if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const caseStudy = document.body.classList.contains('case-study-page');
-    let enabled = true;
-    try { enabled = localStorage.getItem('sa-live-effects') !== 'off'; } catch {}
     const selector = [
       '.section--hero .hero-visual', '.hero-meta-bar', '.hero-actions', '.work-controls',
       '.section-header', '.section-header__meta', '.project-card', '.cert-card', '.discipline-item',
@@ -26,7 +24,7 @@
       pending.delete(element);
       element.removeAttribute('data-reveal-pending');
       seen.add(element);
-      if (!animate || !enabled || motion.matches) return;
+      if (!animate || motion.matches) return;
 
       const siblings = element.parentElement
         ? [...element.parentElement.children].filter(node => node.matches(selector)) : [];
@@ -76,7 +74,7 @@
     // Wait until an element is fully outside the viewport before resetting it.
     // The extra margin keeps it visible at the edges while scrolling slowly.
     function rearm(element, entranceObserver) {
-      if (!enabled || motion.matches || !element.isConnected || !seen.has(element)) return;
+      if (motion.matches || !element.isConnected || !seen.has(element)) return;
       animations.get(element)?.cancel();
       seen.delete(element);
       pending.add(element);
@@ -120,7 +118,7 @@
       }, { root: drawer, rootMargin: '80px 0px 80px 0px', threshold: 0 });
       document.addEventListener('portfolio:case-open', () => {
         clearModalMotion();
-        if (!enabled || motion.matches) return;
+        if (motion.matches) return;
         modalElements = [...drawer.querySelectorAll(
           '.modal-header > div, .modal-project-links, .modal-media-frame, .modal-meta-grid, .case-study-block'
         )];
@@ -142,7 +140,7 @@
       // A group already reveals its contents. Avoid animating its children twice.
       if (element.parentElement?.closest(selector)) return;
       if (seen.has(element) || pending.has(element)) return;
-      if (!enabled || motion.matches) { seen.add(element); return; }
+      if (motion.matches) { seen.add(element); return; }
       exitObserver.observe(element);
       const rect = element.getBoundingClientRect();
       // Animate the introduction on arrival and again when scrolling back to it.
@@ -190,10 +188,6 @@
       animations.forEach((animation, target) => {
         if (target.contains(event.target)) animation.cancel();
       });
-    });
-    document.addEventListener('portfolio:effects-change', event => {
-      enabled = event.detail.enabled;
-      if (!enabled) showAll();
     });
     motion.addEventListener('change', event => { if (event.matches) showAll(); });
   }

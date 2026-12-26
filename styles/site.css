@@ -592,14 +592,4 @@ body { background: radial-gradient(34rem circle at var(--mouse-x, 75%) var(--mou
   .hero-visual img, .about-visual img, .project-card__image, .project-card__media::before, .project-card__media::after { transition: none; }
 }
 
-body.effects-off { background: var(--bg-primary); }
-body.effects-off .pointer-network { opacity: 0 !important; }
-body.effects-off .site-brand:hover .site-brand__logo,
-body.effects-off .btn:hover,
-body.effects-off .cert-card:hover,
-body.effects-off .project-card:hover,
-body.effects-off .process-step:hover,
-body.effects-off .project-card:hover .project-card__image,
-body.effects-off .hero-visual:hover img,
-body.effects-off .about-visual:hover img,
-body.effects-off .project-card:hover .project-card__action svg { transform: none !important; filter: none !important; }
+body.particles-off .pointer-network { opacity: 0 !important; }

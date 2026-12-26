@@ -1,6 +1,6 @@
 /* Content is visible without JavaScript and when motion is reduced. */
 @media (prefers-reduced-motion: no-preference) {
-  body:not(.effects-off) [data-reveal-pending]:not(:focus-within) {
+  [data-reveal-pending]:not(:focus-within) {
     opacity: 0;
   }
 }

@@ -21,27 +21,24 @@ function initEffectsToggle() {
   if (!toggle) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const savedChoice = localStorage.getItem('sa-live-effects');
+  let savedChoice = null;
+  try { savedChoice = localStorage.getItem('sa-live-effects'); } catch {}
   let enabled = savedChoice === null ? !reducedMotion : savedChoice === 'on';
 
   function applyEffectsState() {
-    document.body.classList.toggle('effects-off', !enabled);
+    document.body.classList.toggle('particles-off', !enabled);
     toggle.setAttribute('aria-pressed', String(enabled));
-    toggle.title = `Live effects ${enabled ? 'on' : 'off'}`;
-    document.dispatchEvent(new CustomEvent('portfolio:effects-change', { detail: { enabled } }));
+    toggle.title = `Live particles ${enabled ? 'on' : 'off'}`;
+    document.dispatchEvent(new CustomEvent('portfolio:particles-change', { detail: { enabled } }));
   }
 
   toggle.addEventListener('click', () => {
     enabled = !enabled;
-    localStorage.setItem('sa-live-effects', enabled ? 'on' : 'off');
+    try { localStorage.setItem('sa-live-effects', enabled ? 'on' : 'off'); } catch {}
     applyEffectsState();
   });
 
   applyEffectsState();
-}
-
-function liveEffectsEnabled() {
-  return !document.body.classList.contains('effects-off');
 }
 
 function initTheme() {
@@ -851,14 +848,8 @@ function initCardTilt() {
     card.style.removeProperty('--pointer-y');
   };
 
-  document.addEventListener('portfolio:effects-change', (event) => {
-    if (event.detail.enabled) return;
-    grid.querySelectorAll('.project-card.is-pointer-active').forEach(resetCard);
-    activeCard = null;
-  });
-
   grid.addEventListener('pointermove', (event) => {
-    if (!liveEffectsEnabled() || event.pointerType !== 'mouse') return;
+    if (event.pointerType !== 'mouse') return;
     const card = event.target.closest('.project-card');
     if (!card) return;
     if (activeCard !== card) resetCard(activeCard);
@@ -888,7 +879,7 @@ function initMagneticButtons() {
 
   document.querySelectorAll('.btn--primary, .magnetic').forEach((btn) => {
     btn.addEventListener('pointermove', (e) => {
-      if (!liveEffectsEnabled() || e.pointerType !== 'mouse') return;
+      if (e.pointerType !== 'mouse') return;
       const rect = btn.getBoundingClientRect();
       const dx = ((e.clientX - rect.left) / rect.width - .5) * 12;
       const dy = ((e.clientY - rect.top) / rect.height - .5) * 12;
@@ -900,12 +891,6 @@ function initMagneticButtons() {
     });
   });
 
-  document.addEventListener('portfolio:effects-change', (event) => {
-    if (event.detail.enabled) return;
-    document.querySelectorAll('.btn--primary, .magnetic').forEach((btn) => {
-      btn.style.transform = '';
-    });
-  });
 }
 
 function initMouseGradient() {
@@ -913,7 +898,7 @@ function initMouseGradient() {
 
   let frame = 0;
   window.addEventListener('pointermove', (event) => {
-    if (!liveEffectsEnabled() || event.pointerType !== 'mouse' || frame) return;
+    if (event.pointerType !== 'mouse' || frame) return;
     frame = requestAnimationFrame(() => {
       document.body.style.setProperty('--mouse-x', `${event.clientX}px`);
       document.body.style.setProperty('--mouse-y', `${event.clientY}px`);
@@ -923,7 +908,7 @@ function initMouseGradient() {
 }
 
 function initPointerNetwork() {
-  const particlesEnabled = () => liveEffectsEnabled() && !document.body.classList.contains('particles-off');
+  const particlesEnabled = () => !document.body.classList.contains('particles-off');
   const canvas = document.querySelector('.pointer-network');
   const context = canvas?.getContext('2d');
   if (!canvas || !context) return;
@@ -1069,7 +1054,7 @@ function initPointerNetwork() {
     }
   }
 
-  document.addEventListener('portfolio:effects-change', (event) => {
+  document.addEventListener('portfolio:particles-change', () => {
     if (!particlesEnabled()) {
       if (frame) cancelAnimationFrame(frame);
       if (animationTimer) clearTimeout(animationTimer);
