@@ -4,8 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test apps/gpa-calculator/tests/*.test.mjs apps/typing/js/typing-engine.test.mjs",
-    "build": "node scripts/build.js"
+    "test": "node scripts/generate-seo.mjs --check && node --test apps/gpa-calculator/tests/*.test.mjs apps/typing/js/typing-engine.test.mjs scripts/tests/*.test.mjs",
+    "build": "node scripts/build.js",
+    "check:dist": "node scripts/check-dist.mjs",
+    "seo:generate": "node scripts/generate-seo.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

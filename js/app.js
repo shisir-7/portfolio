@@ -323,7 +323,7 @@ function initProjects() {
     const filtered = categoryMatches.filter(project => matchesProject(project, query));
 
     grid.innerHTML = filtered.map(project => {
-      const cardAttributes = `href="#case-study-modal" data-project-id="${project.id}" aria-label="View case study for ${project.title}"`;
+      const cardAttributes = `href="projects/${project.id}/" data-project-id="${project.id}" aria-label="View case study for ${project.title}"`;
       const actionLabel = 'Case Study';
 
       return `
@@ -367,6 +367,7 @@ function initProjects() {
         window.openCaseStudy(id);
       };
       card.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
         event.preventDefault();
         openModal();
       });
@@ -518,7 +519,7 @@ function initCaseStudyModal() {
     
     const linksContainer = document.getElementById('modal-project-links');
     if (linksContainer) {
-      let buttonsHtml = '';
+      let buttonsHtml = `<a href="projects/${project.id}/" class="btn btn--repo">Read case study</a>`;
 
       if (project.projectUrl) {
         buttonsHtml += `
@@ -705,6 +706,7 @@ function initCustomCursor() {
   let mouseY = window.innerHeight / 2;
   let followerX = mouseX;
   let followerY = mouseY;
+  let followerFrame = 0;
   const followStrength = 0.015;
 
   window.addEventListener('mousemove', (e) => {
@@ -713,6 +715,7 @@ function initCustomCursor() {
 
     cursor.style.left = `${mouseX}px`;
     cursor.style.top = `${mouseY}px`;
+    if (!followerFrame) followerFrame = requestAnimationFrame(animateFollower);
   });
 
   function animateFollower() {
@@ -722,10 +725,9 @@ function initCustomCursor() {
     follower.style.left = `${followerX}px`;
     follower.style.top = `${followerY}px`;
 
-    requestAnimationFrame(animateFollower);
+    followerFrame = Math.abs(mouseX - followerX) + Math.abs(mouseY - followerY) > 0.1
+      ? requestAnimationFrame(animateFollower) : 0;
   }
-
-  requestAnimationFrame(animateFollower);
 
   
   document.addEventListener('mouseover', (e) => {
@@ -815,19 +817,21 @@ function initMouseGlow() {
   let y = window.innerHeight / 2;
   let gx = x;
   let gy = y;
+  let glowFrame = 0;
 
   window.addEventListener('mousemove', (e) => {
     x = e.clientX;
     y = e.clientY;
+    if (!glowFrame) glowFrame = requestAnimationFrame(animate);
   });
 
   function animate() {
     gx += (x - gx) * 0.12;
     gy += (y - gy) * 0.12;
     glow.style.transform = `translate(${gx - 300}px, ${gy - 300}px)`;
-    requestAnimationFrame(animate);
+    glowFrame = Math.abs(x - gx) + Math.abs(y - gy) > 0.1
+      ? requestAnimationFrame(animate) : 0;
   }
-  requestAnimationFrame(animate);
 }
 
 function initCardTilt() {

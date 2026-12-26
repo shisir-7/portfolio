@@ -85,7 +85,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: "speed-pulse-test",
     number: "03",
-    title: "Internet Speed Test",
+    title: "SpeedPulse — Internet Speed Test",
     discipline: "Online Tool",
     category: "ui-ux",
     role: "Designer & Developer",

@@ -1,0 +1,17 @@
+:root { color-scheme: light; --ink: #171a28; --muted: #555b70; --accent: #4849c3; --line: #e4e7f0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f7f8fc; color: var(--ink); font: 1rem/1.65 "Plus Jakarta Sans", system-ui, sans-serif; }
+header { border-bottom: 1px solid var(--line); }
+header nav { max-width: 960px; margin: auto; padding: 1rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+main { width: min(760px, calc(100% - 2rem)); margin: clamp(2rem, 6vw, 5rem) auto; }
+.eyebrow { color: var(--accent); font: 700 .75rem/1.5 ui-monospace, monospace; letter-spacing: .08em; }
+.breadcrumbs { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem; color: var(--muted); font-size: .875rem; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -.04em; }
+h1 { font-size: clamp(2.1rem, 6vw, 4rem); margin: .5rem 0; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.lead { color: var(--muted); font-size: 1.2rem; }
+img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); }
+section, footer { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1rem; }
+.action { display: inline-block; background: var(--accent); color: white; padding: .65rem 1rem; border-radius: 5px; text-decoration: none; font-weight: 700; }

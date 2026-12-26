@@ -122,7 +122,7 @@ async function main() {
   fs.mkdirSync(distDir, { recursive: true });
 
   for (const file of ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'CNAME']) await copyHtml(file);
-  for (const directory of ['styles', 'assets', 'legal']) await copyDirectory(path.join(rootDir, directory), path.join(distDir, directory));
+  for (const directory of ['styles', 'assets', 'legal', 'projects']) await copyDirectory(path.join(rootDir, directory), path.join(distDir, directory));
 
   const sharedJs = path.join(distDir, 'js');
   fs.mkdirSync(sharedJs, { recursive: true });
@@ -140,6 +140,7 @@ async function main() {
       await copyFile(path.join(sourceApp, 'index.html'), path.join(destination, 'index.html'));
     }
   }
+
 
   const typingEntry = ['academic-vocabulary', 'academic-practice', 'typing-data', 'typing-engine', 'typing-charts', 'typing-history', 'typing-app']
     .map((name) => `import ${JSON.stringify(path.join(rootDir, 'apps/typing/js', `${name}.js`))};`).join('\n');
