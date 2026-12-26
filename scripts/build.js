@@ -42,6 +42,7 @@ async function copyFile(srcPath, destPath) {
     let html = fs.readFileSync(srcPath, 'utf8');
     const relative = path.relative(rootDir, srcPath).replaceAll('\\', '/');
     html = rewriteScriptReferences(html, relative);
+    html = html.replaceAll('js/scroll-reveal.js', 'js/scroll-reveal.min.js');
     html = html.replace(/\/\*[#@]\s*sourceMappingURL=[^*]+\*\//g, '')
       .replace(/\/\/[#@]\s*sourceMappingURL=.*$/gm, '');
     const minified = await minifyHtml(html, {
@@ -66,6 +67,7 @@ function rewriteScriptReferences(html, relative) {
   if (relative === 'index.html') {
     return html
       .replaceAll('js/clean-url.js', 'js/clean-url.min.js')
+      .replaceAll('js/live-effects-tip.js', 'js/live-effects-tip.min.js')
       .replace(/\s*<script\s+src="js\/projects-data\.js"><\/script>/, '')
       .replaceAll('js/app.js', 'js/site.min.js');
   }
@@ -126,7 +128,7 @@ async function main() {
 
   const sharedJs = path.join(distDir, 'js');
   fs.mkdirSync(sharedJs, { recursive: true });
-  for (const name of ['clean-url', 'page-theme']) {
+  for (const name of ['clean-url', 'page-theme', 'scroll-reveal', 'live-effects-tip']) {
     await buildScript([path.join(rootDir, 'js', `${name}.js`)], path.join(sharedJs, `${name}.min.js`));
   }
   const siteEntry = `import ${JSON.stringify(path.join(rootDir, 'js/projects-data.js'))};import ${JSON.stringify(path.join(rootDir, 'js/app.js'))};`;

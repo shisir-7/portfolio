@@ -49,3 +49,9 @@ desktop.ini
 tmp/
 temp/
 *.tmp
+
+# Local editor assistants and workspace configuration
+/.agents/
+/.codex/
+/.impeccable/
+/AGENTS.md

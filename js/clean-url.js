@@ -1,6 +1,8 @@
 (() => {
   const url = new URL(window.location.href);
-  if (!url.searchParams.getAll('utm_source').includes('chatgpt.com')) return;
+  const sources = url.searchParams.getAll('utm_source');
+  // Remove domain-form referral labels from shared URLs.
+  if (!sources.some(source => /^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(source))) return;
 
   url.searchParams.delete('utm_source');
   window.history.replaceState(

@@ -11,7 +11,7 @@ A production-quality personal portfolio website designed for **Shisir Acharya**,
   - `Newsreader` (Editorial serif italic accents)
   - `Plus Jakarta Sans` (Contemporary geometric sans-serif)
   - `JetBrains Mono` (Technical colophons, project index numerals, timestamps, and metadata tags)
-- **Zero Vibe-Coding**: No excessive glowing cards, no random floating blobs, no fake testimonials, and no artificial hype. Every element has an intentional typographic and compositional purpose.
+- **Visual consistency**: No excessive glowing cards, no random floating blobs, no fake testimonials, and no artificial hype. Every element has an intentional typographic and compositional purpose.
 
 ---
 

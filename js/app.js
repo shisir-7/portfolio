@@ -587,6 +587,7 @@ function initCaseStudyModal() {
     modalOverlay.classList.add('open');
     document.body.style.overflow = 'hidden';
     modalDrawer.scrollTop = 0;
+    document.dispatchEvent(new CustomEvent('portfolio:case-open'));
     if (closeBtn) {
       const focusCloseButton = () => {
         if (!modalOverlay.classList.contains('open')) return;
@@ -922,6 +923,7 @@ function initMouseGradient() {
 }
 
 function initPointerNetwork() {
+  const particlesEnabled = () => liveEffectsEnabled() && !document.body.classList.contains('particles-off');
   const canvas = document.querySelector('.pointer-network');
   const context = canvas?.getContext('2d');
   if (!canvas || !context) return;
@@ -954,7 +956,7 @@ function initPointerNetwork() {
 
   function draw() {
     context.clearRect(0, 0, width, height);
-    if (!liveEffectsEnabled()) return;
+    if (!particlesEnabled()) return;
     const accent = accentRgb();
     const nearPointer = [];
     const now = performance.now();
@@ -1047,7 +1049,7 @@ function initPointerNetwork() {
 
   function animate() {
     frame = 0;
-    if (document.hidden || !liveEffectsEnabled()) return;
+    if (document.hidden || !particlesEnabled()) return;
     draw();
     if (!reducedMotion) {
       if (touchDevice) {
@@ -1062,13 +1064,13 @@ function initPointerNetwork() {
   }
 
   function startAnimation() {
-    if (!frame && !animationTimer && liveEffectsEnabled() && !document.hidden && !reducedMotion) {
+    if (!frame && !animationTimer && particlesEnabled() && !document.hidden && !reducedMotion) {
       frame = requestAnimationFrame(animate);
     }
   }
 
   document.addEventListener('portfolio:effects-change', (event) => {
-    if (!event.detail.enabled) {
+    if (!particlesEnabled()) {
       if (frame) cancelAnimationFrame(frame);
       if (animationTimer) clearTimeout(animationTimer);
       frame = 0;
@@ -1125,7 +1127,7 @@ function initPointerNetwork() {
   }, { passive: true });
 
   window.addEventListener('pointermove', (event) => {
-    if (!liveEffectsEnabled() || event.pointerType !== 'mouse') return;
+    if (!particlesEnabled() || event.pointerType !== 'mouse') return;
     pointer.x = event.clientX;
     pointer.y = event.clientY;
     pointer.active = true;

@@ -16,8 +16,8 @@ const escape = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&l
 const json = obj => JSON.stringify(obj).replace(/</g, '\\u003c');
 function page(p) {
   const url = `${origin}/projects/${p.id}/`;
-  const title = `${p.title} | Shishir Acharya Portfolio`;
-  const description = `${p.searchDescription} Explore Shishir Acharya’s project, design approach and live tool.`;
+  const title = `${p.title} | Shisir Acharya Portfolio`;
+  const description = `${p.searchDescription} Explore Shisir Acharya’s project, design approach and live tool.`;
   const cs = p.caseStudy;
   const list = items => items.map(item => `<li>${escape(item)}</li>`).join('');
   const schema = {
@@ -53,28 +53,32 @@ function page(p) {
   <meta property="og:url" content="${url}">
   <meta property="og:image" content="${origin}/assets/images/og-cover.png">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/favicon.svg?v=4" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
   <link rel="stylesheet" href="../../styles/project-page.css">
+  <link rel="stylesheet" href="../../styles/scroll-reveal.css">
+  <script defer src="../../js/scroll-reveal.js"></script>
   <script type="application/ld+json">${json(schema)}</script>
   <script type="application/ld+json">${json(breadcrumbs)}</script>
 </head>
-<body>
-  <header><nav aria-label="Portfolio"><a href="../../">Shishir Acharya</a><a href="../../#work">All projects</a></nav></header>
+<body class="case-study-page">
+  <header><nav aria-label="Portfolio"><a href="../../">Shisir Acharya</a><a href="../../#work">All projects</a></nav></header>
   <main>
+    <div class="case-intro">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../#work">Portfolio projects</a> <span aria-hidden="true">/</span> <span aria-current="page">${escape(p.title)}</span></nav>
     <p class="eyebrow">PROJECT ${escape(p.number)} · ${escape(p.discipline)}</p>
     <h1>${escape(p.title)}</h1>
     <p class="lead">${escape(p.headline)}</p>
-    <img src="../../${escape(p.image)}" width="1200" height="750" alt="${escape(p.imageAlt)}">
-    <p>${escape(p.summary)}</p>
-    <p><a class="action" href="${appRoutes[p.id]}">Open ${escape(p.title)}</a></p>
+    </div>
+    <img class="case-hero" src="../../${escape(p.image)}" width="1200" height="750" alt="${escape(p.imageAlt)}">
+    <p class="case-summary">${escape(p.summary)}</p>
+    <p class="case-action"><a class="action" href="${appRoutes[p.id]}">Open ${escape(p.title)}</a></p>
     <section><h2>Challenge</h2><p>${escape(cs.challenge)}</p><h3>Audience</h3><p>${escape(cs.targetAudience)}</p></section>
     <section><h2>Approach</h2><p>${escape(cs.approach)}</p><h3>Interface decisions</h3><ul>${list(cs.interfaceDecisions)}</ul></section>
     <section><h2>Deliverables</h2><ul>${list(cs.deliverables)}</ul><h3>Tools</h3><p>${escape(cs.tools.join(' · '))}</p></section>
-    <footer><p>Project by <a href="../../#about">Shishir Acharya (Shisir Acharya)</a>.</p><nav aria-label="More projects">${projects.filter(other => other.id !== p.id).map(other => `<a href="../${other.id}/">${escape(other.title)}</a>`).join(' · ')}</nav></footer>
+    <footer><p>Project by <a href="../../#about">Shisir Acharya</a>.</p><nav aria-label="More projects">${projects.filter(other => other.id !== p.id).map(other => `<a href="../${other.id}/">${escape(other.title)}</a>`).join(' · ')}</nav></footer>
   </main>
 </body>
 </html>

@@ -1,0 +1,153 @@
+/* Readable text colors on the portfolio's cards and section backgrounds. */
+:root {
+  --text-secondary: #41495e;
+  --text-muted: #485168;
+  --accent-text: #4142ad;
+  --button-fill: #4849c3;
+  --button-hover: #38399f;
+}
+
+[data-theme="dark"] {
+  --text-secondary: #d1d6e8;
+  --text-muted: #c0c7de;
+  --accent-text: #b5b6ff;
+  --button-fill: #5050c9;
+  --button-hover: #4141ac;
+}
+
+/* Keep compact labels legible while retaining the existing hierarchy. */
+.site-brand__desc, .header-meta, .site-nav__link,
+.tech-tag, .section-header__index, .section-header__category,
+.cert-card__date, .cert-card__issuer, .work-counter,
+.project-card__meta, .project-card__badge, .project-card__footer .tech-tag,
+.project-card__action, .filter-btn, .discipline-cap,
+.discipline-item__num, .process-step__num, .about-meta-row__label,
+.about-meta-row__value, .email-box__label, .social-links-title,
+.copy-btn, .social-tag, .form-label, .footer-brand__title,
+.back-to-top-btn, .footer-bottom, .footer-legal-bar,
+.modal-meta-item__label, .case-study-block__title, .modal-meta-item__value,
+.tool-tag, .cookie-banner__title, .cookie-banner__text p,
+.cookie-banner__actions .btn, .btn--demo, .btn--repo {
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.hero-meta-bar > span:last-child { font-size: .875rem !important; }
+.hero-meta-bar { flex-wrap: wrap; }
+.hero-intro, .section-header__subtitle, .project-card__summary,
+.discipline-item__desc, .about-text, .process-step__desc, .contact-desc,
+.inquiry-form-card > p, .case-study-block__content, .case-study-list,
+.project-search__suggestion-description, .mobile-disclosure__preview,
+#form-status, .checkbox-label {
+  font-size: .9375rem !important;
+  line-height: 1.65;
+}
+
+.form-input, .form-textarea, .project-search__input {
+  font-size: 1rem;
+}
+.form-input::placeholder, .form-textarea::placeholder,
+.project-search__input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.cert-card__issuer, .cert-card__verify, .project-card__number,
+.project-card__action, .discipline-item__num, .process-step__num,
+.section-header__index, .editorial-link, .cookie-banner__text a,
+.effects-toggle-btn[aria-pressed="true"] {
+  color: var(--accent-text);
+}
+.project-card__badge { background: var(--surface-card); }
+.cert-card__verify:hover, .editorial-link:hover { color: var(--text-primary); }
+.btn--primary { background: var(--button-fill); color: #fff; }
+.btn--primary:hover { background: var(--button-hover); color: #fff; }
+::selection { background: var(--button-fill); color: #fff; }
+
+.business-details-card { font-size: .9375rem !important; }
+.business-details-card > div:first-child { font-size: .875rem; }
+.pointer-network { opacity: .25; }
+@media (max-width: 767px) {
+  .pointer-network { opacity: .18; }
+}
+
+/* Nonmodal help anchored to the effects control. */
+.effects-control { position: relative; display: flex; flex: 0 0 auto; }
+.effects-tip {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + .75rem);
+  right: -3.5rem;
+  width: 20rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border-medium);
+  border-radius: 10px;
+  background: var(--surface-card);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-card);
+}
+.effects-tip h2 {
+  margin: 0 2rem .35rem 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -.02em;
+}
+.effects-tip p {
+  margin: 0 0 .8rem;
+  color: var(--text-secondary);
+  font-size: .9375rem;
+  line-height: 1.55;
+}
+.effects-tip__close {
+  position: absolute;
+  top: .45rem;
+  right: .45rem;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+}
+.effects-tip__close:hover { background: var(--bg-secondary); color: var(--text-primary); }
+.effects-tip__preference {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--text-secondary);
+  font-size: .875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.effects-tip__preference input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--button-fill);
+  cursor: pointer;
+}
+@media (max-width: 1119px) {
+  .effects-control { position: static; }
+  .effects-tip {
+    right: var(--container-padding);
+    top: calc(100% + .5rem);
+    width: min(20rem, calc(100vw - 2 * var(--container-padding)));
+  }
+}
+@media (max-width: 480px) {
+  :root { --container-padding: .75rem; }
+  .site-header__inner { gap: .5rem; }
+  .site-brand { gap: .45rem; min-width: 0; }
+  .site-brand__desc { display: none; }
+  .site-brand__name { font-size: .9375rem; white-space: nowrap; }
+  .site-brand__logo { width: 32px; height: 32px; }
+  .site-nav { gap: .35rem; }
+  .effects-toggle-btn, .theme-toggle-btn, .mobile-nav-toggle {
+    width: 34px;
+    height: 34px;
+  }
+}

@@ -6,7 +6,7 @@ Changes are local until the GitHub Pages deployment runs.
 
 ## Findings
 
-- The homepage used Shisir consistently but lacked the requested Shishir spelling
+- The homepage used Shisir consistently but lacked the requested Shisir spelling
   and explicit profile and website entities.
 - Project case studies existed in a JavaScript drawer. Their text and URLs were
   not independently available as HTML pages.
@@ -29,11 +29,11 @@ Changes are local until the GitHub Pages deployment runs.
 
 ## Implemented
 
-- Added Shishir and Shisir name signals in homepage metadata, introduction and
+- Added Shisir and Shisir name signals in homepage metadata, introduction and
   Person, WebSite and ProfilePage JSON-LD. The existing GitHub profile is the
   only external identity included. No unverified LinkedIn or Hex affiliation
   was added.
-- Updated the visible homepage heading to Shishir, aligned social titles,
+- Updated the visible homepage heading to Shisir, aligned social titles,
   and added breadcrumbs and descriptive links between tools and case studies.
 - Added three static case studies under `/projects/`, with individual titles,
   descriptions, canonicals, CreativeWork data, project links and cross-links.
