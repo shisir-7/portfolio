@@ -27,6 +27,11 @@ test('scroll reveals repeat even when particles are disabled', () => {
     unobserve() {}
     disconnect() {}
   }
+  class MockMutationObserver {
+    observe() {}
+    disconnect() {}
+    takeRecords() { return []; }
+  }
   const element = new MockElement();
   const document = {
     readyState: 'complete',
@@ -41,6 +46,7 @@ test('scroll reveals repeat even when particles are disabled', () => {
   };
   vm.runInNewContext(source, {
     window, document, Element: MockElement, IntersectionObserver: MockObserver,
+    MutationObserver: MockMutationObserver,
     localStorage: { getItem: () => 'off' }
   });
   assert.equal(plays, 1);
