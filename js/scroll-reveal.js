@@ -10,6 +10,9 @@
       '.about-visual', '.about-meta-row', '.process-disclosure__summary',
       '.process-step', '.contact-disclosure__summary', '.email-box',
       '.social-links-list', '.business-details-card', '.inquiry-form-card',
+      '.content-wrap > .content--layout', '.content-wrap > .content-band',
+      '.showcase-band__head', '.showcase3d__item-wrap', '.cert-disclosure__summary',
+      '.about-photo', '.about-body', '.contact-actions', '.minimal-footer',
       '.case-intro', '.case-hero', '.footer-top', '.footer-bottom',
       'main :is(h1, h2, h3, h4, h5, h6, p, li, blockquote, .about-lead, .about-text, .contact-headline, .portfolio-quote__label)',
       '.site-footer :is(p, blockquote, .portfolio-quote__label)',
@@ -29,21 +32,21 @@
       const siblings = element.parentElement
         ? [...element.parentElement.children].filter(node => node.matches(selector)) : [];
       const delay = Math.min(Math.max(0, order ?? siblings.indexOf(element)), 3) * 75;
-      const artwork = element.matches('.case-hero, .hero-visual, .about-visual, .modal-media-frame');
+      const artwork = element.matches('.case-hero, .hero-visual, .about-visual, .modal-media-frame, .showcase3d__item-wrap');
       const heading = element.matches('.section-header, h1, h2, h3, h4, .case-intro, summary');
-      const distance = artwork ? 42 : heading ? 38 : 32;
+      const distance = artwork ? 104 : heading ? 78 : 66;
       const frames = [
         {
           opacity: 0,
           translate: `0 ${distance}px`,
-          scale: artwork ? '.985' : '1',
-          ...(artwork ? { clipPath: 'inset(0 0 5% 0 round 10px)' } : {})
+          scale: artwork ? '.94' : '1',
+          ...(artwork ? { clipPath: 'inset(0 0 9% 0 round 10px)' } : {})
         },
         {
           offset: .72,
           opacity: 1,
           translate: '0 3px',
-          scale: artwork ? '.998' : '1',
+          scale: artwork ? '.99' : '1',
           ...(artwork ? { clipPath: 'inset(0 0 0 0 round 10px)' } : {})
         },
         {
@@ -54,7 +57,7 @@
         }
       ];
       const animation = element.animate(frames, {
-        duration: artwork ? 820 : 700,
+        duration: artwork ? 1250 : 1020,
         delay,
         easing: 'cubic-bezier(.22,1,.36,1)',
         fill: 'backwards'
@@ -145,8 +148,7 @@
       const rect = element.getBoundingClientRect();
       // Animate the introduction on arrival and again when scrolling back to it.
       if (rect.top < window.innerHeight * .96 && rect.bottom > 0) {
-        if (caseStudy || element.closest('.section--hero')) reveal(element);
-        else seen.add(element);
+        reveal(element);
         return;
       }
       pending.add(element);
@@ -162,16 +164,28 @@
     }
 
     document.querySelectorAll(selector).forEach(register);
-    const grid = document.getElementById('projects-grid');
-    if (grid) {
+    document.querySelectorAll('#projects-index, #certificates-index').forEach(gallery => {
       new MutationObserver(records => {
-        records.forEach(record => record.removedNodes.forEach(node => {
-          if (node.nodeType !== 1 || !node.matches('.project-card')) return;
-          observer.unobserve(node);
-          exitObserver.unobserve(node);
-          pending.delete(node);
-          animations.get(node)?.cancel();
-        }));
+        records.forEach(record => {
+          record.removedNodes.forEach(node => {
+            if (node.nodeType !== 1) return;
+            const removed = [
+              ...(node.matches(selector) ? [node] : []),
+              ...node.querySelectorAll(selector)
+            ];
+            removed.forEach(element => {
+              observer.unobserve(element);
+              exitObserver.unobserve(element);
+              pending.delete(element);
+              animations.get(element)?.cancel();
+            });
+          });
+          record.addedNodes.forEach(node => {
+            if (node.nodeType !== 1) return;
+            if (node.matches(selector)) register(node);
+            node.querySelectorAll(selector).forEach(register);
+          });
+        });
         pending.forEach(element => {
           if (!element.isConnected) {
             observer.unobserve(element);
@@ -179,9 +193,8 @@
             pending.delete(element);
           }
         });
-        grid.querySelectorAll('.project-card').forEach(register);
-      }).observe(grid, { childList: true });
-    }
+      }).observe(gallery, { childList: true });
+    });
     document.addEventListener('focusin', event => {
       const element = event.target.closest('[data-reveal-pending]');
       if (element) reveal(element, false);

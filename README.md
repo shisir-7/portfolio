@@ -6,12 +6,9 @@ A production-quality personal portfolio website designed for **Shisir Acharya**,
 
 ## ✦ Art Direction & Design Philosophy
 
-- **Minimalist, Editorial & Swiss Graphic Design**: Cool white surfaces (`#f7f8fc`), near-black text (`#171a28`), and a restrained blue accent (`#5b5ce2`). See [`design-system/README.md`](design-system/README.md) for the complete visual specification.
-- **Typography**: Editorial contrast combining Google Fonts:
-  - `Newsreader` (Editorial serif italic accents)
-  - `Plus Jakarta Sans` (Contemporary geometric sans-serif)
-  - `JetBrains Mono` (Technical colophons, project index numerals, timestamps, and metadata tags)
-- **Visual consistency**: No excessive glowing cards, no random floating blobs, no fake testimonials, and no artificial hype. Every element has an intentional typographic and compositional purpose.
+- **Visual direction**: Teal and indigo color, animated organic shapes, and interactive portrait lens.
+- **Typography**: Plus Jakarta Sans for display and body text, with JetBrains Mono for compact labels.
+- **Projects**: Abstract Three.js objects sit under project titles; certificates expand from a plus control on phones and stay visible on larger screens.
 
 ---
 
@@ -22,14 +19,16 @@ shisir-acharya-portfolio/
 ├── index.html                 # Main semantic HTML5 document
 ├── 404.html                   # Editorial 404 error page
 ├── styles/
-│   ├── site.css               # Main portfolio homepage styles
+│   ├── morph-lens.css         # Main portfolio homepage styles
 │   ├── typography.css         # Shared typography and font definitions
 │   ├── main.css               # Shared foundation used by legal and app pages
 │   ├── components.css         # Shared navigation, content, and footer components
 │   └── unified-theme.css      # Shared portfolio theme tokens for subpages
 ├── js/
-│   ├── projects-data.js       # Structured project dataset with case studies, demoUrl & repoUrl
-│   └── app.js                 # Theme switcher, live clock, modal engine, clipboard, inquiry composer
+│   ├── projects-data.js       # Structured project and case study data
+│   ├── portfolio-gallery.js   # Three.js project objects and certificate list
+│   ├── morph-shapes.js        # Animated background shapes
+│   └── square-lens.js         # Interactive portrait lens effect
 ├── assets/
 │   ├── favicon.svg             # Main portfolio favicon
 │   └── images/                 # Brand, hero, social preview, and project artwork

@@ -1,5 +1,4 @@
-/* Shared visual system for project tools, legal pages, and utility pages.
-   Color and typography tokens match styles/site.css on the portfolio homepage. */
+/* Shared visual system for project tools, legal pages, and utility pages. */
 :root {
   --bg-primary: #f7f8fc;
   --bg-secondary: #eef0f8;

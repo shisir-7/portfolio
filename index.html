@@ -3,908 +3,229 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-  <script defer src="js/clean-url.js"></script>
-
-<title>Shisir Acharya | Design Portfolio Nepal</title>
-  <meta name="description" content="Official portfolio of Shisir Acharya, a UI/UX designer, video editor and graphic designer in Kapilvastu, Nepal. Explore projects and tools." />
+  <script>if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
+  <title>Shisir Acharya — Design &amp; Web Tools</title>
+  <meta name="description" content="Shisir Acharya — UI/UX designer, video editor and graphic designer in Kapilvastu, Nepal." />
   <meta name="author" content="Shisir Acharya" />
-  <meta name="theme-color" content="#f7f8fc" />
-  <script>
-    (() => {
-      let theme = 'light';
-      try {
-        theme = localStorage.getItem('sa-theme')
-          || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      } catch {}
-      document.documentElement.setAttribute('data-theme', theme);
-      document.querySelector('meta[name="theme-color"]')?.setAttribute(
-        'content', theme === 'dark' ? '#11131e' : '#f7f8fc'
-      );
-    })();
-  </script>
+  <meta name="theme-color" content="#363dc2" />
   <link rel="canonical" href="https://shisiracharya7.com.np/" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=4" />
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [{
-      "@type": "Person",
-      "@id": "https://shisiracharya7.com.np/#person",
-      "name": "Shisir Acharya",
-      "jobTitle": "UI/UX Designer, Video Editor & Graphic Designer",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Kapilvastu",
-        "addressCountry": "NP"
-      },
-      "url": "https://shisiracharya7.com.np/",
-      "email": "acharyashiru939@gmail.com",
-      "sameAs": ["https://github.com/shisir-7"]
-    }, {
-      "@type": "WebSite",
-      "@id": "https://shisiracharya7.com.np/#website",
-      "url": "https://shisiracharya7.com.np/",
-      "name": "Shisir Acharya Portfolio",
-      "publisher": {"@id": "https://shisiracharya7.com.np/#person"}
-    }, {
-      "@type": "ProfilePage",
-      "@id": "https://shisiracharya7.com.np/#profile",
-      "url": "https://shisiracharya7.com.np/",
-      "mainEntity": {"@id": "https://shisiracharya7.com.np/#person"},
-      "isPartOf": {"@id": "https://shisiracharya7.com.np/#website"}
-    }]
-    }
-  </script>
-  <script>
-    if (/\/index\.html$/i.test(window.location.pathname)) {
-      const cleanPath = window.location.pathname.replace(/index\.html$/i, "");
-      window.history.replaceState(
-        window.history.state,
-        "",
-        cleanPath + window.location.search + window.location.hash
-      );
-    }
-  </script>
 
-<meta property="og:type" content="website" />
+  <meta property="og:type" content="website" />
   <meta property="og:url" content="https://shisiracharya7.com.np/" />
-  <meta property="og:title" content="Shisir Acharya | Design Portfolio Nepal" />
-  <meta property="og:description" content="UI/UX design, video editing and graphic design by Shisir Acharya, a multidisciplinary creative based in Kapilvastu, Nepal." />
+  <meta property="og:title" content="Shisir Acharya — Design &amp; Web Tools" />
+  <meta property="og:description" content="UI/UX design, video editing and graphic design by Shisir Acharya in Kapilvastu, Nepal." />
   <meta property="og:image" content="https://shisiracharya7.com.np/assets/images/og-cover.png" />
 
-<meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://shisiracharya7.com.np/" />
-  <meta name="twitter:title" content="Shisir Acharya | Design Portfolio Nepal" />
-  <meta name="twitter:description" content="UI/UX design, video editing and graphic design by Shisir Acharya, a multidisciplinary creative based in Kapilvastu, Nepal." />
-  <meta name="twitter:image" content="https://shisiracharya7.com.np/assets/images/og-cover.png" />
-
-<link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
 
-  <link rel="stylesheet" href="styles/typography.css" />
-  <link rel="stylesheet" href="styles/site.css" />
-<link rel="stylesheet" href="styles/scroll-reveal.css" />
-  <link rel="stylesheet" href="styles/readability.css" />
+  <link rel="stylesheet" href="styles/morph-lens.css" />
+  <link rel="stylesheet" href="styles/scroll-reveal.css" />
+  <script defer src="js/clean-url.js"></script>
 </head>
-<body>
-
+<body class="theme-1">
   <a href="#main-content" class="skip-link">Skip to main content</a>
-  <canvas class="pointer-network" aria-hidden="true"></canvas>
 
-<header class="site-header" id="header" role="banner">
-    <div class="container site-header__inner">
+  <svg class="hidden" aria-hidden="true">
+    <symbol id="shape-demo" viewBox="0 0 200 100">
+      <path d="M 6.144,74.1 C 20.4,107.4 70.13,94.33 94.22,95.74 121.3,97.41 130.8,101.1 154.7,99.38 178.6,97.72 201.9,78.95 199.4,46.86 197.1,14.96 174.9,4.781 161.4,1.827 147.9,-1.128 119.8,8.284 105.6,8.766 85.34,9.449 81.91,7.628 51.08,2.334 17.26,-3.482 -8.105,40.84 6.144,74.1 Z" />
+    </symbol>
+  </svg>
 
-<a href="#hero" class="site-brand" aria-label="Shisir Acharya homepage">
-        <img class="site-brand__logo" src="assets/images/brand-logo.svg?v=4" alt="" />
-        <div class="site-brand__text">
-          <span class="site-brand__name">Shisir Acharya</span>
-          <span class="site-brand__desc">Independent Creative</span>
-        </div>
+  <div class="morph-bg-wrap" aria-hidden="true">
+    <svg class="morph-bg" width="1400" height="770" viewBox="0 0 1400 770">
+      <path d="M 262.9,252.2 C 210.1,338.2 212.6,487.6 288.8,553.9 372.2,626.5 511.2,517.8 620.3,536.3 750.6,558.4 860.3,723 987.3,686.5 1089,657.3 1168,534.7 1173,429.2 1178,313.7 1096,189.1 995.1,130.7 852.1,47.07 658.8,78.95 498.1,119.2 410.7,141.1 322.6,154.8 262.9,252.2 Z"/>
+    </svg>
+  </div>
+
+  <div class="content--fixed">
+    <header class="codrops-header">
+      <a class="codrops-links" href="#hero" aria-label="Shisir Acharya home">
+        <svg class="decoshape" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 10.45,74.41 C 39.4,110.8 72.59,67.27 95.98,68.68 122.3,70.35 131.5,101.4 154.7,99.69 177.9,98.03 200.5,79.26 198.1,47.17 195.9,15.27 174.6,-0.3279 151.8,0.9941 128.6,2.581 126,16.86 107,22.76 88.26,28.67 88.87,12.36 60.37,1.787 31.79,-8.877 -18.61,37.92 10.45,74.41 Z" />
+        </svg>
+        <span class="codrops-header__title">shisir acharya</span>
       </a>
+    </header>
 
-<div class="header-meta" aria-label="Location and local time in Kapilvastu, Nepal">
-        <span>KAPILVASTU, NP</span>
-        <span id="live-time" aria-live="off">--:--:-- NPT</span>
-      </div>
+    <nav class="frame-nav" aria-label="Primary navigation">
+      <a href="#work">work</a>
+      <a href="#certifications">certs</a>
+      <a href="#about">about</a>
+      <a href="#contact">contact</a>
+    </nav>
 
-<nav class="site-nav" role="navigation" aria-label="Main Navigation">
-        <div class="site-nav__links">
-          <a href="#work" class="site-nav__link">Selected Work</a>
-          <a href="#certifications" class="site-nav__link">Certifications</a>
-          <a href="#disciplines" class="site-nav__link">Disciplines</a>
-          <a href="#about" class="site-nav__link">About</a>
+    <nav class="demos" aria-label="Visual themes">
+      <button type="button" class="demo demo--current" data-theme-btn="theme-1" aria-pressed="true">
+        <svg class="decoshape" preserveAspectRatio="none" aria-hidden="true"><use href="#shape-demo"></use></svg>01
+      </button>
+      <button type="button" class="demo" data-theme-btn="theme-2" aria-pressed="false">
+        <svg class="decoshape" preserveAspectRatio="none" aria-hidden="true"><use href="#shape-demo"></use></svg>02
+      </button>
+      <button type="button" class="demo" data-theme-btn="theme-3" aria-pressed="false">
+        <svg class="decoshape" preserveAspectRatio="none" aria-hidden="true"><use href="#shape-demo"></use></svg>03
+      </button>
+    </nav>
 
-          <a href="#process" class="site-nav__link">Process</a>
-          <a href="#contact" class="site-nav__link">Contact</a>
-        </div>
-
-<div class="effects-control">
-<button class="effects-toggle-btn" id="effects-toggle" type="button" aria-label="Toggle moving particles" aria-pressed="true" title="Live particles on">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z"/>
-            <path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14Z"/>
-          </svg>
-        </button>
-          <aside class="effects-tip" id="effects-tip" aria-labelledby="effects-tip-title" hidden>
-            <button class="effects-tip__close" id="effects-tip-close" type="button" aria-label="Close Live Effects message">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
-            </button>
-            <h2 id="effects-tip-title">Live Effects On</h2>
-            <p>You can disable individual effects and elements here to customize your experience.</p>
-            <label class="effects-tip__preference"><input type="checkbox" id="effects-tip-dismiss" /> <span>Don't show this again</span></label>
-          </aside>
-        </div>
-
-<button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle visual theme">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-        </button>
-
-<button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-controls="mobile-nav-drawer" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </nav>
-    </div>
-  </header>
-
-<div class="mobile-nav-drawer" id="mobile-nav-drawer" inert>
-    <div class="mobile-nav-drawer__links">
-      <a href="#work" class="mobile-nav-drawer__link">Selected Work</a>
-      <a href="#certifications" class="mobile-nav-drawer__link">Certifications</a>
-      <a href="#disciplines" class="mobile-nav-drawer__link">Disciplines</a>
-      <a href="#about" class="mobile-nav-drawer__link">About</a>
-
-          <a href="#process" class="mobile-nav-drawer__link">Process</a>
-          <a href="#contact" class="mobile-nav-drawer__link">Contact</a>
-    </div>
-    <div class="header-meta" style="display: flex; flex-direction: column; align-items: flex-start; gap: 0.85rem;">
-      <span class="tech-tag">Kapilvastu, Nepal (UTC+5:45)</span>
-      <a href="mailto:acharyashiru939@gmail.com" class="editorial-link">acharyashiru939@gmail.com</a>
-    </div>
+    <div class="deco--title" aria-hidden="true">Kapilvastu, Nepal — 2026</div>
   </div>
 
   <main id="main-content">
-
-<section class="section section--hero" id="hero" aria-label="Introduction">
-      <div class="container">
-        <div class="hero-layout">
-
-<div class="hero-content">
-            <div class="hero-meta-bar">
-              <span class="tech-tag">PORTFOLIO / 2026</span>
-              <span class="font-mono text-xs" style="color: var(--text-muted); text-transform: uppercase;">UI/UX Designer · Video Editor · Graphic Designer</span>
-            </div>
-
-<h1 class="hero-title">
-              <span class="hero-title__first">Shisir</span>
-              <span class="hero-title__last">Acharya</span><span class="hero-title__period">.</span>
-            </h1>
-
-            <p class="hero-statement">
-              Every idea has a story. Good design gives it a shape, a voice, and a way to connect.
-            </p>
-
-            <p class="hero-intro">
-              I’m Shisir Acharya, a UI/UX designer, video editor and graphic designer from Kapilvastu, Nepal. I create websites, videos, and graphics that make ideas clear, useful, and memorable.
-            </p>
-
-            <div class="hero-actions">
-              <a href="#work" class="btn btn--primary">
-                View my projects
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-              <a href="#contact" class="btn btn--outline">
-                Get in Touch
-              </a>
-            </div>
+    <section class="content-wrap" id="hero" aria-label="Introduction">
+      <div class="content--layout" data-tilt>
+        <div class="hero-3d-object" id="hero-3d-object" aria-label="Interactive navigation around a rotating sphere">
+          <div class="hero-orbit-points">
+            <a class="hero-orbit-link hero-orbit-link--projects" href="#work"><span class="hero-orbit-link__dot"></span><span class="hero-orbit-link__label">Projects</span></a>
+            <a class="hero-orbit-link hero-orbit-link--certificates" href="#certifications"><span class="hero-orbit-link__dot"></span><span class="hero-orbit-link__label">Certificates</span></a>
+            <a class="hero-orbit-link hero-orbit-link--about" href="#about"><span class="hero-orbit-link__dot"></span><span class="hero-orbit-link__label">About Me</span></a>
           </div>
-
-<div class="hero-visual" aria-hidden="true">
-            <picture>
-              <source media="(max-width: 767px)" srcset="assets/images/hero-composition-mobile.svg" width="760" height="560" />
-              <img src="assets/images/hero-composition.svg" width="800" height="900" alt="Geometric studio composition with a type study and color samples" fetchpriority="high" />
-            </picture>
-          </div>
-
+        </div>
+        <div class="content__media" id="hero-lens-stage" role="img" aria-label="Portrait of Shisir Acharya with interactive WebGL square lens">
+          <img class="content__img content__img--hero" src="my images/IMG_6738.JPG" data-focal="0.5,0.42" alt="Shisir Acharya" />
+        </div>
+        <h1 class="content__title">shisir.</h1>
+        <p class="content__author">ui/ux · video · graphics</p>
+        <p class="content__desc">I’m a designer and video editor from Kapilvastu, Nepal, creating thoughtful visuals and useful browser tools.</p>
+        <div class="content__link">
+          <a href="#work">Explore work ↓</a>
+          <a href="#contact">Email</a>
         </div>
       </div>
     </section>
 
-    <hr class="editorial-rule" />
-
-<section class="section" id="work" aria-label="Selected Work">
-      <div class="container">
-
-<header class="section-header">
-          <div class="section-header__meta">
-            <span class="section-header__index">01 / ARCHIVE</span>
-            <span class="section-header__category">Things I’ve made</span>
-          </div>
-          <h2 class="section-header__title">My Work</h2>
-          <p class="section-header__subtitle">
-            Tools I’ve made to help with everyday tasks.
-          </p>
-        </header>
-
-<div class="work-controls">
-          <form class="project-search" id="project-search-form" role="search" autocomplete="off">
-            <label class="sr-only" for="project-search-input">Search projects</label>
-            <svg class="project-search__icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="m20 20-4-4"></path>
-            </svg>
-            <input
-              class="project-search__input"
-              id="project-search-input"
-              type="search"
-              placeholder="Search projects — try “typing test”"
-              role="combobox"
-              aria-autocomplete="list"
-              aria-haspopup="listbox"
-              aria-controls="project-search-suggestions"
-              aria-expanded="false"
-              aria-label="Search projects"
-            />
-            <div class="project-search__suggestions" id="project-search-suggestions" role="listbox" aria-label="Project recommendations" hidden></div>
-          </form>
-          <div class="filter-group" role="tablist" aria-label="Filter projects">
-            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All projects</button>
-            <button class="filter-btn" data-filter="ui-ux" role="tab" aria-selected="false">Web tools</button>
-          </div>
-          <div class="work-counter" id="work-counter">SHOWING 3 PROJECTS</div>
+    <section class="content-wrap" id="work" aria-label="Selected Projects">
+      <div class="showcase-band">
+        <div class="showcase-band__head">
+          <h2 class="band-title">work.</h2>
+          <p class="band-sub">A few browser tools I’ve designed and built.</p>
         </div>
 
-<div class="projects-grid" id="projects-grid" role="region" aria-label="Projects Showcase">
-          <!-- Static fallback card: replaced by js/app.js renderProjects() when JavaScript runs. -->
-          <a href="projects/typing-speed-test/" class="project-card" data-project-id="typing-speed-test" aria-label="View case study for Typing Speed Test — WPM &amp; Accuracy">
-            <div class="project-card__media">
-              <picture class="project-card__picture"><img class="project-card__image" src="assets/images/project-7-typing-test.svg" width="1200" height="750" alt="Typing practice dashboard with speed results, accuracy, and a live chart" loading="lazy" /></picture>
-              <span class="project-card__badge">Web Application</span>
-            </div>
-            <div class="project-card__body">
-              <div class="project-card__meta">
-                <span class="project-card__number">[01]</span>
-                <span class="project-card__year">2026</span>
-              </div>
-              <h3 class="project-card__title">Typing Speed Test — WPM &amp; Accuracy</h3>
-              <p class="project-card__summary">A private browser-based typing test with timed and word-count challenges, live WPM and accuracy readings, detailed result graphs, error analysis, and personal progress history.</p>
-              <div class="project-card__footer">
-                <span class="tech-tag">Interactive Tool</span>
-                <span class="project-card__action">
-                  Case Study
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </span>
-              </div>
-            </div>
-          </a>
-
-          <!-- Static fallback card: replaced by js/app.js renderProjects() when JavaScript runs. -->
-          <a href="projects/neb-gpa-calculator/" class="project-card" data-project-id="neb-gpa-calculator" aria-label="View case study for NEB GPA Calculator — SEE &amp; +2 Marks">
-            <div class="project-card__media">
-              <picture class="project-card__picture"><img class="project-card__image" src="assets/images/project-2-neb-gpa.svg" width="1200" height="750" alt="NEB GPA calculator with subject marks and estimated grades" loading="lazy" /></picture>
-              <span class="project-card__badge">Web Application</span>
-            </div>
-            <div class="project-card__body">
-              <div class="project-card__meta">
-                <span class="project-card__number">[02]</span>
-                <span class="project-card__year">2026</span>
-              </div>
-              <h3 class="project-card__title">NEB GPA Calculator — SEE &amp; +2 Marks</h3>
-              <p class="project-card__summary">Estimate NEB GPA for SEE and +2 from subject marks or letter grades, with theory and practical splits, bilingual entry, and credit-hour weighting. Indicative only, not an official result.</p>
-              <div class="project-card__footer">
-                <span class="tech-tag">Interactive Tool</span>
-                <span class="project-card__action">
-                  Case Study
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </span>
-              </div>
-            </div>
-          </a>
-
-          <!-- Static fallback card: replaced by js/app.js renderProjects() when JavaScript runs. -->
-          <a href="projects/speed-pulse-test/" class="project-card" data-project-id="speed-pulse-test" aria-label="View case study for SpeedPulse — Internet Speed Test">
-            <div class="project-card__media">
-              <picture class="project-card__picture"><img class="project-card__image" src="assets/images/project-8-speed-test.svg" width="1200" height="750" alt="Internet speed test dashboard with download, upload, ping, and a live graph" loading="lazy" /></picture>
-              <span class="project-card__badge">Web Application</span>
-            </div>
-            <div class="project-card__body">
-              <div class="project-card__meta">
-                <span class="project-card__number">[03]</span>
-                <span class="project-card__year">2026</span>
-              </div>
-              <h3 class="project-card__title">SpeedPulse — Internet Speed Test</h3>
-              <p class="project-card__summary">A private browser-based internet speed test measuring download, upload, ping, and jitter against a nearby Cloudflare edge, with a live gauge, local history, and a shareable result image.</p>
-              <div class="project-card__footer">
-                <span class="tech-tag">Interactive Tool</span>
-                <span class="project-card__action">
-                  Case Study
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </span>
-              </div>
-            </div>
-          </a>
-        </div>
-
-      </div>
-    </section>
-
-    <hr class="editorial-rule" />
-
-<section class="section certifications-section" id="certifications" aria-label="Certifications">
-      <div class="container">
-        <header class="section-header">
-          <div class="section-header__meta">
-            <span class="section-header__index">02 / CREDENTIALS</span>
-            <span class="section-header__category">Verified Learning</span>
-          </div>
-          <h2 class="section-header__title">Certifications</h2>
-          <p class="section-header__subtitle">Verified credentials in digital marketing, applied AI, emerging technology, project management, and AI fluency.</p>
-        </header>
-
-        <div class="certifications-grid">
-          <article class="cert-card">
-            <div class="cert-card__issuer">OpenAI Academy</div>
-            <h3 class="cert-card__title">Apply AI at Work Pathway Completion</h3>
-            <div class="cert-card__footer">
-              <span class="cert-card__date">Issued Nov 17, 2026 · Expires May 17, 2027</span>
-              <a class="cert-card__verify" href="https://oaiacademy.credential.net/de10273a-5f53-4cdf-9c89-721eddd61075" target="_blank" rel="noopener noreferrer" aria-label="Verify OpenAI Academy certificate">Verify Certificate <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <article class="cert-card">
-            <div class="cert-card__issuer">IBM SkillsBuild</div>
-            <h3 class="cert-card__title">Explore Emerging Tech</h3>
-            <div class="cert-card__footer">
-              <span class="cert-card__date">Issued Nov 8, 2026</span>
-              <a class="cert-card__verify" href="https://www.credly.com/badges/eed3ee20-f59f-45cb-8351-b6b47fed5016/public_url" target="_blank" rel="noopener noreferrer" aria-label="Verify IBM SkillsBuild Explore Emerging Tech certificate">Verify Certificate <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <article class="cert-card">
-            <div class="cert-card__issuer">IBM SkillsBuild</div>
-            <h3 class="cert-card__title">Project Management Fundamentals</h3>
-            <div class="cert-card__footer">
-              <span class="cert-card__date">Issued Nov 12, 2026</span>
-              <a class="cert-card__verify" href="https://www.credly.com/badges/4ce98797-5df3-49f1-b89b-e36d8db0308c/public_url" target="_blank" rel="noopener noreferrer" aria-label="Verify IBM SkillsBuild Project Management Fundamentals certificate">Verify Certificate <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <article class="cert-card">
-            <div class="cert-card__issuer">Claude Academy</div>
-            <h3 class="cert-card__title">AI Fluency: Framework &amp; Foundations</h3>
-            <div class="cert-card__footer">
-              <span class="cert-card__date">Issued Nov 12, 2026</span>
-              <a class="cert-card__verify" href="https://academy.claude.com/verify/575a3a45b5c6e153f92e0c3eaacee42e" target="_blank" rel="noopener noreferrer" aria-label="Verify Anthropic certificate">Verify Certificate <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <article class="cert-card">
-            <div class="cert-card__issuer">Google Skills</div>
-            <h3 class="cert-card__title">Introduction to Generative AI</h3>
-            <div class="cert-card__footer">
-              <span class="cert-card__date">Issued Nov 9, 2026</span>
-              <a class="cert-card__verify" href="https://www.skills.google/public_profiles/331c053e-65a1-442d-84c7-2f83936d8407/badges/29513891" target="_blank" rel="noopener noreferrer" aria-label="Verify Google certificate">Verify Certificate <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <article class="cert-card">
-            <div class="cert-card__issuer">HubSpot Academy</div>
-            <h3 class="cert-card__title">Digital Marketing Certification</h3>
-            <div class="cert-card__footer">
-              <a class="cert-card__verify" href="https://app-na2.hubspot.com/academy/achievements/nvhkvr9b/en/1/shisir-acharya/digital-marketing-certified" target="_blank" rel="noopener noreferrer" aria-label="Verify HubSpot Digital Marketing certificate">View Certificate <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
+        <div class="showcase3d" data-gallery="projects">
+          <div class="showcase3d__index showcase3d__index--projects" id="projects-index" role="list" aria-label="Projects"></div>
         </div>
       </div>
     </section>
-<section class="section" id="disciplines" aria-label="Disciplines &amp; Creative Services">
-      <div class="container">
-        <details class="expertise-disclosure mobile-disclosure" id="expertise-disclosure" data-mobile-disclosure open>
-          <summary class="expertise-disclosure__summary mobile-disclosure__summary">
-            <header class="section-header">
-              <div class="section-header__meta">
-                <span class="section-header__index">03 / PILLARS</span>
-                <span class="section-header__category">Tri-Disciplinary Focus</span>
-              </div>
-              <h2 class="section-header__title">Expertise &amp; Creative Services</h2>
-              <p class="section-header__subtitle">
-                Three core disciplines informed by cognitive empathy, analytical logic, and obsessive typographic discipline.
-              </p>
-            </header>
-          </summary>
 
-          <div class="expertise-disclosure__content">
-        <div class="disciplines-list">
-
-<article class="discipline-item">
-            <span class="discipline-item__num">01</span>
-            <div class="discipline-item__header">
-              <h3 class="discipline-item__title">UI/UX Design</h3>
-              <span class="discipline-item__tagline">Clarity, usability &amp; systematic rigor</span>
-            </div>
-            <div class="discipline-item__body">
-              <p class="discipline-item__desc">
-                Designing digital interfaces that eliminate friction. Focused on cognitive usability, systematic design tokens, accessible color hierarchies, wireframing, and interactive prototypes that bridge user intent with business utility.
-              </p>
-              <div class="discipline-item__capabilities">
-                <span class="discipline-cap">Interface Architecture</span>
-                <span class="discipline-cap">Figma Design Systems</span>
-                <span class="discipline-cap">Interactive Prototyping</span>
-                <span class="discipline-cap">User Flows &amp; Wireframes</span>
-                <span class="discipline-cap">WCAG Contrast Accessibility</span>
-                <span class="discipline-cap">Responsive Layouts</span>
-              </div>
-            </div>
-          </article>
-
-<article class="discipline-item">
-            <span class="discipline-item__num">02</span>
-            <div class="discipline-item__header">
-              <h3 class="discipline-item__title">Video Editing</h3>
-              <span class="discipline-item__tagline">Rhythm, acoustic pacing &amp; narrative emotion</span>
-            </div>
-            <div class="discipline-item__body">
-              <p class="discipline-item__desc">
-                Shaping footage into compelling audiovisual journeys. Combining meticulous cut pacing, organic sound design synchronization, cinematic color grading, short-form reels, and kinetic typographic transitions that command sustained attention.
-              </p>
-              <div class="discipline-item__capabilities">
-                <span class="discipline-cap">Cinematic Narrative Cuts</span>
-                <span class="discipline-cap">Color Grading &amp; LUT Science</span>
-                <span class="discipline-cap">Sound Design &amp; Foley Sync</span>
-                <span class="discipline-cap">Short-Form &amp; High-Retention Reels</span>
-                <span class="discipline-cap">Kinetic Typography</span>
-                <span class="discipline-cap">Speed Ramping &amp; Transitions</span>
-              </div>
-            </div>
-          </article>
-
-<article class="discipline-item">
-            <span class="discipline-item__num">03</span>
-            <div class="discipline-item__header">
-              <h3 class="discipline-item__title">Graphic Design</h3>
-              <span class="discipline-item__tagline">Swiss typography, structure &amp; visual identity</span>
-            </div>
-            <div class="discipline-item__body">
-              <p class="discipline-item__desc">
-                Crafting visual communication rooted in Swiss graphic design traditions. Exploring asymmetric column grids, deliberate negative space, editorial posters, publication layouts, social media visuals, and enduring brand identities.
-              </p>
-              <div class="discipline-item__capabilities">
-                <span class="discipline-cap">Visual Identity Systems</span>
-                <span class="discipline-cap">Editorial &amp; Publication Design</span>
-                <span class="discipline-cap">Swiss Poster Typography</span>
-                <span class="discipline-cap">Marketing &amp; Social Creatives</span>
-                <span class="discipline-cap">Print Specifications &amp; Colophons</span>
-                <span class="discipline-cap">Brand Guidelines</span>
-              </div>
-            </div>
-          </article>
-
+    <section class="content-wrap" id="certifications" aria-label="Certificates">
+      <details class="cert-disclosure">
+        <summary class="cert-disclosure__summary">
+          <h2 class="band-title">certs.</h2>
+          <span class="cert-disclosure__icon" aria-hidden="true"></span>
+        </summary>
+        <div class="showcase3d showcase3d--certificates">
+          <p class="band-sub">A few milestones from learning about AI, technology, project management, and marketing.</p>
+          <div class="showcase3d__index showcase3d__index--certificates" id="certificates-index" role="list" aria-label="Certificates"></div>
         </div>
-          </div>
-        </details>
+      </details>
+    </section>
 
+    <section class="content-wrap" id="about" aria-label="About Shisir Acharya">
+      <div class="content-band">
+        <h2 class="band-title">about.</h2>
+        <div class="about-split">
+          <div class="about-photo" data-lens-card>
+            <img class="content__img content__img--about" src="my images/IMG_6818.JPG" data-focal="0.5,0.28" alt="Portrait of Shisir Acharya" loading="lazy" />
+          </div>
+          <div class="about-body">
+            <p class="about-copy">
+              I’m Shisir Acharya from Kapilvastu, Nepal. I studied +2 Management with Computer Science and spend my time designing clean interfaces, cutting videos in Premiere Pro and DaVinci Resolve, making graphics in Illustrator and InDesign, and building small fast browser tools.
+            </p>
+            <div class="about-meta">
+              <div><span>Location</span>Kapilvastu, Nepal</div>
+              <div><span>Focus</span>UI/UX · Video Editing · Graphic Design</div>
+              <div><span>Toolkit</span>Figma, Premiere Pro, DaVinci Resolve, Illustrator, InDesign</div>
+              <div><span>GitHub</span><a href="https://github.com/shisir-7" target="_blank" rel="noopener noreferrer">github.com/shisir-7 ↗</a></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <hr class="editorial-rule" />
-
-<section class="section" id="about" aria-label="About Shisir Acharya">
-      <div class="container">
-        <details class="mobile-disclosure about-disclosure" id="about-disclosure" data-mobile-disclosure open>
-          <summary class="mobile-disclosure__summary about-disclosure__summary">
-            <header class="section-header">
-              <div class="section-header__meta">
-                <span class="section-header__index">04 / PROFILE</span>
-                <span class="section-header__category">Background &amp; Intent</span>
-              </div>
-              <h2 class="section-header__title">A little about me.</h2>
-            </header>
-            <p class="mobile-disclosure__preview">I’m a multidisciplinary designer and editor from Kapilvastu, Nepal, working across UI/UX design, video, and graphic design.</p>
-          </summary>
-
-          <div class="mobile-disclosure__content">
-        <div class="about-layout">
-
-<div class="about-visual" aria-hidden="true">
-            <picture>
-              <source media="(max-width: 767px)" srcset="assets/images/avatar-shisir-mobile.svg" width="800" height="600" />
-              <img src="assets/images/avatar-shisir.svg" width="600" height="700" alt="Typographic profile card for Shisir Acharya" loading="lazy" />
-            </picture>
-          </div>
-
-<div class="about-story">
-            <p class="about-lead">
-              I am a multidisciplinary designer and editor rooted in Kapilvastu, Nepal, working at the convergence of logic, usability, and storytelling.
-            </p>
-
-            <p class="about-text">
-              My educational foundation in <strong>+2 Management with Computer Science</strong> instilled in me a dual appreciation: the computational rigor needed to build structured, systematic interfaces, and the human understanding required to make those interfaces intuitive and emotionally resonant.
-            </p>
-
-            <p class="about-text">
-              Rather than confining myself to a single medium, I operate where interfaces meet motion and typography meets storytelling. Whether configuring a high-density analytics dashboard, pacing a documentary cut to acoustic transients, or balancing the ink density of a Swiss exhibition poster, every decision is driven by purpose, restraint, and deliberate composition.
-            </p>
-
-<div class="about-meta-table">
-              <div class="about-meta-row">
-                <span class="about-meta-row__label">Origin &amp; Base</span>
-                <span class="about-meta-row__value">Kapilvastu, Nepal (27.55° N, 83.05° E)</span>
-              </div>
-              <div class="about-meta-row">
-                <span class="about-meta-row__label">Education</span>
-                <span class="about-meta-row__value">+2 Management with Computer Science</span>
-              </div>
-              <div class="about-meta-row">
-                <span class="about-meta-row__label">Core Toolkit</span>
-                <span class="about-meta-row__value">Figma, Premiere Pro, DaVinci Resolve, Illustrator, InDesign</span>
-              </div>
-              <div class="about-meta-row">
-                <span class="about-meta-row__label">Focus Areas</span>
-                <span class="about-meta-row__value">Digital Interfaces, Narrative Video, Graphic Systems</span>
-              </div>
-              <div class="about-meta-row">
-                <span class="about-meta-row__label">Direct Inquiries</span>
-                <span class="about-meta-row__value"><a href="mailto:acharyashiru939@gmail.com" class="editorial-link">acharyashiru939@gmail.com</a></span>
-              </div>
-            </div>
-
-          </div>
-
+    <section class="content-wrap" id="contact" aria-label="Contact">
+      <div class="content-band">
+        <h2 class="band-title">hello.</h2>
+        <p class="band-sub">Email me about a design, video edit, or graphic project—or if you find a bug in one of the tools.</p>
+        <div>
+          <a class="contact-email" href="mailto:acharyashiru939@gmail.com">acharyashiru939@gmail.com</a>
         </div>
-          </div>
-        </details>
-
+        <div class="contact-actions">
+          <button type="button" class="copy-email-btn" id="copy-email-btn">Copy email</button>
+          <a href="https://github.com/shisir-7" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://www.instagram.com/shi_shir.7/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        </div>
       </div>
     </section>
-
-    <hr class="editorial-rule" />
-
-<section class="section" id="process" aria-label="Creative Methodology">
-      <div class="container">
-        <details class="process-disclosure">
-          <summary class="process-disclosure__summary">
-            <span class="process-disclosure__meta">
-              <span class="section-header__index">05 / METHOD</span>
-              <span class="section-header__category">Workflow Architecture</span>
-            </span>
-            <h2 class="section-header__title">Creative Process</h2>
-            <span class="section-header__subtitle">
-              A disciplined four-stage framework designed to transform ambiguous concepts into refined, production-ready creative work.
-            </span>
-          </summary>
-
-        <div class="process-disclosure__content">
-        <div class="process-grid">
-
-          <div class="process-step">
-            <span class="process-step__num">01</span>
-            <h3 class="process-step__title">Discover</h3>
-            <p class="process-step__desc">
-              Understand the core brief, audience psychology, strategic objectives, and technical constraints before touching a canvas.
-            </p>
-          </div>
-
-          <div class="process-step">
-            <span class="process-step__num">02</span>
-            <h3 class="process-step__title">Define</h3>
-            <p class="process-step__desc">
-              Establish the creative direction, architectural hierarchy, typography scale, narrative rhythm, and foundational priorities.
-            </p>
-          </div>
-
-          <div class="process-step">
-            <span class="process-step__num">03</span>
-            <h3 class="process-step__title">Create</h3>
-            <p class="process-step__desc">
-              Design, edit, compose, experiment, and ruthlessly refine. Iterate through prototypes and rough cuts to achieve visual harmony.
-            </p>
-          </div>
-
-          <div class="process-step">
-            <span class="process-step__num">04</span>
-            <h3 class="process-step__title">Deliver</h3>
-            <p class="process-step__desc">
-              Polish micro-details, verify contrast, prepare export master files, and package comprehensive design handoffs for implementation.
-            </p>
-          </div>
-
-        </div>
-        </div>
-        </details>
-
-      </div>
-    </section>
-
-    <hr class="editorial-rule" />
-    <aside class="portfolio-quote container" aria-label="A note on creative work">
-      <span class="portfolio-quote__label">A NOTE ON THE WORK</span>
-      <blockquote>Make it simple enough to use, and thoughtful enough to remember.</blockquote>
-    </aside>
-    <section class="section" id="contact" aria-label="Contact and Collaboration">
-      <div class="container">
-        <details class="mobile-disclosure contact-disclosure" id="contact-disclosure" data-mobile-disclosure open>
-          <summary class="mobile-disclosure__summary contact-disclosure__summary">
-            <div class="section-header__meta">
-              <span class="section-header__index">06 / DIALOGUE</span>
-              <span class="section-header__category">Start a Conversation</span>
-            </div>
-            <h2 class="contact-headline">Have something in mind?</h2>
-            <p class="mobile-disclosure__preview">Have a project or idea? Open this section to get in touch.</p>
-          </summary>
-          <div class="mobile-disclosure__content">
-        <div class="contact-layout">
-
-<div class="contact-info">
-            <div class="section-header__meta">
-            <span class="section-header__index">06 / DIALOGUE</span>
-              <span class="section-header__category">Start a Conversation</span>
-            </div>
-
-            <h2 class="contact-headline">Have something in mind?</h2>
-
-            <p class="contact-desc">
-              Have a project, an idea, or an interesting collaboration in mind? Whether you're building a digital interface, cutting a narrative story, or defining a visual identity, let's make something meaningful together.
-            </p>
-
-            <div class="business-details-card" style="background: var(--surface-card); border: 1px solid var(--border-contrast); border-radius: 4px; padding: 1.25rem; margin: 1.5rem 0; font-size: var(--text-xs);">
-              <div style="font-family: var(--font-mono); color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.4rem; font-weight: 600; letter-spacing: 0.05em;">Registered Studio Entity</div>
-              <div style="color: var(--text-primary); font-weight: 700; font-size: var(--text-sm);">Shisir Acharya Studio</div>
-              <div style="color: var(--text-secondary); margin-top: 0.25rem;">Kapilvastu, Lumbini Province, Nepal</div>
-              <div style="color: var(--text-muted); margin-top: 0.4rem; line-height: 1.4;">Zero hidden fees · Transparent milestones · GDPR/CCPA data deletion honoring</div>
-            </div>
-
-<div class="email-box">
-              <span class="email-box__label">Direct Electronic Mail</span>
-              <div class="email-box__action-row">
-                <a href="mailto:acharyashiru939@gmail.com" class="email-address-link" aria-label="Send direct email to acharyashiru939@gmail.com">
-                  acharyashiru939@gmail.com
-                </a>
-                <button type="button" class="copy-btn" id="copy-email-btn" aria-label="Copy email address to clipboard">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                  Copy Email
-                </button>
-              </div>
-            </div>
-
-<div class="social-links-list">
-              <span class="social-links-title">Online Channels &amp; Profiles</span>
-              <div class="social-tags">
-                <a href="https://github.com/shisir-7" target="_blank" rel="noopener noreferrer" class="social-tag" title="GitHub">
-                  GitHub
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                </a>
-              </div>
-            </div>
-
-          </div>
-
-<div class="inquiry-form-card">
-            <span class="tech-tag">DIRECT INQUIRY COMPOSER</span>
-            <p style="font-size: var(--text-sm); color: var(--text-secondary); line-height: var(--lh-normal);">
-              Fill this out to generate an email directly addressed to Shisir. Opens your default mail client with all project parameters pre-filled. Nothing is sent from this page — press Send in your mail app.
-            </p>
-
-            <form id="inquiry-form" novalidate>
-              <div class="form-group">
-                <label for="form-name" class="form-label">Your Name</label>
-                <input type="text" id="form-name" class="form-input" placeholder="e.g. Jane Doe" required />
-              </div>
-
-              <div class="form-group">
-                <label for="form-email" class="form-label">Your Email</label>
-                <input type="email" id="form-email" class="form-input" placeholder="e.g. jane@company.com" required />
-              </div>
-
-              <div class="form-group">
-                <label for="form-service" class="form-label">Project Discipline</label>
-                <select id="form-service" class="form-input" style="cursor: pointer;">
-                  <option value="UI/UX Design">UI/UX Design &amp; Digital Interface</option>
-                  <option value="Video Editing">Video Editing &amp; Narrative Storytelling</option>
-                  <option value="Graphic Design">Graphic Design &amp; Visual Identity</option>
-                  <option value="Multidisciplinary Project">Full Multidisciplinary Scope</option>
-                  <option value="General Conversation">General Conversation / Coffee</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="form-message" class="form-label">Project Overview</label>
-                <textarea id="form-message" class="form-textarea" placeholder="Tell me about your timeline, vision, or problem space..." required></textarea>
-              </div>
-
-              <div class="form-group" style="margin-top: 1rem;">
-                <label class="checkbox-label" style="display: flex; align-items: flex-start; gap: 0.6rem; font-size: var(--text-xs); color: var(--text-secondary); cursor: pointer; user-select: none;">
-                  <input type="checkbox" id="form-consent" name="form-consent" required style="margin-top: 0.15rem; width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer;" />
-                  <span>I am at least 16 years of age (or have parental/guardian consent) and consent to transmitting my inquiry details in accordance with the <a href="legal/privacy.html" target="_blank" style="color: var(--accent); text-decoration: underline;">Privacy Policy</a> and <a href="legal/terms.html" target="_blank" style="color: var(--accent); text-decoration: underline;">Terms of Service</a>.</span>
-                </label>
-              </div>
-
-              <button type="submit" class="btn btn--primary" style="width: 100%; margin-top: 0.5rem;">
-                Email Shisir Acharya
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-              </button>
-              <p id="form-status" role="status" aria-live="polite" hidden style="margin-top: 0.75rem; font-size: var(--text-sm); color: var(--text-secondary); line-height: var(--lh-normal);"></p>
-            </form>
-          </div>
-
-        </div>
-          </div>
-        </details>
-
-      </div>
-    </section>
-
   </main>
 
-<footer class="site-footer" role="contentinfo">
-    <div class="container">
-
-      <div class="footer-top">
-        <div class="footer-brand">
-          <div style="display: flex; align-items: center; gap: 0.75rem;">
-            <img class="footer-brand__logo" src="assets/images/brand-logo.svg?v=4" alt="" />
-            <div class="footer-brand__name">Shisir Acharya</div>
-          </div>
-          <div class="footer-brand__title">UI/UX Designer · Video Editor · Graphic Designer</div>
-        </div>
-
-        <a href="#hero" class="back-to-top-btn" id="back-to-top" aria-label="Return to top of page">
-          Back to Top
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
-        </a>
-      </div>
-
-      <div class="footer-bottom" style="display: flex; flex-direction: column; gap: 0.85rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-          <div>Kapilvastu, Nepal · <span id="footer-live-time">--:--:-- NPT</span></div>
-          <div>Designed with restraint &amp; intention · No tracking cookies</div>
-          <div>&copy; 2026 Shisir Acharya Studio. All rights reserved.</div>
-        </div>
-        <div class="footer-legal-bar" style="margin-top: 0.5rem; padding-top: 0.85rem; border-top: 1px dashed var(--border-medium); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; font-size: var(--text-xs); font-family: var(--font-mono);">
-          <div style="display: flex; flex-wrap: wrap; gap: 1.25rem;">
-            <a href="legal/privacy.html" style="color: var(--text-secondary); text-decoration: none;">Privacy Policy</a>
-            <a href="legal/terms.html" style="color: var(--text-secondary); text-decoration: none;">Terms of Service</a>
-            <a href="legal/refunds.html" style="color: var(--text-secondary); text-decoration: none;">Refund Policy</a>
-            <a href="legal/cookies.html" style="color: var(--text-secondary); text-decoration: none;">Cookie Policy</a>
-          </div>
-          <div>
-            <a href="mailto:acharyashiru939@gmail.com?subject=Data%20Deletion%20Request" style="color: var(--accent); text-decoration: none;">Data Deletion Request</a>
-          </div>
-        </div>
-      </div>
-
+  <footer class="minimal-footer">
+    <div>&copy; 2026 Shisir Acharya · Kapilvastu, Nepal</div>
+    <div class="minimal-footer__links">
+      <a href="legal/privacy.html">Privacy</a>
+      <a href="legal/terms.html">Terms</a>
+      <a href="legal/refunds.html">Refunds</a>
+      <a href="legal/cookies.html">Cookies</a>
     </div>
   </footer>
 
-<div class="modal-overlay" id="case-study-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-drawer" id="modal-drawer">
+  <script defer src="js/morph-shapes.js"></script>
+  <script defer src="js/square-lens.js"></script>
+  <script defer src="js/scroll-reveal.js"></script>
+  <script type="module" src="js/portfolio-gallery.js"></script>
+  <script>
+    (() => {
+      const themeBtns = document.querySelectorAll('[data-theme-btn]');
+      const metaColor = document.querySelector('meta[name="theme-color"]');
+      const colors = { 'theme-1': '#363dc2', 'theme-2': '#1d1b22', 'theme-3': '#21b6ba' };
+      const applyTheme = (id) => {
+        document.body.classList.remove('theme-1', 'theme-2', 'theme-3');
+        document.body.classList.add(id);
+        themeBtns.forEach(btn => {
+          const active = btn.dataset.themeBtn === id;
+          btn.classList.toggle('demo--current', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+        if (metaColor && colors[id]) metaColor.setAttribute('content', colors[id]);
+        try { localStorage.setItem('sa-morph-theme', id); } catch {}
+      };
+      try {
+        const saved = localStorage.getItem('sa-morph-theme');
+        if (saved && colors[saved]) applyTheme(saved);
+      } catch {}
+      themeBtns.forEach(btn => btn.addEventListener('click', () => applyTheme(btn.dataset.themeBtn)));
 
-<div class="modal-header">
-        <div>
-          <span class="tech-tag" id="modal-num">[ PROJECT 01 ]</span>
-          <h2 class="modal-title" id="modal-title" style="margin-top: 0.5rem; font-size: var(--text-2xl);">Project Title</h2>
-          <p class="font-serif italic" id="modal-headline" style="color: var(--text-secondary); margin-top: 0.25rem; font-size: var(--text-md);">Project headline</p>
-        </div>
-        <button class="modal-close-btn" id="modal-close-btn" aria-label="Close project modal">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('[data-tilt]').forEach(el => {
+          const media = el.querySelector('.content__media');
+          const title = el.querySelector('.content__title');
+          if (!media || !title) return;
+          el.addEventListener('pointermove', (e) => {
+            if (e.pointerType !== 'mouse') return;
+            const r = el.getBoundingClientRect();
+            const nx = ((e.clientX - r.left) / Math.max(r.width, 1)) * 2 - 1;
+            const ny = ((e.clientY - r.top) / Math.max(r.height, 1)) * 2 - 1;
+            media.style.transform = `translate3d(${(-nx * 10).toFixed(1)}px, ${(-ny * 10).toFixed(1)}px, 0)`;
+            title.style.transform = `translate3d(${(nx * 20).toFixed(1)}px, ${(ny * 16).toFixed(1)}px, 0)`;
+          }, { passive: true });
+          el.addEventListener('pointerleave', () => {
+            media.style.transform = '';
+            title.style.transform = '';
+          });
+        });
+      }
 
-<div class="modal-project-links" id="modal-project-links" style="display: none;">
-
-      </div>
-
-<div class="modal-media-frame">
-        <picture class="modal-project-artwork">
-          <source id="modal-img-mobile" media="(max-width: 767px)" />
-          <img id="modal-img" width="1200" height="750" alt="Project visual preview" />
-a        </picture>
-      </div>
-
-<div class="modal-meta-grid">
-        <div class="modal-meta-item">
-          <div class="modal-meta-item__label">Discipline</div>
-          <div class="modal-meta-item__value" id="modal-meta-discipline">UI/UX Design</div>
-        </div>
-        <div class="modal-meta-item">
-          <div class="modal-meta-item__label">Role &amp; Focus</div>
-          <div class="modal-meta-item__value" id="modal-meta-role">Lead Systems Designer</div>
-        </div>
-        <div class="modal-meta-item">
-          <div class="modal-meta-item__label">Timeline</div>
-          <div class="modal-meta-item__value" id="modal-meta-year">2025–2026</div>
-        </div>
-        <div class="modal-meta-item">
-          <div class="modal-meta-item__label">Scope Tag</div>
-          <div class="modal-meta-item__value" id="modal-meta-badge">Concept Exploration</div>
-        </div>
-      </div>
-
-<div class="modal-narrative">
-
-        <div class="case-study-block">
-          <div class="case-study-block__title">01 / The Design Challenge</div>
-          <p class="case-study-block__content" id="modal-challenge">
-            Detailed challenge explanation.
-          </p>
-        </div>
-
-        <div class="case-study-block">
-          <div class="case-study-block__title">02 / Target Audience &amp; Context</div>
-          <p class="case-study-block__content" id="modal-audience">
-            Target audience description.
-          </p>
-        </div>
-
-        <div class="case-study-block">
-          <div class="case-study-block__title">03 / Approach &amp; Architecture</div>
-          <p class="case-study-block__content" id="modal-approach">
-            Strategic approach summary.
-          </p>
-        </div>
-
-        <div class="case-study-block">
-          <div class="case-study-block__title">04 / Core Interface Decisions</div>
-          <ul class="case-study-list" id="modal-interface-decisions">
-
-          </ul>
-        </div>
-
-        <div class="case-study-block">
-          <div class="case-study-block__title">05 / Key Deliverables</div>
-          <ul class="case-study-list" id="modal-deliverables">
-
-          </ul>
-        </div>
-
-        <div class="case-study-block">
-          <div class="case-study-block__title">06 / Toolkit &amp; Methodology</div>
-          <div class="tools-tag-cloud" id="modal-tools">
-
-          </div>
-        </div>
-
-      </div>
-
-<div style="padding-top: var(--space-lg); border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-        <div>
-          <span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-muted); text-transform: uppercase;">Interested in similar work?</span>
-          <div style="font-weight: 700; color: var(--text-primary);">Let's discuss your project scope</div>
-        </div>
-        <a href="mailto:acharyashiru939@gmail.com" class="btn btn--primary">
-          Inquire via Email
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
-      </div>
-
-    </div>
-  </div>
-
-<script defer src="js/projects-data.js"></script>
-  <script defer src="js/app.js"></script>
-<script defer src="js/scroll-reveal.js"></script>
-<script defer src="js/live-effects-tip.js"></script>
-
-<aside class="cookie-banner" id="cookie-banner" role="region" aria-label="Cookie and Privacy Preferences" hidden>
-    <div class="cookie-banner__inner">
-      <div class="cookie-banner__text">
-        <span class="cookie-banner__title">Privacy &amp; Cookie Preferences</span>
-        <p>
-          We use strictly essential local storage solely for theme memory and tool preferences. We do not use third-party tracking cookies or advertising pixels. You can review our <a href="legal/privacy.html">Privacy Policy</a> and <a href="legal/cookies.html">Cookie Policy</a>.
-        </p>
-      </div>
-      <div class="cookie-banner__actions">
-        <button type="button" class="btn btn--primary" id="cookie-accept-btn">Accept Essential</button>
-        <button type="button" class="btn btn--outline" id="cookie-decline-btn">Decline Non-Essential</button>
-      </div>
-    </div>
-  </aside>
-
+      const copyBtn = document.getElementById('copy-email-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          navigator.clipboard?.writeText('acharyashiru939@gmail.com').then(() => {
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => { copyBtn.textContent = 'Copy email'; }, 2000);
+          }).catch(() => {});
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
-

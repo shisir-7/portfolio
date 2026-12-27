@@ -67,9 +67,11 @@ function rewriteScriptReferences(html, relative) {
   if (relative === 'index.html') {
     return html
       .replaceAll('js/clean-url.js', 'js/clean-url.min.js')
-      .replaceAll('js/live-effects-tip.js', 'js/live-effects-tip.min.js')
+      .replaceAll('js/portfolio-gallery.js', 'js/portfolio-gallery.min.js')
+      .replaceAll('js/morph-shapes.js', 'js/morph-shapes.min.js')
+      .replaceAll('js/square-lens.js', 'js/square-lens.min.js')
       .replace(/\s*<script\s+src="js\/projects-data\.js"><\/script>/, '')
-      .replaceAll('js/app.js', 'js/site.min.js');
+      ;
   }
   if (relative === 'apps/typing/index.html') {
     return html
@@ -99,6 +101,8 @@ async function copyDirectory(srcDir, destDir) {
     const srcPath = path.join(srcDir, entry.name);
     const destPath = path.join(destDir, entry.name);
     if (entry.isDirectory()) {
+      const relativeSource = path.relative(rootDir, srcPath).replaceAll('\\', '/');
+      if (relativeSource === 'assets/images/credentials' || relativeSource.startsWith('assets/images/credentials/')) continue;
       if (!excludedDirectories.has(entry.name)) await copyDirectory(srcPath, destPath);
       continue;
     }
@@ -125,15 +129,25 @@ async function main() {
 
   for (const file of ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'CNAME']) await copyHtml(file);
   for (const directory of ['styles', 'assets', 'legal', 'projects']) await copyDirectory(path.join(rootDir, directory), path.join(distDir, directory));
+  const certificateFiles = [
+    'openai-certificate.png',
+    'ibm-emerging-certificate.png',
+    'ibm-project-management-certificate.png',
+    'claude-certificate.png',
+    'google-generative-ai-certificate.png',
+    'hubspot-certificate.png'
+  ];
+  for (const file of certificateFiles) {
+    await copyFile(path.join(rootDir, 'assets/images/credentials', file), path.join(distDir, 'assets/images/credentials', file));
+  }
 
   const sharedJs = path.join(distDir, 'js');
   fs.mkdirSync(sharedJs, { recursive: true });
-  for (const name of ['clean-url', 'page-theme', 'scroll-reveal', 'live-effects-tip']) {
+  for (const name of ['clean-url', 'page-theme', 'scroll-reveal', 'morph-shapes', 'square-lens']) {
     await buildScript([path.join(rootDir, 'js', `${name}.js`)], path.join(sharedJs, `${name}.min.js`));
   }
-  const siteEntry = `import ${JSON.stringify(path.join(rootDir, 'js/projects-data.js'))};import ${JSON.stringify(path.join(rootDir, 'js/app.js'))};`;
-  await buildScript([{ stdin: { contents: siteEntry, resolveDir: rootDir, sourcefile: 'site-entry.js', loader: 'js' } }], path.join(sharedJs, 'site.min.js'));
-
+  await buildScript([path.join(rootDir, 'js/portfolio-gallery.js')], path.join(sharedJs, 'portfolio-gallery.min.js'));
+  await copyDirectory(path.join(rootDir, 'my images'), path.join(distDir, 'my images'));
   const appNames = ['typing', 'gpa-calculator', 'speed-test'];
   for (const app of appNames) {
     const sourceApp = path.join(rootDir, 'apps', app);

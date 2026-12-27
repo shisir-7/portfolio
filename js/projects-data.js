@@ -11,9 +11,6 @@ window.PORTFOLIO_PROJECTS = [
     headline: "Practise typing and see how you improve.",
     summary: "Take timed typing tests, check your speed and accuracy, and view past results. Your history stays on your device.",
     image: "assets/images/project-7-typing-test.svg",
-    imageMobile: "assets/images/project-7-typing-test-mobile.svg",
-    imageDark: "assets/images/project-7-typing-test-dark.svg",
-    imageMobileDark: "assets/images/project-7-typing-test-mobile-dark.svg",
     imageAlt: "Typing test showing a typing exercise and results",
     searchDescription: "Test your typing speed and accuracy.",
     searchKeywords: [
@@ -53,9 +50,6 @@ window.PORTFOLIO_PROJECTS = [
     headline: "Get an estimated GPA for SEE or +2.",
     summary: "Enter marks or grades for SEE and +2 subjects. Supports theory and practical marks in Nepali or English. This is an estimate, not an official result.",
     image: "assets/images/project-2-neb-gpa.svg",
-    imageMobile: "assets/images/project-2-neb-gpa-mobile.svg",
-    imageDark: "assets/images/project-2-neb-gpa-dark.svg",
-    imageMobileDark: "assets/images/project-2-neb-gpa-mobile-dark.svg",
     imageAlt: "Grade calculator showing subjects, marks, and an estimated result",
     searchDescription: "Estimate Nepal NEB GPA for SEE and NEB +2 using subject marks or letter grades.",
     searchKeywords: [
@@ -94,9 +88,6 @@ window.PORTFOLIO_PROJECTS = [
     headline: "Check how fast your internet is.",
     summary: "Check download and upload speed and connection delay. View past results and save or share a result image.",
     image: "assets/images/project-8-speed-test.svg",
-    imageMobile: "assets/images/project-8-speed-test-mobile.svg",
-    imageDark: "assets/images/project-8-speed-test-dark.svg",
-    imageMobileDark: "assets/images/project-8-speed-test-mobile-dark.svg",
     imageAlt: "Internet speed test showing connection results and a chart",
     searchDescription: "Check your internet speed and connection delay.",
     searchKeywords: [
