@@ -164,37 +164,39 @@
     }
 
     document.querySelectorAll(selector).forEach(register);
-    document.querySelectorAll('#projects-index, #certificates-index').forEach(gallery => {
-      new MutationObserver(records => {
-        records.forEach(record => {
-          record.removedNodes.forEach(node => {
-            if (node.nodeType !== 1) return;
-            const removed = [
-              ...(node.matches(selector) ? [node] : []),
-              ...node.querySelectorAll(selector)
-            ];
-            removed.forEach(element => {
+    if ('MutationObserver' in window) {
+      document.querySelectorAll('#projects-index, #certificates-index').forEach(gallery => {
+        new MutationObserver(records => {
+          records.forEach(record => {
+            record.removedNodes.forEach(node => {
+              if (node.nodeType !== 1) return;
+              const removed = [
+                ...(node.matches(selector) ? [node] : []),
+                ...node.querySelectorAll(selector)
+              ];
+              removed.forEach(element => {
+                observer.unobserve(element);
+                exitObserver.unobserve(element);
+                pending.delete(element);
+                animations.get(element)?.cancel();
+              });
+            });
+            record.addedNodes.forEach(node => {
+              if (node.nodeType !== 1) return;
+              if (node.matches(selector)) register(node);
+              node.querySelectorAll(selector).forEach(register);
+            });
+          });
+          pending.forEach(element => {
+            if (!element.isConnected) {
               observer.unobserve(element);
               exitObserver.unobserve(element);
               pending.delete(element);
-              animations.get(element)?.cancel();
-            });
+            }
           });
-          record.addedNodes.forEach(node => {
-            if (node.nodeType !== 1) return;
-            if (node.matches(selector)) register(node);
-            node.querySelectorAll(selector).forEach(register);
-          });
-        });
-        pending.forEach(element => {
-          if (!element.isConnected) {
-            observer.unobserve(element);
-            exitObserver.unobserve(element);
-            pending.delete(element);
-          }
-        });
-      }).observe(gallery, { childList: true });
-    });
+        }).observe(gallery, { childList: true });
+      });
+    }
     document.addEventListener('focusin', event => {
       const element = event.target.closest('[data-reveal-pending]');
       if (element) reveal(element, false);
