@@ -1,0 +1,36 @@
+# Static hosting / Cloudflare Pages / Netlify cache headers.
+# Note: GitHub Pages ignores _headers and uses its own Fastly CDN (max-age=600).
+# Putting Cloudflare in front of the domain applies long-lived edge caching automatically.
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/js/chunks/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/images/portraits/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/images/credentials/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/speed-test/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/apps/speed-test/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.css
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/*.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
